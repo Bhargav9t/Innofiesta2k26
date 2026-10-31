@@ -124,7 +124,7 @@ export default function SimCrashSection() {
                 const isSelected = selectedSystemIdx === sIdx;
                 return (
                   <button
-                    key={sys.id}
+                    key={sys.id || sIdx}
                     onClick={() => setSelectedSystemIdx(sIdx)}
                     className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                       isSelected
@@ -132,7 +132,7 @@ export default function SimCrashSection() {
                         : 'bg-[#0D1512]/70 text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#48A842]/20'
                     }`}
                   >
-                    Sys 0{sIdx + 1}: {sys.title.split(' ')[0]}
+                    Sys 0{sIdx + 1}: {sys.title?.split(' ')[0] || `Sys ${sIdx + 1}`}
                   </button>
                 );
               })}
@@ -144,7 +144,7 @@ export default function SimCrashSection() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#48A842]/20 pb-4 mb-4">
                   <div>
                     <span className="font-mono text-xs text-[#48A842] uppercase tracking-wider block mb-1">
-                      Mission Blueprint 0{selectedSystemIdx + 1} //
+                      Mission Blueprint 0{selectedSystemIdx + 1} // {activeSystem.domain}
                     </span>
                     <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA]">
                       {activeSystem.title}
@@ -156,56 +156,62 @@ export default function SimCrashSection() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-6">
-                  {activeSystem.description}
+                  {activeSystem.context}
                 </p>
 
                 {/* State Machine Transition Flow */}
-                <div className="p-4 rounded-xl bg-[#0D0E11]/70 border border-[#48A842]/20 mb-6">
-                  <div className="font-mono text-xs text-[#48A842] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Activity className="w-3.5 h-3.5 text-[#48A842]" />
-                    <span>State Machine Transition Sequence:</span>
+                {activeSystem.stateMachineStates && activeSystem.stateMachineStates.length > 0 && (
+                  <div className="p-4 rounded-xl bg-[#0D0E11]/70 border border-[#48A842]/20 mb-6">
+                    <div className="font-mono text-xs text-[#48A842] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <Activity className="w-3.5 h-3.5 text-[#48A842]" />
+                      <span>State Machine Transition Sequence:</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      {activeSystem.stateMachineStates.map((st, i) => (
+                        <React.Fragment key={st}>
+                          <span className="px-2.5 py-1 rounded-md bg-[#141C16] border border-[#48A842]/40 text-[#48A842] font-bold">
+                            {st}
+                          </span>
+                          {i < activeSystem.stateMachineStates.length - 1 && (
+                            <span className="text-[#A1A1AA]">→</span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                    {activeSystem.states.map((st, i) => (
-                      <React.Fragment key={st}>
-                        <span className="px-2.5 py-1 rounded-md bg-[#141C16] border border-[#48A842]/40 text-[#48A842] font-bold">
-                          {st}
-                        </span>
-                        {i < activeSystem.states.length - 1 && (
-                          <span className="text-[#A1A1AA]">→</span>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
+                )}
 
                 {/* Sensors & Actuators Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
-                    <strong className="font-mono text-xs uppercase text-[#D97706] block">
-                      Required Sensor Inputs:
-                    </strong>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeSystem.sensors.map((sn) => (
-                        <span key={sn} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
-                          {sn}
-                        </span>
-                      ))}
+                  {activeSystem.sensors && activeSystem.sensors.length > 0 && (
+                    <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
+                      <strong className="font-mono text-xs uppercase text-[#D97706] block">
+                        Required Sensor Inputs:
+                      </strong>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeSystem.sensors.map((sn) => (
+                          <span key={sn} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
+                            {sn}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
-                    <strong className="font-mono text-xs uppercase text-[#EA580C] block">
-                      Target Actuators & Indicators:
-                    </strong>
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeSystem.actuators.map((ac) => (
-                        <span key={ac} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
-                          {ac}
-                        </span>
-                      ))}
+                  {activeSystem.actuators && activeSystem.actuators.length > 0 && (
+                    <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
+                      <strong className="font-mono text-xs uppercase text-[#EA580C] block">
+                        Target Actuators & Indicators:
+                      </strong>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeSystem.actuators.map((ac) => (
+                          <span key={ac} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
+                            {ac}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             )}
@@ -240,10 +246,10 @@ export default function SimCrashSection() {
                     </div>
 
                     <h4 className="font-serif font-black text-xl text-[#F4F1EA]">
-                      {rnd.title}
+                      {rnd.name}
                     </h4>
                     <div className="font-mono text-[11px] text-[#A1A1AA] uppercase mt-0.5 mb-3">
-                      {rnd.format} • {rnd.duration}
+                      {rnd.focus} • {rnd.duration}
                     </div>
 
                     <p className="text-xs text-[#A1A1AA] leading-relaxed mb-4">
@@ -253,10 +259,10 @@ export default function SimCrashSection() {
 
                   <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
                     <span className="font-mono text-[9px] uppercase tracking-wider text-[#48A842] block mb-1">
-                      Deliverable & Rubric:
+                      Milestone Focus:
                     </span>
                     <div className="font-mono text-xs text-[#F4F1EA]">
-                      {rnd.deliverable}
+                      {rnd.focus}
                     </div>
                   </div>
                 </div>

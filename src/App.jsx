@@ -3,6 +3,7 @@ import { StageProvider, useStage } from './context/StageContext';
 import TactileNoise from './components/TactileNoise';
 import StageCanvas from './components/canvas/StageCanvas';
 import LampPullOverlay from './components/LampPullOverlay';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/ui/Navbar';
 import StoryChapterHUD from './components/ui/StoryChapterHUD';
 import HeroOverlay from './components/ui/HeroOverlay';
@@ -23,21 +24,39 @@ function StageExperience() {
       {/* Main Soundstage Container */}
       <main className="relative min-h-screen bg-[#0D0E11] text-[#A1A1AA] selection:bg-[#C2410C] selection:text-[#F4F1EA]">
         {/* 2. 3D WebGL Canvas: Overhead Lamp, MonopolyHouseDiorama, and CameraRig */}
-        <StageCanvas />
+        <ErrorBoundary fallback={<div className="fixed inset-0 bg-[#0D0E11]" />}>
+          <StageCanvas />
+        </ErrorBoundary>
 
         {/* 3. Initial Soundstage Hanging Lamp Pull-Cord Overlay (When Lamp is Off) */}
         <LampPullOverlay />
 
         {/* 4. HTML UI Overlay Layer */}
         <div className={`relative z-10 w-full transition-opacity duration-700 ${isCameraSettled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-          <Navbar />
-          <StoryChapterHUD />
-          <HeroOverlay />
-          <MonopolySection />
-          <FinalWordSection />
-          <SimCrashSection />
-          <MasterSchedule />
-          <AnimatedFooter />
+          <ErrorBoundary>
+            <Navbar />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <StoryChapterHUD />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <HeroOverlay />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <MonopolySection />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <FinalWordSection />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <SimCrashSection />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <MasterSchedule />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <AnimatedFooter />
+          </ErrorBoundary>
         </div>
       </main>
     </>
