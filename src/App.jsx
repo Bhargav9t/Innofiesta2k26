@@ -4,6 +4,7 @@ import TactileNoise from './components/TactileNoise';
 import StageCanvas from './components/canvas/StageCanvas';
 import LampPullOverlay from './components/LampPullOverlay';
 import Navbar from './components/ui/Navbar';
+import StoryChapterHUD from './components/ui/StoryChapterHUD';
 import HeroOverlay from './components/ui/HeroOverlay';
 import EventsBento from './components/ui/EventsBento';
 import ScheduleAndFooter from './components/ui/ScheduleAndFooter';
@@ -19,7 +20,7 @@ function StageExperience() {
 
       {/* Main Soundstage Container */}
       <main className="relative min-h-screen bg-[#0D0E11] text-[#A1A1AA] selection:bg-[#C2410C] selection:text-[#F4F1EA]">
-        {/* 2. 3D WebGL Canvas: Overhead Lamp, EcoDiorama, and CameraRig */}
+        {/* 2. 3D WebGL Canvas: Overhead Lamp, MonopolyHouseDiorama, and CameraRig */}
         <StageCanvas forceProcedural={forceProcedural} />
 
         {/* 3. Initial Soundstage Hanging Lamp Pull-Cord Overlay (When Lamp is Off) */}
@@ -32,6 +33,7 @@ function StageExperience() {
               forceProcedural={forceProcedural}
               setForceProcedural={setForceProcedural}
             />
+            <StoryChapterHUD />
             <HeroOverlay />
             <EventsBento />
             <ScheduleAndFooter />
