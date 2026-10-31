@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lightbulb, ExternalLink, Menu, X, Box, Layers } from 'lucide-react';
+import { Lightbulb, ExternalLink, Menu, X } from 'lucide-react';
 import { useStage } from '../../context/StageContext';
 
-export default function Navbar({ forceProcedural, setForceProcedural }) {
+export default function Navbar() {
   const { isLampOn, toggleLamp, isCameraSettled } = useStage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cordPulled, setCordPulled] = useState(false);
@@ -76,34 +76,6 @@ export default function Navbar({ forceProcedural, setForceProcedural }) {
             <span>← Main Chapter</span>
             <ExternalLink className="w-3 h-3 text-[#D97706]" />
           </a>
-
-          {/* 3D Model Mode Switcher */}
-          <div className="hidden lg:flex items-center rounded-lg bg-[#121316] border border-[#27272A] p-0.5 shadow-[2px_2px_0px_#0D0E11]">
-            <button
-              onClick={() => setForceProcedural(false)}
-              title="Use GLB Tree Model"
-              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-mono transition-all ${
-                !forceProcedural
-                  ? 'bg-[#EA580C] text-[#F4F1EA] font-semibold'
-                  : 'text-[#A1A1AA] hover:text-[#F4F1EA]'
-              }`}
-            >
-              <Box className="w-2.5 h-2.5" />
-              GLB
-            </button>
-            <button
-              onClick={() => setForceProcedural(true)}
-              title="Use Procedural Clay Sculpt"
-              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-mono transition-all ${
-                forceProcedural
-                  ? 'bg-[#EA580C] text-[#F4F1EA] font-semibold'
-                  : 'text-[#A1A1AA] hover:text-[#F4F1EA]'
-              }`}
-            >
-              <Layers className="w-2.5 h-2.5" />
-              Clay
-            </button>
-          </div>
 
           {/* Miniature Interactive Pull-Cord Switch */}
           <button

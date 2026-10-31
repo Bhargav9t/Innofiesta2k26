@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStage } from '../../context/StageContext';
 import TreeOfInnovation from './TreeOfInnovation';
+import SafeGLBModel, { MODEL_PATHS } from './ModelRegistry';
 
 // ---------------------------------------------------------------------------
 // 1. ORIGAMI WIND TURBINE COMPONENT (Memoized 12 FPS stop-motion)
@@ -552,140 +553,158 @@ function CutawayMiniatureHouse({ isLampOn }) {
     // Slightly crooked Coraline stop-motion orientation
     <group position={[0.2, 0.4, -0.3]} rotation={[0.02, -0.04, 0.015]}>
       {/* ------------------------------------------------------------- */}
-      {/* A. CUTAWAY WALLS & ARCHITECTURE                                */}
+      {/* A. CUTAWAY WALLS & ARCHITECTURE (GLB with Procedural Fallback) */}
       {/* ------------------------------------------------------------- */}
-      {/* Subterranean Stone Foundation Base */}
-      <mesh
+      <SafeGLBModel
+        url={MODEL_PATHS.coraline_house}
         position={[0, -0.4, 0]}
-        geometry={basementFoundationGeo}
-        material={stoneFoundationMat}
-        castShadow
-        receiveShadow
-      />
+        scale={[1.85, 1.85, 1.85]}
+        fallback={
+          <>
+            {/* Subterranean Stone Foundation Base */}
+            <mesh
+              position={[0, -0.4, 0]}
+              geometry={basementFoundationGeo}
+              material={stoneFoundationMat}
+              castShadow
+              receiveShadow
+            />
 
-      {/* Ground Floor Timber Deck */}
-      <mesh
-        position={[0, 0.05, 0]}
-        geometry={mainFloorGeo}
-        material={timberMat}
-        castShadow
-        receiveShadow
-      />
+            {/* Ground Floor Timber Deck */}
+            <mesh
+              position={[0, 0.05, 0]}
+              geometry={mainFloorGeo}
+              material={timberMat}
+              castShadow
+              receiveShadow
+            />
 
-      {/* Middle Floor Divider Ceiling */}
-      <mesh
-        position={[0, 1.8, 0]}
-        geometry={dividerCeilingGeo}
-        material={timberMat}
-        castShadow
-        receiveShadow
-      />
+            {/* Middle Floor Divider Ceiling */}
+            <mesh
+              position={[0, 1.8, 0]}
+              geometry={dividerCeilingGeo}
+              material={timberMat}
+              castShadow
+              receiveShadow
+            />
 
-      {/* Solid Back Wall (weathered dark timber) */}
-      <mesh
-        position={[0, 1.7, -1.35]}
-        geometry={cutawayBackWallGeo}
-        material={timberMat}
-        castShadow
-        receiveShadow
-      />
+            {/* Solid Back Wall (weathered dark timber) */}
+            <mesh
+              position={[0, 1.7, -1.35]}
+              geometry={cutawayBackWallGeo}
+              material={timberMat}
+              castShadow
+              receiveShadow
+            />
 
-      {/* Solid Left Wall (weathered dark timber) */}
-      <mesh
-        position={[-1.72, 1.7, 0]}
-        geometry={leftWallCutawayGeo}
-        material={timberMat}
-        castShadow
-        receiveShadow
-      />
+            {/* Solid Left Wall (weathered dark timber) */}
+            <mesh
+              position={[-1.72, 1.7, 0]}
+              geometry={leftWallCutawayGeo}
+              material={timberMat}
+              castShadow
+              receiveShadow
+            />
 
-      {/* Cutaway Right Wall Partial Frame (leaves front & right open to camera) */}
-      <mesh
-        position={[1.72, 1.7, -0.8]}
-        geometry={new THREE.BoxGeometry(0.18, 3.4, 1.2)}
-        material={timberMat}
-        castShadow
-      />
+            {/* Cutaway Right Wall Partial Frame (leaves front & right open to camera) */}
+            <mesh
+              position={[1.72, 1.7, -0.8]}
+              geometry={new THREE.BoxGeometry(0.18, 3.4, 1.2)}
+              material={timberMat}
+              castShadow
+            />
 
-      {/* Terracotta Gabled Roof (Crooked Gable) */}
-      <group position={[0, 3.5, 0]}>
-        {/* Left Roof Slab */}
-        <mesh
-          position={[-1.15, 0.45, 0]}
-          rotation={[0, 0, 0.48]}
-          geometry={roofSlabLeftGeo}
-          material={terracottaRoofMat}
-          castShadow
-          receiveShadow
-        />
-        {/* Right Roof Slab */}
-        <mesh
-          position={[1.15, 0.45, 0]}
-          rotation={[0, 0, -0.48]}
-          geometry={roofSlabRightGeo}
-          material={terracottaRoofMat}
-          castShadow
-          receiveShadow
-        />
-        {/* Crooked Chimney */}
-        <mesh
-          position={[0.9, 0.8, -0.5]}
-          rotation={[0.08, 0, 0.12]}
-          geometry={crookedChimneyGeo}
-          material={stoneFoundationMat}
-          castShadow
-        />
-      </group>
+            {/* Terracotta Gabled Roof (Crooked Gable) */}
+            <group position={[0, 3.5, 0]}>
+              {/* Left Roof Slab */}
+              <mesh
+                position={[-1.15, 0.45, 0]}
+                rotation={[0, 0, 0.48]}
+                geometry={roofSlabLeftGeo}
+                material={terracottaRoofMat}
+                castShadow
+                receiveShadow
+              />
+              {/* Right Roof Slab */}
+              <mesh
+                position={[1.15, 0.45, 0]}
+                rotation={[0, 0, -0.48]}
+                geometry={roofSlabRightGeo}
+                material={terracottaRoofMat}
+                castShadow
+                receiveShadow
+              />
+              {/* Crooked Chimney */}
+              <mesh
+                position={[0.9, 0.8, -0.5]}
+                rotation={[0.08, 0, 0.12]}
+                geometry={crookedChimneyGeo}
+                material={stoneFoundationMat}
+                castShadow
+              />
+            </group>
+          </>
+        }
+      />
 
       {/* ------------------------------------------------------------- */}
       {/* B. ROOM 1: GROUND FLOOR — THE MONOPOLY RESOURCE VAULT          */}
       {/* ------------------------------------------------------------- */}
       <group position={[0, 0.12, 0]}>
-        {/* Drafting Table with Blueprint */}
-        <group position={[-0.7, 0, 0.2]} rotation={[0, 0.15, 0]}>
-          <mesh
-            position={[0, 0.65, 0]}
-            geometry={draftingTableGeo}
-            material={woodCraftMat}
-            castShadow
-          />
-          {/* Table Legs */}
-          <mesh position={[-0.5, 0.32, -0.25]} geometry={draftingLegGeo} material={timberMat} />
-          <mesh position={[0.5, 0.32, -0.25]} geometry={draftingLegGeo} material={timberMat} />
-          <mesh position={[-0.5, 0.32, 0.25]} geometry={draftingLegGeo} material={timberMat} />
-          <mesh position={[0.5, 0.32, 0.25]} geometry={draftingLegGeo} material={timberMat} />
+        <SafeGLBModel
+          url={MODEL_PATHS.room1}
+          position={[0, 0, 0]}
+          scale={[1.35, 1.35, 1.35]}
+          fallback={
+            <>
+              {/* Drafting Table with Blueprint */}
+              <group position={[-0.7, 0, 0.2]} rotation={[0, 0.15, 0]}>
+                <mesh
+                  position={[0, 0.65, 0]}
+                  geometry={draftingTableGeo}
+                  material={woodCraftMat}
+                  castShadow
+                />
+                {/* Table Legs */}
+                <mesh position={[-0.5, 0.32, -0.25]} geometry={draftingLegGeo} material={timberMat} />
+                <mesh position={[0.5, 0.32, -0.25]} geometry={draftingLegGeo} material={timberMat} />
+                <mesh position={[-0.5, 0.32, 0.25]} geometry={draftingLegGeo} material={timberMat} />
+                <mesh position={[0.5, 0.32, 0.25]} geometry={draftingLegGeo} material={timberMat} />
 
-          {/* Unrolled Blueprint Paper */}
-          <mesh position={[0, 0.7, 0]} rotation={[0, 0.1, 0]}>
-            <planeGeometry args={[0.9, 0.5]} />
-            <meshStandardMaterial color="#38BDF8" roughness={0.8} flatShading />
-          </mesh>
+                {/* Unrolled Blueprint Paper */}
+                <mesh position={[0, 0.7, 0]} rotation={[0, 0.1, 0]}>
+                  <planeGeometry args={[0.9, 0.5]} />
+                  <meshStandardMaterial color="#38BDF8" roughness={0.8} flatShading />
+                </mesh>
 
-          {/* Rolled Blueprint Scrolls */}
-          <mesh
-            position={[0.35, 0.74, 0.18]}
-            rotation={[0, 0, Math.PI / 2]}
-            geometry={scrollPaperGeo}
-            material={parchmentMat}
-          />
-        </group>
+                {/* Rolled Blueprint Scrolls */}
+                <mesh
+                  position={[0.35, 0.74, 0.18]}
+                  rotation={[0, 0, Math.PI / 2]}
+                  geometry={scrollPaperGeo}
+                  material={parchmentMat}
+                />
+              </group>
 
-        {/* Stacked Resource Crates */}
-        <group position={[0.9, 0, -0.3]}>
-          <mesh position={[0, 0.28, 0]} geometry={crateLargeGeo} material={woodCraftMat} castShadow />
-          <mesh
-            position={[-0.1, 0.74, 0.05]}
-            rotation={[0, 0.25, 0]}
-            geometry={crateSmallGeo}
-            material={woodCraftMat}
-            castShadow
-          />
-          {/* Small Terracotta Accent Box */}
-          <mesh position={[0.3, 0.2, 0.35]}>
-            <boxGeometry args={[0.35, 0.35, 0.35]} />
-            <meshStandardMaterial color="#C2410C" roughness={0.85} flatShading />
-          </mesh>
-        </group>
+              {/* Stacked Resource Crates */}
+              <group position={[0.9, 0, -0.3]}>
+                <mesh position={[0, 0.28, 0]} geometry={crateLargeGeo} material={woodCraftMat} castShadow />
+                <mesh
+                  position={[-0.1, 0.74, 0.05]}
+                  rotation={[0, 0.25, 0]}
+                  geometry={crateSmallGeo}
+                  material={woodCraftMat}
+                  castShadow
+                />
+                {/* Small Terracotta Accent Box */}
+                <mesh position={[0.3, 0.2, 0.35]}>
+                  <boxGeometry args={[0.35, 0.35, 0.35]} />
+                  <meshStandardMaterial color="#C2410C" roughness={0.85} flatShading />
+                </mesh>
+              </group>
+            </>
+          }
+        />
 
         {/* Glowing Warm Amber Vault Lantern */}
         <group position={[0.4, 1.4, -0.8]}>
@@ -700,29 +719,38 @@ function CutawayMiniatureHouse({ isLampOn }) {
       {/* C. ROOM 2: UPPER ATTIC — THE FINAL WORD DEBATE PARLOR          */}
       {/* ------------------------------------------------------------- */}
       <group position={[0, 1.88, 0]}>
-        {/* Orator's Rostrum / Wooden Podium */}
-        <group position={[0, 0, 0.1]}>
-          <mesh position={[0, 0.42, 0]} geometry={podiumColumnGeo} material={timberMat} castShadow />
-          <mesh
-            position={[0, 0.88, 0.05]}
-            rotation={[0.2, 0, 0]}
-            geometry={podiumTopGeo}
-            material={woodCraftMat}
-            castShadow
-          />
-          {/* Speech Notes on Podium */}
-          <mesh position={[0, 0.94, 0.05]} rotation={[0.2, 0, 0]}>
-            <planeGeometry args={[0.35, 0.25]} />
-            <meshStandardMaterial color="#F4F1EA" roughness={0.85} flatShading />
-          </mesh>
-        </group>
+        <SafeGLBModel
+          url={MODEL_PATHS.room2}
+          position={[0, 0, 0]}
+          scale={[1.3, 1.3, 1.3]}
+          fallback={
+            <>
+              {/* Orator's Rostrum / Wooden Podium */}
+              <group position={[0, 0, 0.1]}>
+                <mesh position={[0, 0.42, 0]} geometry={podiumColumnGeo} material={timberMat} castShadow />
+                <mesh
+                  position={[0, 0.88, 0.05]}
+                  rotation={[0.2, 0, 0]}
+                  geometry={podiumTopGeo}
+                  material={woodCraftMat}
+                  castShadow
+                />
+                {/* Speech Notes on Podium */}
+                <mesh position={[0, 0.94, 0.05]} rotation={[0.2, 0, 0]}>
+                  <planeGeometry args={[0.35, 0.25]} />
+                  <meshStandardMaterial color="#F4F1EA" roughness={0.85} flatShading />
+                </mesh>
+              </group>
 
-        {/* Floating / Fluttering Speech Pages */}
-        <group ref={floatingPapersRef} position={[0, 0, 0]}>
-          <mesh position={[-0.7, 0.7, 0.3]} geometry={speechPageGeo} material={parchmentMat} />
-          <mesh position={[0.65, 0.9, 0.2]} geometry={speechPageGeo} material={parchmentMat} />
-          <mesh position={[-0.5, 1.2, -0.2]} geometry={speechPageGeo} material={parchmentMat} />
-        </group>
+              {/* Floating / Fluttering Speech Pages */}
+              <group ref={floatingPapersRef} position={[0, 0, 0]}>
+                <mesh position={[-0.7, 0.7, 0.3]} geometry={speechPageGeo} material={parchmentMat} />
+                <mesh position={[0.65, 0.9, 0.2]} geometry={speechPageGeo} material={parchmentMat} />
+                <mesh position={[-0.5, 1.2, -0.2]} geometry={speechPageGeo} material={parchmentMat} />
+              </group>
+            </>
+          }
+        />
 
         {/* Spotlight Beam in Attic */}
         {isLampOn && (
@@ -734,33 +762,42 @@ function CutawayMiniatureHouse({ isLampOn }) {
       {/* D. ROOM 3: SUBTERRANEAN BASEMENT — SIM-CRASH CONTROL BUNKER    */}
       {/* ------------------------------------------------------------- */}
       <group position={[0, -0.4, 0]}>
-        {/* Operator Console Desk with Terminal Screen */}
-        <group position={[-0.6, 0.1, 0.2]}>
-          <mesh position={[0, 0.22, 0]} geometry={consoleDeskGeo} material={timberMat} castShadow />
-          {/* Glowing Green State Machine Terminal */}
-          <mesh position={[0, 0.52, -0.1]} rotation={[-0.25, 0, 0]}>
-            <boxGeometry args={[0.7, 0.35, 0.05]} />
-            <primitive object={consoleScreenMat} attach="material" />
-          </mesh>
-        </group>
+        <SafeGLBModel
+          url={MODEL_PATHS.room3}
+          position={[0, 0, 0]}
+          scale={[1.3, 1.3, 1.3]}
+          fallback={
+            <>
+              {/* Operator Console Desk with Terminal Screen */}
+              <group position={[-0.6, 0.1, 0.2]}>
+                <mesh position={[0, 0.22, 0]} geometry={consoleDeskGeo} material={timberMat} castShadow />
+                {/* Glowing Green State Machine Terminal */}
+                <mesh position={[0, 0.52, -0.1]} rotation={[-0.25, 0, 0]}>
+                  <boxGeometry args={[0.7, 0.35, 0.05]} />
+                  <primitive object={consoleScreenMat} attach="material" />
+                </mesh>
+              </group>
 
-        {/* Interlocking Clockwork Safety Gears */}
-        <group ref={clockworkRef} position={[0.7, 0.35, -0.4]}>
-          {/* Large Rusted Bronze Gear */}
-          <mesh
-            position={[0, 0, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            geometry={gearLgGeo}
-            material={gearMat}
-          />
-          {/* Small Interlocking Gear */}
-          <mesh
-            position={[0.5, 0.12, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            geometry={gearSmGeo}
-            material={gearMat}
-          />
-        </group>
+              {/* Interlocking Clockwork Safety Gears */}
+              <group ref={clockworkRef} position={[0.7, 0.35, -0.4]}>
+                {/* Large Rusted Bronze Gear */}
+                <mesh
+                  position={[0, 0, 0]}
+                  rotation={[Math.PI / 2, 0, 0]}
+                  geometry={gearLgGeo}
+                  material={gearMat}
+                />
+                {/* Small Interlocking Gear */}
+                <mesh
+                  position={[0.5, 0.12, 0]}
+                  rotation={[Math.PI / 2, 0, 0]}
+                  geometry={gearSmGeo}
+                  material={gearMat}
+                />
+              </group>
+            </>
+          }
+        />
 
         {/* Flashing Crash Warning Beacon */}
         <group ref={warningBeaconRef} position={[0.8, 0.1, 0.4]}>
@@ -782,7 +819,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
 // 4. MAIN MONOPOLY HOUSE DIORAMA SCENE COMPONENT
 // Combines Board, Cutaway House, Tree of Innovation, and Wind Turbines
 // ---------------------------------------------------------------------------
-export default function MonopolyHouseDiorama({ forceProcedural = false }) {
+export default function MonopolyHouseDiorama() {
   const { isLampOn } = useStage();
   const dioramaRef = useRef();
 
@@ -796,23 +833,32 @@ export default function MonopolyHouseDiorama({ forceProcedural = false }) {
 
       {/* 3. Twisted Tree of Innovation Anchored in Board Courtyard */}
       <group position={[-2.1, 0.15, 1.1]} scale={[0.85, 0.85, 0.85]}>
-        <TreeOfInnovation isLampOn={isLampOn} forceProcedural={forceProcedural} />
+        <TreeOfInnovation isLampOn={isLampOn} />
       </group>
 
-      {/* 4. Origami Wind Turbines on the Right Courtyard Ridge */}
-      <OrigamiTurbine
-        position={[2.4, 0.16, -1.6]}
-        scale={0.8}
-        speed={1.8}
-        offset={0.4}
-        isLampOn={isLampOn}
-      />
-      <OrigamiTurbine
-        position={[2.9, 0.16, 0.2]}
-        scale={0.65}
-        speed={2.4}
-        offset={1.2}
-        isLampOn={isLampOn}
+      {/* 4. Courtyard Lawn Elements & Wind Turbines (GLB with Fallback) */}
+      <SafeGLBModel
+        url={MODEL_PATHS.lawn_stuff}
+        position={[2.4, 0.16, -0.6]}
+        scale={[1.5, 1.5, 1.5]}
+        fallback={
+          <>
+            <OrigamiTurbine
+              position={[2.4, 0.16, -1.6]}
+              scale={0.8}
+              speed={1.8}
+              offset={0.4}
+              isLampOn={isLampOn}
+            />
+            <OrigamiTurbine
+              position={[2.9, 0.16, 0.2]}
+              scale={0.65}
+              speed={2.4}
+              offset={1.2}
+              isLampOn={isLampOn}
+            />
+          </>
+        }
       />
     </group>
   );

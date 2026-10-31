@@ -1,10 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
 /* oxlint-disable react/only-export-components */
 import React, { Component, Suspense, useMemo, useRef, forwardRef } from 'react';
-import { useGLTF, Clone } from '@react-three/drei';
+import { useGLTF } from '@react-three/drei';
+import * as THREE from 'three';
 
 // ---------------------------------------------------------------------------
-// 1. MODEL_PATHS DICTIONARY (15 Target GLB Models Across 5 Priority Tiers)
+// 1. MODEL_PATHS DICTIONARY (Real 3D GLB Models & Aliases)
 // ---------------------------------------------------------------------------
 export const MODEL_PATHS = {
   // Priority 1: Centerpiece Architecture & Master Lighting
@@ -15,40 +16,48 @@ export const MODEL_PATHS = {
   overheadLamp: '/models/overhead_lamp.glb',
 
   // Priority 2 (Room 1 — Ground Floor Vault)
-  drafting_table: '/models/drafting_table.glb',
-  draftingTable: '/models/drafting_table.glb',
-  resource_crates: '/models/resource_crates.glb',
-  resourceCrates: '/models/resource_crates.glb',
-  vault_lantern: '/models/vault_lantern.glb',
-  vaultLantern: '/models/vault_lantern.glb',
+  room1: '/models/room1.glb',
+  room1Vault: '/models/room1.glb',
+  drafting_table: '/models/room1.glb',
+  draftingTable: '/models/room1.glb',
+  resource_crates: '/models/room1.glb',
+  resourceCrates: '/models/room1.glb',
+  vault_lantern: '/models/room1.glb',
+  vaultLantern: '/models/room1.glb',
 
   // Priority 3 (Room 2 — Upper Attic Parlor)
-  debate_podium: '/models/debate_podium.glb',
-  debatePodium: '/models/debate_podium.glb',
-  speech_pages: '/models/speech_pages.glb',
+  room2: '/models/room2.glb',
+  room2Attic: '/models/room2.glb',
+  debate_podium: '/models/room2.glb',
+  debatePodium: '/models/room2.glb',
+  speech_pages: '/models/room2.glb',
   speechPages: '/models/speech_pages.glb',
-  attic_spotlight: '/models/attic_spotlight.glb',
-  atticSpotlight: '/models/attic_spotlight.glb',
+  attic_spotlight: '/models/room2.glb',
+  atticSpotlight: '/models/room2.glb',
 
   // Priority 4 (Room 3 — Basement Bunker)
-  control_console: '/models/control_console.glb',
-  controlConsole: '/models/control_console.glb',
-  clockwork_gears: '/models/clockwork_gears.glb',
-  clockworkGears: '/models/clockwork_gears.glb',
-  warning_beacon: '/models/warning_beacon.glb',
-  warningBeacon: '/models/warning_beacon.glb',
+  room3: '/models/room3.glb',
+  room3Bunker: '/models/room3.glb',
+  control_console: '/models/room3.glb',
+  controlConsole: '/models/room3.glb',
+  clockwork_gears: '/models/room3.glb',
+  clockworkGears: '/models/room3.glb',
+  warning_beacon: '/models/room3.glb',
+  warningBeacon: '/models/room3.glb',
 
-  // Priority 5 (Perimeter Monopoly Board)
+  // Priority 5 (Perimeter Monopoly Board & Courtyard)
+  lawn_stuff: '/models/lawn_stuff.glb',
+  lawnStuff: '/models/lawn_stuff.glb',
+  origami_turbine: '/models/lawn_stuff.glb',
+  origamiTurbine: '/models/lawn_stuff.glb',
   gear_token: '/models/gear_token.glb',
   gearToken: '/models/gear_token.glb',
   clay_dice: '/models/clay_dice.glb',
   clayDice: '/models/clay_dice.glb',
-  origami_turbine: '/models/origami_turbine.glb',
-  origamiTurbine: '/models/origami_turbine.glb',
 };
 
 // ---------------------------------------------------------------------------
-// Grouped Priority Tiers for Pipeline Orchestration & Asset Management
+// Grouped Priority Tiers for Asset Pipeline
 // ---------------------------------------------------------------------------
 export const MODEL_PRIORITIES = {
   priority1: {
@@ -62,53 +71,41 @@ export const MODEL_PRIORITIES = {
   priority2: {
     label: 'Room 1 — Ground Floor Vault (Innovation Monopoly)',
     models: {
-      drafting_table: MODEL_PATHS.drafting_table,
-      resource_crates: MODEL_PATHS.resource_crates,
-      vault_lantern: MODEL_PATHS.vault_lantern,
+      room1: MODEL_PATHS.room1,
     },
   },
   priority3: {
     label: 'Room 2 — Upper Attic Parlor (The Final Word)',
     models: {
-      debate_podium: MODEL_PATHS.debate_podium,
-      speech_pages: MODEL_PATHS.speech_pages,
-      attic_spotlight: MODEL_PATHS.attic_spotlight,
+      room2: MODEL_PATHS.room2,
     },
   },
   priority4: {
     label: 'Room 3 — Basement Bunker (Sim-Crash Safety Systems)',
     models: {
-      control_console: MODEL_PATHS.control_console,
-      clockwork_gears: MODEL_PATHS.clockwork_gears,
-      warning_beacon: MODEL_PATHS.warning_beacon,
+      room3: MODEL_PATHS.room3,
     },
   },
   priority5: {
     label: 'Perimeter Monopoly Board (Interactive Game Elements)',
     models: {
-      gear_token: MODEL_PATHS.gear_token,
-      clay_dice: MODEL_PATHS.clay_dice,
-      origami_turbine: MODEL_PATHS.origami_turbine,
+      lawn_stuff: MODEL_PATHS.lawn_stuff,
     },
   },
 };
 
 // ---------------------------------------------------------------------------
-// 2. CORALINE STOP-MOTION MATERIALITY PIPELINE
-// Enforces tactile matte surface properties:
-// - castShadow & receiveShadow on every mesh
-// - roughness: 0.88, metalness: 0.15 for clay / wood / parchment
-// - roughness: 0.88, metalness: 0.70 for brass / iron / gears
-// - Preserves emissive materials on bulbs, CRT screens, lanterns, and warning beacons
+// 2. CORALINE STOP-MOTION MATERIALITY PIPELINE & PERFORMANCE ENHANCER
 // ---------------------------------------------------------------------------
 export function applyCoralineMateriality(root) {
   if (!root) return;
 
   root.traverse((node) => {
     if (node.isMesh) {
-      // 1. Enable shadows across all meshes
+      // 1. Shadows and Frustum Culling (High Performance)
       node.castShadow = true;
       node.receiveShadow = true;
+      node.frustumCulled = true;
 
       // 2. Stop-motion Coraline surface treatment
       if (node.material) {
@@ -121,6 +118,12 @@ export function applyCoralineMateriality(root) {
           const matName = (mat.name || '').toLowerCase();
           const ident = `${nodeName} ${matName}`;
 
+          // Texture filtering performance optimization
+          if (mat.map) {
+            mat.map.generateMipmaps = true;
+            mat.map.minFilter = THREE.LinearMipmapLinearFilter;
+          }
+
           // Check if material is emissive (bulbs, CRT monitors, lanterns, beacons)
           const hasEmissiveColor = mat.emissive && (
             mat.emissive.r > 0.02 ||
@@ -131,23 +134,21 @@ export function applyCoralineMateriality(root) {
           const isLuminousIdent = /bulb|light|lamp|screen|crt|lantern|glow|emissive|neon|flame|fire|beacon|hazard|indicator|warning/.test(ident);
 
           if (hasEmissiveColor || hasEmissiveIntensity || isLuminousIdent) {
-            // Preserve and amplify emissive glow for bulbs, screens, and lanterns
+            // Preserve emissive glow for bulbs, screens, and lanterns
             if (mat.emissiveIntensity === undefined || mat.emissiveIntensity < 0.6) {
               mat.emissiveIntensity = 1.6;
             }
             if (!hasEmissiveColor && mat.color && isLuminousIdent) {
               mat.emissive = mat.color.clone();
             }
-            // Keep surface tactile and avoid harsh plastic gloss
             if (mat.roughness !== undefined && mat.roughness < 0.25) {
               mat.roughness = 0.25;
             }
           } else {
-            // Determine whether metallic (brass, iron, steel, bronze, gears) or organic (clay, timber, paper)
+            // Metallic vs organic matte
             const isMetallic = (typeof mat.metalness === 'number' && mat.metalness > 0.38) ||
               /metal|brass|iron|steel|copper|gold|bronze|gear|clockwork|chrome|coin|conduit|pipe|hinge|screw|rivet/.test(ident);
 
-            // Enforce tactile matte Coraline stop-motion aesthetic
             mat.roughness = 0.88;
             mat.metalness = isMetallic ? 0.70 : 0.15;
           }
@@ -161,7 +162,6 @@ export function applyCoralineMateriality(root) {
 
 // ---------------------------------------------------------------------------
 // 3. REACT ERROR BOUNDARY FOR RESILIENT GLB LOADING
-// Catches 404 / parsing exceptions when a GLB model is missing, safely rendering fallback.
 // ---------------------------------------------------------------------------
 export class ModelErrorBoundary extends Component {
   constructor(props) {
@@ -175,7 +175,7 @@ export class ModelErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     console.info(
-      `[SafeGLBModel] GLB model at "${this.props.url}" unavailable or failed to load. Rendering procedural fallback.`,
+      `[SafeGLBModel] GLB model at "${this.props.url}" unavailable. Rendering procedural fallback.`,
       error?.message || error
     );
     if (this.props.onError) {
@@ -194,7 +194,8 @@ export class ModelErrorBoundary extends Component {
 }
 
 // ---------------------------------------------------------------------------
-// 4. INTERNAL GLB LOADER COMPONENT (Calls useGLTF & Clone)
+// 4. INTERNAL GLB LOADER COMPONENT
+// Clones scene graph once and applies frustum culling & materiality
 // ---------------------------------------------------------------------------
 const InternalGLBModel = forwardRef(function InternalGLBModel(
   {
@@ -211,20 +212,18 @@ const InternalGLBModel = forwardRef(function InternalGLBModel(
   const internalRef = useRef();
   const activeRef = ref || internalRef;
 
-  // Clone scene and apply Coraline stop-motion materiality
+  // Memoized scene graph with Coraline stop-motion materiality
   const processedScene = useMemo(() => {
     if (!scene) return null;
 
-    // Deep clone scene hierarchy so multiple instances remain independent
     const cloned = scene.clone(true);
     applyCoralineMateriality(cloned);
 
-    // Optional user callback to traverse and tag specific child meshes or bones
     if (typeof onMeshReady === 'function') {
       try {
         onMeshReady(cloned);
       } catch (err) {
-        console.warn(`[SafeGLBModel] onMeshReady callback threw an error for "${url}":`, err);
+        console.warn(`[SafeGLBModel] onMeshReady error for "${url}":`, err);
       }
     }
 
@@ -241,16 +240,13 @@ const InternalGLBModel = forwardRef(function InternalGLBModel(
       scale={scale}
       {...restProps}
     >
-      <Clone object={processedScene} castShadow receiveShadow />
+      <primitive object={processedScene} />
     </group>
   );
 });
 
 // ---------------------------------------------------------------------------
 // 5. SAFE GLB MODEL EXPORT
-// Wraps Error Boundary and Suspense to gracefully fall back to procedural
-// geometry if the GLB file has not yet been placed in public/models/.
-// Passing key={url} to ModelErrorBoundary automatically resets error state if url changes.
 // ---------------------------------------------------------------------------
 export const SafeGLBModel = forwardRef(function SafeGLBModel(
   {
@@ -291,7 +287,7 @@ export function preloadModel(url) {
       useGLTF.preload(url);
     }
   } catch {
-    // Suppress preload errors for models that are pending generation
+    // Suppress preload errors
   }
 }
 

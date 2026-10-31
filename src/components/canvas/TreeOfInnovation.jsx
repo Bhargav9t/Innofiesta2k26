@@ -124,7 +124,7 @@ export function ProceduralTree({ isLampOn = true }) {
 // ---------------------------------------------------------------------------
 // Main Centerpiece Loader with ErrorBoundary & Procedural Fallback
 // ---------------------------------------------------------------------------
-export default function TreeOfInnovation({ isLampOn = true, forceProcedural = false }) {
+export default function TreeOfInnovation({ isLampOn = true }) {
   const groupRef = useRef();
   const fallback = useMemo(() => <ProceduralTree isLampOn={isLampOn} />, [isLampOn]);
 
@@ -134,10 +134,6 @@ export default function TreeOfInnovation({ isLampOn = true, forceProcedural = fa
     const steppedTime = Math.floor(clock.getElapsedTime() * 12) / 12;
     groupRef.current.rotation.z = Math.sin(steppedTime * 1.8) * 0.02;
   });
-
-  if (forceProcedural) {
-    return fallback;
-  }
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>

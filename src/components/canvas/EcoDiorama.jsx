@@ -355,7 +355,7 @@ function AtmosphericSpores({ count = 40, isLampOn }) {
 // ---------------------------------------------------------------------------
 // MAIN EcoDiorama Component
 // ---------------------------------------------------------------------------
-export default function EcoDiorama({ forceProcedural = false }) {
+export default function EcoDiorama() {
   const { isLampOn, activeSection } = useStage();
   const dioramaRef = useRef();
   const targetRotationY = useRef(0);

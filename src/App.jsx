@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StageProvider, useStage } from './context/StageContext';
 import TactileNoise from './components/TactileNoise';
 import StageCanvas from './components/canvas/StageCanvas';
@@ -13,7 +13,6 @@ import MasterSchedule from './components/ui/MasterSchedule';
 
 function StageExperience() {
   const { isCameraSettled } = useStage();
-  const [forceProcedural, setForceProcedural] = useState(false);
 
   return (
     <>
@@ -23,7 +22,7 @@ function StageExperience() {
       {/* Main Soundstage Container */}
       <main className="relative min-h-screen bg-[#0D0E11] text-[#A1A1AA] selection:bg-[#C2410C] selection:text-[#F4F1EA]">
         {/* 2. 3D WebGL Canvas: Overhead Lamp, MonopolyHouseDiorama, and CameraRig */}
-        <StageCanvas forceProcedural={forceProcedural} />
+        <StageCanvas />
 
         {/* 3. Initial Soundstage Hanging Lamp Pull-Cord Overlay (When Lamp is Off) */}
         <LampPullOverlay />
@@ -31,10 +30,7 @@ function StageExperience() {
         {/* 4. HTML UI Overlay Layer: ONLY rendered once the camera pan settles down to the diorama! */}
         {isCameraSettled && (
           <div className="relative z-10 w-full animate-fade-in">
-            <Navbar
-              forceProcedural={forceProcedural}
-              setForceProcedural={setForceProcedural}
-            />
+            <Navbar />
             <StoryChapterHUD />
             <HeroOverlay />
             <MonopolySection />

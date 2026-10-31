@@ -17,15 +17,21 @@ function CanvasLoader() {
   );
 }
 
-export default function StageCanvas({ forceProcedural = false }) {
+export default function StageCanvas() {
   const { isLampOn } = useStage();
 
   return (
     <div className="fixed inset-0 w-full h-full pointer-events-auto z-0 bg-[#050505] overflow-hidden">
       <Canvas
         shadows
+        dpr={[1, 1.5]}
         camera={{ position: [0, 7.6, 7.8], fov: 42 }}
-        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+        gl={{
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance',
+          stencil: false,
+        }}
         className="w-full h-full"
       >
         {/* Pure Soundstage Void Background (Pure monochrome black when off) */}
@@ -74,7 +80,7 @@ export default function StageCanvas({ forceProcedural = false }) {
         {/* MonopolyHouseDiorama: ONLY mounted and visible once the lamp powers ON! */}
         {isLampOn && (
           <Suspense fallback={<CanvasLoader />}>
-            <MonopolyHouseDiorama forceProcedural={forceProcedural} />
+            <MonopolyHouseDiorama />
           </Suspense>
         )}
 
