@@ -28,19 +28,17 @@ function StageExperience() {
         {/* 3. Initial Soundstage Hanging Lamp Pull-Cord Overlay (When Lamp is Off) */}
         <LampPullOverlay />
 
-        {/* 4. HTML UI Overlay Layer: ONLY rendered once the camera pan settles down to the diorama! */}
-        {isCameraSettled && (
-          <div className="relative z-10 w-full animate-fade-in">
-            <Navbar />
-            <StoryChapterHUD />
-            <HeroOverlay />
-            <MonopolySection />
-            <FinalWordSection />
-            <SimCrashSection />
-            <MasterSchedule />
-            <AnimatedFooter />
-          </div>
-        )}
+        {/* 4. HTML UI Overlay Layer */}
+        <div className={`relative z-10 w-full transition-opacity duration-700 ${isCameraSettled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+          <Navbar />
+          <StoryChapterHUD />
+          <HeroOverlay />
+          <MonopolySection />
+          <FinalWordSection />
+          <SimCrashSection />
+          <MasterSchedule />
+          <AnimatedFooter />
+        </div>
       </main>
     </>
   );

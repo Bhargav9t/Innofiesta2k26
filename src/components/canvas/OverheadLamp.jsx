@@ -142,10 +142,10 @@ export default function OverheadLamp() {
   }, [isLampOn]);
 
   // Camera lookAt target vector (centered on the lamp body)
-  const lookTargetRef = useRef(new THREE.Vector3(0, 6.0, 0));
-  const hasAnimatedRef = useRef(false);
+  const lookTargetRef = useRef(new THREE.Vector3(0, 1.0, 0));
+  const hasAnimatedRef = useRef(isCameraSettled);
 
-  // Initialize camera position based on lamp state (framed centered & clean)
+  // Initialize camera position based on lamp state
   useEffect(() => {
     if (!isLampOn) {
       camera.position.set(0, 6.2, 5.0);
@@ -153,6 +153,34 @@ export default function OverheadLamp() {
       camera.lookAt(0, 6.0, 0);
       setIsCameraSettled(false);
       hasAnimatedRef.current = false;
+    } else if (isLampOn && !isCameraSettled) {
+      // Lamp turned on: animate camera down into diorama overview over 2.0s
+      hasAnimatedRef.current = true;
+      const camTl = gsap.timeline({
+        onComplete: () => {
+          setIsCameraSettled(true);
+        },
+      });
+
+      camTl.to(camera.position, {
+        x: 0,
+        y: 3.8,
+        z: 9.5,
+        duration: 2.0,
+        ease: 'power3.inOut',
+      });
+
+      camTl.to(
+        lookTargetRef.current,
+        {
+          x: 0,
+          y: 1.0,
+          z: 0,
+          duration: 2.0,
+          ease: 'power3.inOut',
+        },
+        '<'
+      );
     } else if (isLampOn && isCameraSettled) {
       camera.position.set(0, 3.8, 9.5);
       lookTargetRef.current.set(0, 1.0, 0);
@@ -165,7 +193,10 @@ export default function OverheadLamp() {
   // POWER TRIGGER & CAMERA FLIGHT (Activated on pull > 0.35 or quick click)
   // ---------------------------------------------------------------------------
   const triggerPull = () => {
-    if (isLampOn) return;
+    if (isLampOn) {
+      setIsLampOn(false);
+      return;
+    }
 
     // Flash tungsten filament emissive intensity to #EA580C
     if (filamentMatRef.current) {
@@ -179,34 +210,6 @@ export default function OverheadLamp() {
 
     // Turn on the lamp (burst of warm amber & spotlight)
     setIsLampOn(true);
-
-    // GSAP Camera Transition from [0, 6.2, 5.0] down to Hero diorama overview at [0, 3.8, 9.5] over 2.2s
-    hasAnimatedRef.current = true;
-    const camTl = gsap.timeline({
-      onComplete: () => {
-        setIsCameraSettled(true);
-      },
-    });
-
-    camTl.to(camera.position, {
-      x: 0,
-      y: 3.8,
-      z: 9.5,
-      duration: 2.2,
-      ease: 'power3.inOut',
-    });
-
-    camTl.to(
-      lookTargetRef.current,
-      {
-        x: 0,
-        y: 1.0,
-        z: 0,
-        duration: 2.2,
-        ease: 'power3.inOut',
-      },
-      '<'
-    );
   };
 
   // ---------------------------------------------------------------------------

@@ -6,13 +6,20 @@ export const StageContext = createContext(null);
 const STORAGE_KEY = 'innofiesta_lamp_on';
 
 export function StageProvider({ children }) {
-  // 1. isLampOn: defaults to false so the user always sees the hanging lamp at the start
-  const [isLampOn, setIsLampOnState] = useState(false);
+  // 1. isLampOn: defaults to true so the site is instantly active, illuminated and populated
+  const [isLampOn, setIsLampOnState] = useState(() => {
+    try {
+      const stored = sessionStorage.getItem(STORAGE_KEY);
+      return stored !== null ? stored === 'true' : true;
+    } catch {
+      return true;
+    }
+  });
 
-  // 2. isCameraSettled: false until camera finishes panning down from lightbulb to diorama
-  const [isCameraSettled, setIsCameraSettled] = useState(false);
+  // 2. isCameraSettled: defaults to true so hero, 3D house, tracks, and footer are immediately visible
+  const [isCameraSettled, setIsCameraSettled] = useState(true);
 
-  // 3. activeSection: tracks scroll progress across diorama waypoints (0 to 3)
+  // 3. activeSection: tracks scroll progress across diorama waypoints (0 to 4)
   const [activeSection, setActiveSection] = useState(0);
 
   // Setter for isLampOn with sessionStorage sync
