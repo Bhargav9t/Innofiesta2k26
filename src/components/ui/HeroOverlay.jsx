@@ -1,0 +1,174 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Sparkles, ChevronDown, Award } from 'lucide-react';
+import { useStage } from '../../context/StageContext';
+
+// Target Fest Date: March 27, 2026
+const TARGET_DATE = new Date('2026-03-27T09:00:00+05:30').getTime();
+
+export default function HeroOverlay() {
+  const { isCameraSettled } = useStage();
+
+  // Mechanical Flip Countdown Timer State
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const calculateTime = () => {
+      const now = new Date().getTime();
+      const diff = Math.max(TARGET_DATE - now, 0);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      setTimeLeft({ days, hours, minutes, seconds });
+    };
+
+    calculateTime();
+    const interval = setInterval(calculateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  if (!isCameraSettled) return null;
+
+  return (
+    <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 lg:px-24 pt-28 pb-16 max-w-7xl mx-auto pointer-events-none select-none">
+      {/* Top Left: Stitched Badge & Main Headline */}
+      <motion.div
+        initial={{ opacity: 0, y: 35 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="max-w-2xl pointer-events-auto"
+      >
+        {/* Stitched Header Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E2024]/90 border border-dashed border-[#C2410C]/60 text-[#D97706] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
+          <span>HITAM'S FLAGSHIP SUSTAINABILITY & INNOVATION FEST</span>
+        </div>
+
+        {/* Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black text-[#F4F1EA] tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+          Engineering a <br />
+          <span className="text-[#EA580C] drop-shadow-[0_0_25px_rgba(234,88,12,0.4)]">
+            Sustainable
+          </span>{' '}
+          <span className="relative inline-block text-[#F4F1EA]">
+            Tomorrow
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 text-[#C2410C]"
+              viewBox="0 0 100 12"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0,8 Q50,0 100,8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                fill="none"
+                strokeDasharray="4 3"
+              />
+            </svg>
+          </span>
+        </h1>
+
+        <p className="mt-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl font-sans bg-[#0D0E11]/60 p-3 rounded-lg backdrop-blur-sm border border-[#27272A]/40">
+          Where physical stop-motion craft meets biological circuits and circular hardware.
+          Join engineers, bio-hackers, and tactile armature makers under the studio spotlight.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#register"
+            className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 !shadow-[4px_4px_0px_#0D0E11] active:translate-x-[2px] active:translate-y-[2px] active:!shadow-[2px_2px_0px_#0D0E11]"
+          >
+            <span>Register Your Team</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <a
+            href="#tracks"
+            className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
+          >
+            <Sparkles className="w-4 h-4 text-[#D97706]" />
+            <span>Explore Tracks</span>
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Bottom Row: Mechanical Flip Countdown & Quick Stats Strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+        className="mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pointer-events-auto"
+      >
+        {/* Mechanical Flip-Style Countdown Timer in .diorama-card plaques */}
+        <div className="flex flex-col gap-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#D97706] flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
+            Countdown to Ignition
+          </span>
+
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-md">
+            {[
+              { label: 'DAYS', val: String(timeLeft.days).padStart(2, '0') },
+              { label: 'HRS', val: String(timeLeft.hours).padStart(2, '0') },
+              { label: 'MINS', val: String(timeLeft.minutes).padStart(2, '0') },
+              { label: 'SECS', val: String(timeLeft.seconds).padStart(2, '0') },
+            ].map((unit) => (
+              <div
+                key={unit.label}
+                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#1E2024]/95 border border-[#C2410C]/40 backdrop-blur-md relative overflow-hidden"
+              >
+                {/* Horizontal split-flap mechanical crease */}
+                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0D0E11] z-10 opacity-70" />
+
+                <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#F4F1EA] tracking-tight">
+                  {unit.val}
+                </div>
+                <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#D97706] font-bold tracking-widest uppercase">
+                  {unit.label}
+                </div>
+
+                {/* Corner rivets */}
+                <div className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-[#D97706]/70" />
+                <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#D97706]/70" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick Highlights Strip */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#121316]/90 border border-[#48A842]/40 backdrop-blur-md">
+            <Award className="w-5 h-5 text-[#48A842]" />
+            <div>
+              <div className="font-mono text-xs font-bold text-[#F4F1EA]">$25,000 Prize Pool</div>
+              <div className="font-mono text-[10px] text-[#A1A1AA]">Across 4 Technical Tracks</div>
+            </div>
+          </div>
+
+          <div className="hidden sm:flex diorama-card !py-2.5 !px-4 items-center gap-3 !bg-[#121316]/90 border border-[#C2410C]/40 backdrop-blur-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse" />
+            <div>
+              <div className="font-mono text-xs font-bold text-[#F4F1EA]">48-Hour Soundstage Sprint</div>
+              <div className="font-mono text-[10px] text-[#A1A1AA]">Physical Hardware & Bio-AI</div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Subtle Scroll Prompter */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA] animate-bounce pointer-events-none">
+        <ChevronDown className="w-4 h-4 text-[#EA580C]" />
+        <span>Scroll to enter Event Tracks Bento</span>
+      </div>
+    </section>
+  );
+}

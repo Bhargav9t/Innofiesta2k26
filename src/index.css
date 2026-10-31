@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CORALINE STOP-MOTION × SUSTAINABILITY COLOR TOKENS
+   ============================================================ */
+:root {
+  --soundstage-void: #0D0E11;
+  --charcoal-slate: #121316;
+  --weathered-card: #27272A;
+  --burnt-terracotta: #C2410C;
+  --glowing-ember: #EA580C;
+  --lantern-gold: #D97706;
+  --botanical-moss: #48A842;
+  --parchment-heading: #F4F1EA;
+  --muted-stone: #A1A1AA;
+}
+
+/* Base Body Setup */
+html {
+  background-color: var(--soundstage-void);
+  color: var(--parchment-heading);
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0D0E11;
+  color: #A1A1AA;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background-color: #C2410C;
+  color: #F4F1EA;
+}
+
+/* Custom Scrollbar - Handcrafted Look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0E11;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border: 1px solid rgba(194, 65, 12, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C2410C;
+}
+
+/* ============================================================
+   TACTILE CRAFT CSS UTILITIES
+   ============================================================ */
+@layer components {
+  /* .diorama-card:
+     - #27272A background
+     - recessed inner dashed stitch border (border-dashed border-[#C2410C]/40)
+     - corner rivet accents
+     - hard cutout shadow (shadow-[5px_5px_0px_#0D0E11])
+  */
+  .diorama-card {
+    position: relative;
+    background-color: #27272A;
+    box-shadow: 5px 5px 0px #0D0E11;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(244, 241, 234, 0.05);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+  }
+
+  .diorama-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0px #0D0E11, 0 0 15px rgba(234, 88, 12, 0.15);
+  }
+
+  /* Recessed inner dashed stitch border */
+  .diorama-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1.5px dashed rgba(194, 65, 12, 0.4);
+    border-radius: calc(0.75rem - 4px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Corner rivets: Top-Left & Bottom-Right */
+  .diorama-card::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    pointer-events: none;
+    z-index: 2;
+    background-image: 
+      radial-gradient(circle at 35% 35%, #D97706 0%, #78350F 70%, #0D0E11 100%),
+      radial-gradient(circle at 35% 35%, #D97706 0%, #78350F 70%, #0D0E11 100%),
+      radial-gradient(circle at 35% 35%, #D97706 0%, #78350F 70%, #0D0E11 100%),
+      radial-gradient(circle at 35% 35%, #D97706 0%, #78350F 70%, #0D0E11 100%);
+    background-size: 6px 6px;
+    background-position: 
+      top 2px left 2px, 
+      top 2px right 2px, 
+      bottom 2px left 2px, 
+      bottom 2px right 2px;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.8));
+  }
+
+  /* Interactive craft button */
+  .craft-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #C2410C;
+    color: #F4F1EA;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(244, 241, 234, 0.2);
+    box-shadow: 4px 4px 0px #0D0E11;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .craft-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px #0D0E11, 0 0 15px rgba(234, 88, 12, 0.35);
+    background-color: #EA580C;
+  }
+
+  .craft-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #0D0E11;
+  }
+
+  /* Secondary craft button */
+  .craft-button-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #27272A;
+    color: #F4F1EA;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px dashed rgba(194, 65, 12, 0.5);
+    box-shadow: 3px 3px 0px #0D0E11;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .craft-button-secondary:hover {
+    background-color: #121316;
+    border-color: #EA580C;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #0D0E11;
+  }
+
+  /* Rivet accent component */
+  .rivet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #D97706 0%, #78350F 70%, #0D0E11 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 1px 2px rgba(0, 0, 0, 0.8);
+    display: inline-block;
+  }
+
+  /* Stop motion flicker effect */
+  .lamp-filament-flicker {
+    animation: filamentFlicker 0.25s infinite alternate ease-in-out;
+  }
+}
+
+@keyframes filamentFlicker {
+  0% { opacity: 0.92; filter: drop-shadow(0 0 18px rgba(234, 88, 12, 0.6)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 28px rgba(217, 119, 6, 0.85)); }
+  100% { opacity: 0.95; filter: drop-shadow(0 0 22px rgba(234, 88, 12, 0.7)); }
+}
+
+/* Stop-motion stepped animation feeling */
+@keyframes stepFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-3px) rotate(0.4deg); }
+  66% { transform: translateY(2px) rotate(-0.3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.stop-motion-float {
+  animation: stepFloat 3s steps(6) infinite;
+}
+
+/* ============================================================
+   CORALINE × SUSTAINABILITY UTILITIES
+   ============================================================ */
+@layer utilities {
+  .bg-soundstage-void { background-color: #0D0E11; }
+  .bg-charcoal-slate { background-color: #121316; }
+  .bg-weathered-card { background-color: #27272A; }
+  .bg-burnt-terracotta { background-color: #C2410C; }
+  .bg-glowing-ember { background-color: #EA580C; }
+  .bg-lantern-gold { background-color: #D97706; }
+  .bg-botanical-moss { background-color: #48A842; }
+
+  .text-parchment-heading { color: #F4F1EA; }
+  .text-muted-stone { color: #A1A1AA; }
+  .text-burnt-terracotta { color: #C2410C; }
+  .text-glowing-ember { color: #EA580C; }
+  .text-lantern-gold { color: #D97706; }
+  .text-botanical-moss { color: #48A842; }
+
+  .border-burnt-terracotta { border-color: #C2410C; }
+  .border-glowing-ember { border-color: #EA580C; }
+  .border-lantern-gold { border-color: #D97706; }
+  .border-botanical-moss { border-color: #48A842; }
+}
+
