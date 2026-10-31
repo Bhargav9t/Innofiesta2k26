@@ -1,32 +1,7 @@
-import React, { useRef, useMemo, Component, Suspense } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-
-// ---------------------------------------------------------------------------
-// Error Boundary to catch missing or malformed GLB models safely
-// ---------------------------------------------------------------------------
-class ModelErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error, _errorInfo) {
-    console.info('Tree GLB loader caught exception, using procedural fallback:', error?.message || error);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
-    return this.props.children;
-  }
-}
+import SafeGLBModel, { MODEL_PATHS } from './ModelRegistry';
 
 // ---------------------------------------------------------------------------
 // Procedural Fallback: Sculpted Clay Twisted Trunk & Icosahedron Canopy Pods
@@ -147,26 +122,11 @@ export function ProceduralTree({ isLampOn = true }) {
 }
 
 // ---------------------------------------------------------------------------
-// GLTF Model Component (loads /models/tree.glb or falls back)
+// Main Centerpiece Loader with ErrorBoundary & Procedural Fallback
 // ---------------------------------------------------------------------------
-function GLBTreeModel({ isLampOn = true }) {
-  const { scene } = useGLTF('/models/tree.glb');
+export default function TreeOfInnovation({ isLampOn = true, forceProcedural = false }) {
   const groupRef = useRef();
-
-  const cloned = useMemo(() => {
-    const c = scene.clone(true);
-    c.traverse((node) => {
-      if (node.isMesh) {
-        node.castShadow = true;
-        node.receiveShadow = true;
-        if (node.material) {
-          node.material.roughness = 0.88;
-          node.material.flatShading = true;
-        }
-      }
-    });
-    return c;
-  }, [scene]);
+  const fallback = useMemo(() => <ProceduralTree isLampOn={isLampOn} />, [isLampOn]);
 
   // Stop-motion sway via useFrame — zero React re-renders!
   useFrame(({ clock }) => {
@@ -175,28 +135,17 @@ function GLBTreeModel({ isLampOn = true }) {
     groupRef.current.rotation.z = Math.sin(steppedTime * 1.8) * 0.02;
   });
 
-  return (
-    <group ref={groupRef} position={[0, 0, 0]}>
-      <primitive object={cloned} scale={[1, 1, 1]} />
-    </group>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Main Centerpiece Loader with ErrorBoundary & Procedural Fallback
-// ---------------------------------------------------------------------------
-export default function TreeOfInnovation({ isLampOn = true, forceProcedural = false }) {
-  const fallback = useMemo(() => <ProceduralTree isLampOn={isLampOn} />, [isLampOn]);
-
   if (forceProcedural) {
     return fallback;
   }
 
   return (
-    <ModelErrorBoundary fallback={fallback}>
-      <Suspense fallback={fallback}>
-        <GLBTreeModel isLampOn={isLampOn} />
-      </Suspense>
-    </ModelErrorBoundary>
+    <group ref={groupRef} position={[0, 0, 0]}>
+      <SafeGLBModel
+        url={MODEL_PATHS.tree}
+        fallback={fallback}
+        scale={[1, 1, 1]}
+      />
+    </group>
   );
 }
