@@ -3,6 +3,10 @@ import { useThree, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { useStage } from '../../context/StageContext';
+import SafeGLBModel, { MODEL_PATHS } from './ModelRegistry';
+
+// Rest vertical position of the cord handle in local space
+const REST_HANDLE_Y = -1.82;
 
 // Helper to create a stylized Spider-Verse Ben-Day / Halftone dot texture
 function createSpiderverseHalftoneTexture() {
@@ -30,26 +34,107 @@ function createSpiderverseHalftoneTexture() {
   return texture;
 }
 
+// ---------------------------------------------------------------------------
+// Procedural Fallback: Handcrafted Spider-Verse Industrial Cone Lamp & Hardware
+// ---------------------------------------------------------------------------
+function ProceduralLampFixture({
+  socketMat,
+  shadeExteriorMat,
+  shadeInteriorReflectorMat,
+  shadeRimMat,
+  cordChainMat,
+  onClick,
+}) {
+  return (
+    <group onClick={onClick}>
+      {/* Turned Metal Socket Assembly */}
+      <mesh
+        position={[0, 0.55, 0]}
+        castShadow
+        material={socketMat}
+      >
+        <cylinderGeometry args={[0.22, 0.26, 0.42, 32]} />
+      </mesh>
+
+      {/* Socket Knurled Collar Ring */}
+      <mesh position={[0, 0.40, 0]} material={cordChainMat}>
+        <torusGeometry args={[0.26, 0.02, 16, 32]} />
+      </mesh>
+
+      {/* Sculpted cast bracket arm for pull string (extends neatly to x = 1.44) */}
+      <group position={[0, 0.50, 0]}>
+        {/* Horizontal cast support arm connecting socket collar to chain drop */}
+        <mesh position={[0.82, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={socketMat}>
+          <cylinderGeometry args={[0.016, 0.016, 1.20, 16]} />
+        </mesh>
+
+        {/* Chrome Eyelet Guide Ring where cord drops */}
+        <mesh position={[1.44, 0, 0]} rotation={[Math.PI / 2, 0, 0]} material={cordChainMat}>
+          <torusGeometry args={[0.046, 0.014, 12, 24]} />
+        </mesh>
+      </group>
+
+      {/* Industrial Cone Shade */}
+      <group position={[0, 0.15, 0]}>
+        {/* Exterior: Matte Charcoal with Ben-Day Halftone */}
+        <mesh
+          castShadow
+          receiveShadow
+          material={shadeExteriorMat}
+        >
+          <coneGeometry args={[1.35, 0.78, 48, 1, true]} />
+        </mesh>
+
+        {/* Interior: Polished Silver Chrome Reflector Mirror */}
+        <mesh
+          receiveShadow
+          material={shadeInteriorReflectorMat}
+        >
+          <coneGeometry args={[1.34, 0.77, 48, 1, true]} />
+        </mesh>
+
+        {/* Polished Chrome Lip Ring around bottom brim */}
+        <mesh
+          position={[0, -0.39, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={shadeRimMat}
+        >
+          <torusGeometry args={[1.35, 0.024, 16, 48]} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Main OverheadLamp Component
+// ---------------------------------------------------------------------------
 export default function OverheadLamp() {
   const { isLampOn, setIsLampOn, isCameraSettled, setIsCameraSettled } = useStage();
   const { camera } = useThree();
 
-  // Root pendulum anchor (sways from ceiling anchor at y = 12.5)
+  // Root pendulum anchor (attached to ceiling at y = 12.5)
   const pendulumAnchorRef = useRef();
-  const lampBodyRef = useRef();
-  const cordGroupRef = useRef();
+
+  // Lamp shade assembly (tilts on cord pull & swings on release)
+  const lampGroupRef = useRef();
+
+  // Cord interaction refs
+  const cordChainRef = useRef();
+  const cordHandleRef = useRef();
+  const filamentMatRef = useRef();
   const spotLightRef = useRef();
   const spotTargetRef = useRef();
 
-  // Dragging state
+  // Drag & pull state
   const isDraggingRef = useRef(false);
   const dragStartYRef = useRef(0);
-  const currentDragYRef = useRef(0);
+  const currentStretchedYRef = useRef(0);
 
-  // Grounded realistic physics state
+  // Natural grounded micro-drift
   const tiltRef = useRef({ z: 0, x: 0 });
 
-  // Connect spotlight to target object
+  // Connect spotlight to target in world space
   useEffect(() => {
     if (spotLightRef.current && spotTargetRef.current) {
       spotLightRef.current.target = spotTargetRef.current;
@@ -76,32 +161,19 @@ export default function OverheadLamp() {
     }
   }, [isLampOn, isCameraSettled, camera, setIsCameraSettled]);
 
-  // Trigger cord pull & GSAP camera pan
+  // ---------------------------------------------------------------------------
+  // POWER TRIGGER & CAMERA FLIGHT (Activated on pull > 0.35 or quick click)
+  // ---------------------------------------------------------------------------
   const triggerPull = () => {
     if (isLampOn) return;
 
-    // Physical downward jolt on the lamp body
-    if (lampBodyRef.current) {
-      gsap.to(lampBodyRef.current.position, {
-        y: -6.36,
+    // Flash tungsten filament emissive intensity to #EA580C
+    if (filamentMatRef.current) {
+      gsap.to(filamentMatRef.current.color, {
+        r: 0.917, // #EA580C
+        g: 0.345,
+        b: 0.047,
         duration: 0.12,
-        ease: 'power2.in',
-        yoyo: true,
-        repeat: 1,
-      });
-    }
-
-    // Cord stretch and snap-back with crisp spring recoil
-    if (cordGroupRef.current) {
-      const tl = gsap.timeline();
-      tl.to(cordGroupRef.current.position, {
-        y: 0.1,
-        duration: 0.14,
-        ease: 'power2.in',
-      }).to(cordGroupRef.current.position, {
-        y: 0.50,
-        duration: 0.65,
-        ease: 'elastic.out(1.4, 0.35)',
       });
     }
 
@@ -137,58 +209,152 @@ export default function OverheadLamp() {
     );
   };
 
-  // Pointer drag interaction handlers
+  // ---------------------------------------------------------------------------
+  // 1. POINTER DRAG & RUBBER-BAND RESISTANCE (onPointerDown & onPointerMove)
+  // ---------------------------------------------------------------------------
   const handlePointerDown = (e) => {
     if (isLampOn) return;
     e.stopPropagation();
     isDraggingRef.current = true;
     dragStartYRef.current = e.clientY;
-    currentDragYRef.current = 0;
+    currentStretchedYRef.current = 0;
     e.target.setPointerCapture?.(e.pointerId);
+    document.body.style.cursor = 'grabbing';
+
+    // Kill any active GSAP tweens on cord and lamp refs
+    if (cordHandleRef.current) gsap.killTweensOf(cordHandleRef.current.position);
+    if (cordChainRef.current) gsap.killTweensOf(cordChainRef.current.scale);
+    if (lampGroupRef.current) gsap.killTweensOf(lampGroupRef.current.rotation);
   };
 
   const handlePointerMove = (e) => {
     if (!isDraggingRef.current || isLampOn) return;
-    const deltaY = e.clientY - dragStartYRef.current;
-    if (deltaY > 0) {
-      currentDragYRef.current = Math.min(deltaY * 0.004, 0.4);
-      if (cordGroupRef.current) {
-        cordGroupRef.current.position.y = 0.50 - currentDragYRef.current;
-      }
-      if (deltaY > 30) {
-        isDraggingRef.current = false;
-        triggerPull();
-      }
-    }
-  };
-
-  const handlePointerUp = (e) => {
-    if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
-    e.target.releasePointerCapture?.(e.pointerId);
-    if (currentDragYRef.current > 0.1) {
-      triggerPull();
-    } else {
-      if (cordGroupRef.current) {
-        gsap.to(cordGroupRef.current.position, {
-          y: 0.50,
-          duration: 0.3,
-          ease: 'power2.out',
-        });
-      }
-    }
-  };
-
-  const handleClick = (e) => {
     e.stopPropagation();
-    if (!isLampOn) {
-      triggerPull();
+
+    // Raw downward pull distance (screen Y increases downward)
+    const rawDeltaY = Math.max(0, e.clientY - dragStartYRef.current);
+
+    // Logarithmic rubber-band resistance clamped to max 1.4 units
+    const stretchedY = Math.min(1.4, Math.log1p(rawDeltaY * 0.04) * 0.85);
+    currentStretchedYRef.current = stretchedY;
+
+    // Dynamically lower pull handle
+    if (cordHandleRef.current) {
+      cordHandleRef.current.position.y = REST_HANDLE_Y - stretchedY;
+    }
+
+    // Stretch ball-chain cylinder vertically
+    if (cordChainRef.current) {
+      cordChainRef.current.scale.y = 1 + stretchedY * 0.65;
+    }
+
+    // Tilt overhead lamp shade assembly slightly toward pull direction
+    if (lampGroupRef.current) {
+      lampGroupRef.current.rotation.z = stretchedY * 0.08;
+      lampGroupRef.current.rotation.x = stretchedY * 0.05;
     }
   };
 
   // ---------------------------------------------------------------------------
-  // GROUNDED, REALISTIC PENDULUM SWAY (useFrame)
-  // Suspended from ceiling anchor at y = 12.5; subtle natural micro-drift
+  // 2. ELASTIC SNAP-BACK / SPRING RECOIL & 3. DAMPED PENDULUM SWING (onPointerUp)
+  // ---------------------------------------------------------------------------
+  const handlePointerUp = (e) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    e.target.releasePointerCapture?.(e.pointerId);
+    document.body.style.cursor = '';
+
+    const stretchedY = currentStretchedYRef.current;
+
+    // Elastic snap-back for handle back to restY
+    if (cordHandleRef.current) {
+      gsap.to(cordHandleRef.current.position, {
+        y: REST_HANDLE_Y,
+        duration: 1.15,
+        ease: 'elastic.out(1.35, 0.25)',
+      });
+    }
+
+    // Recoil ball-chain scale back to 1
+    if (cordChainRef.current) {
+      gsap.to(cordChainRef.current.scale, {
+        y: 1,
+        duration: 1.15,
+        ease: 'elastic.out(1.35, 0.25)',
+      });
+    }
+
+    // Damped pendulum swing for lamp fixture back to [0, 0, 0]
+    if (lampGroupRef.current) {
+      gsap.to(lampGroupRef.current.rotation, {
+        x: 0,
+        z: 0,
+        duration: 2.4,
+        ease: 'elastic.out(1.1, 0.18)',
+      });
+    }
+
+    // Trigger ignition if user pulled past threshold
+    if (stretchedY > 0.35) {
+      triggerPull();
+    }
+  };
+
+  // Quick click handler for instant cord snap
+  const handleClick = (e) => {
+    e.stopPropagation();
+    if (isLampOn) return;
+
+    if (cordHandleRef.current) {
+      gsap.timeline()
+        .to(cordHandleRef.current.position, {
+          y: REST_HANDLE_Y - 0.5,
+          duration: 0.12,
+          ease: 'power2.in',
+        })
+        .to(cordHandleRef.current.position, {
+          y: REST_HANDLE_Y,
+          duration: 1.15,
+          ease: 'elastic.out(1.35, 0.25)',
+        });
+    }
+
+    if (cordChainRef.current) {
+      gsap.timeline()
+        .to(cordChainRef.current.scale, {
+          y: 1 + 0.5 * 0.65,
+          duration: 0.12,
+          ease: 'power2.in',
+        })
+        .to(cordChainRef.current.scale, {
+          y: 1,
+          duration: 1.15,
+          ease: 'elastic.out(1.35, 0.25)',
+        });
+    }
+
+    if (lampGroupRef.current) {
+      gsap.timeline()
+        .to(lampGroupRef.current.rotation, {
+          z: 0.5 * 0.08,
+          x: 0.5 * 0.05,
+          duration: 0.12,
+          ease: 'power2.in',
+        })
+        .to(lampGroupRef.current.rotation, {
+          x: 0,
+          z: 0,
+          duration: 2.4,
+          ease: 'elastic.out(1.1, 0.18)',
+        });
+    }
+
+    triggerPull();
+  };
+
+  // ---------------------------------------------------------------------------
+  // GROUNDED AMBIENT PENDULUM SWAY (useFrame)
+  // Sways gently from ceiling anchor when not actively being dragged
   // ---------------------------------------------------------------------------
   useFrame((state, delta) => {
     if (!isCameraSettled) {
@@ -197,21 +363,18 @@ export default function OverheadLamp() {
 
     if (isLampOn) return;
 
-    const time = state.clock.getElapsedTime();
+    // Apply subtle micro-drift from ceiling only when user is not dragging
+    if (!isDraggingRef.current && pendulumAnchorRef.current) {
+      const time = state.clock.getElapsedTime();
+      const ambientZ = Math.sin(time * 0.8) * 0.0035;
+      const ambientX = Math.cos(time * 0.6) * 0.0025;
 
-    // 1. Natural subtle micro-drift of a heavy fixture (0.0035 rad ≈ 0.2 deg)
-    const ambientZ = Math.sin(time * 0.8) * 0.0035;
-    const ambientX = Math.cos(time * 0.6) * 0.0025;
+      const mouseTargetZ = -THREE.MathUtils.clamp(state.pointer.x * 0.007, -0.008, 0.008);
+      const mouseTargetX = THREE.MathUtils.clamp(state.pointer.y * 0.004, -0.006, 0.006);
 
-    // 2. Controlled, grounded mouse reaction (strictly clamped to max ±0.008 rad)
-    const mouseTargetZ = -THREE.MathUtils.clamp(state.pointer.x * 0.007, -0.008, 0.008);
-    const mouseTargetX = THREE.MathUtils.clamp(state.pointer.y * 0.004, -0.006, 0.006);
+      tiltRef.current.z = THREE.MathUtils.damp(tiltRef.current.z, ambientZ + mouseTargetZ, 2.8, delta);
+      tiltRef.current.x = THREE.MathUtils.damp(tiltRef.current.x, ambientX + mouseTargetX, 2.8, delta);
 
-    // 3. Smooth critical damping
-    tiltRef.current.z = THREE.MathUtils.damp(tiltRef.current.z, ambientZ + mouseTargetZ, 2.8, delta);
-    tiltRef.current.x = THREE.MathUtils.damp(tiltRef.current.x, ambientX + mouseTargetX, 2.8, delta);
-
-    if (pendulumAnchorRef.current) {
       pendulumAnchorRef.current.rotation.z = tiltRef.current.z;
       pendulumAnchorRef.current.rotation.x = tiltRef.current.x;
     }
@@ -273,16 +436,10 @@ export default function OverheadLamp() {
     clearcoatRoughness: 0.03,
   }), [isLampOn]);
 
-  // Tungsten Filament
-  const filamentColdMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#64748B',
-    metalness: 0.9,
-    roughness: 0.2,
-  }), []);
-
-  const filamentHotMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: '#EA580C',
-  }), []);
+  // Tungsten Filament Material
+  const filamentMat = useMemo(() => new THREE.MeshBasicMaterial({
+    color: isLampOn ? '#EA580C' : '#64748B',
+  }), [isLampOn]);
 
   // Beaded Chrome Chain & Hardware
   const cordChainMat = useMemo(() => new THREE.MeshStandardMaterial({
@@ -327,9 +484,10 @@ export default function OverheadLamp() {
       </mesh>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. LAMP BODY (Positioned at y = -6.3 -> World y = 6.2)         */}
+      {/* 2. LAMP FIXTURE GROUP (Positioned at y = -6.3 -> World y = 6.2)*/}
+      {/* Tilts slightly toward pull direction & swings like a pendulum  */}
       {/* ------------------------------------------------------------- */}
-      <group ref={lampBodyRef} position={[0, -6.3, 0]}>
+      <group ref={lampGroupRef} position={[0, -6.3, 0]}>
         {/* Invisible hit box for easy clicking anywhere around the lamp */}
         {!isLampOn && (
           <mesh
@@ -342,64 +500,20 @@ export default function OverheadLamp() {
           </mesh>
         )}
 
-        {/* Turned Metal Socket Assembly */}
-        <mesh
-          position={[0, 0.55, 0]}
-          castShadow
-          material={socketMat}
-          onClick={handleClick}
-        >
-          <cylinderGeometry args={[0.22, 0.26, 0.42, 32]} />
-        </mesh>
-
-        {/* Socket Knurled Collar Ring */}
-        <mesh position={[0, 0.40, 0]} material={cordChainMat}>
-          <torusGeometry args={[0.26, 0.02, 16, 32]} />
-        </mesh>
-
-        {/* Sculpted cast bracket arm for pull string (extends neatly to x = 1.44) */}
-        <group position={[0, 0.50, 0]}>
-          {/* Horizontal cast support arm connecting socket collar to chain drop */}
-          <mesh position={[0.82, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={socketMat}>
-            <cylinderGeometry args={[0.016, 0.016, 1.20, 16]} />
-          </mesh>
-
-          {/* Chrome Eyelet Guide Ring where cord drops */}
-          <mesh position={[1.44, 0, 0]} rotation={[Math.PI / 2, 0, 0]} material={cordChainMat}>
-            <torusGeometry args={[0.046, 0.014, 12, 24]} />
-          </mesh>
-        </group>
-
-        {/* Industrial Cone Shade */}
-        <group position={[0, 0.15, 0]}>
-          {/* Exterior: Matte Charcoal with Ben-Day Halftone */}
-          <mesh
-            castShadow
-            receiveShadow
-            material={shadeExteriorMat}
-            onClick={handleClick}
-          >
-            <coneGeometry args={[1.35, 0.78, 48, 1, true]} />
-          </mesh>
-
-          {/* Interior: Polished Silver Chrome Reflector Mirror */}
-          <mesh
-            receiveShadow
-            material={shadeInteriorReflectorMat}
-            onClick={handleClick}
-          >
-            <coneGeometry args={[1.34, 0.77, 48, 1, true]} />
-          </mesh>
-
-          {/* Polished Chrome Lip Ring around bottom brim */}
-          <mesh
-            position={[0, -0.39, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            material={shadeRimMat}
-          >
-            <torusGeometry args={[1.35, 0.024, 16, 48]} />
-          </mesh>
-        </group>
+        {/* Load GLB Model if available, or fall back to procedural fixture */}
+        <SafeGLBModel
+          url={MODEL_PATHS.overhead_lamp}
+          fallback={
+            <ProceduralLampFixture
+              socketMat={socketMat}
+              shadeExteriorMat={shadeExteriorMat}
+              shadeInteriorReflectorMat={shadeInteriorReflectorMat}
+              shadeRimMat={shadeRimMat}
+              cordChainMat={cordChainMat}
+              onClick={handleClick}
+            />
+          }
+        />
 
         {/* Glass Bulb & Filament Envelope */}
         <group position={[0, -0.15, 0]} onClick={handleClick}>
@@ -409,7 +523,7 @@ export default function OverheadLamp() {
           </mesh>
 
           {/* Tungsten Filament */}
-          <mesh material={isLampOn ? filamentHotMat : filamentColdMat}>
+          <mesh ref={filamentMatRef} material={filamentMat}>
             <torusGeometry args={[0.08, 0.02, 16, 32]} />
           </mesh>
 
@@ -471,37 +585,54 @@ export default function OverheadLamp() {
         )}
 
         {/* ----------------------------------------------------------- */}
-        {/* 3. BEADED PULL-CORD AT CLEAN, TIGHT DISTANCE (x = 1.44)     */}
-        {/* Just 0.09 units outside the 1.35 brim — close, clean, grounded! */}
+        {/* 3. INTERACTIVE PULL-CORD WITH HIT CYLINDER & GSAP PHYSICS   */}
+        {/* Positioned at x = 1.44, exactly 0.09 past the 1.35 brim     */}
         {/* ----------------------------------------------------------- */}
-        <group
-          ref={cordGroupRef}
-          position={[1.44, 0.50, 0]}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onClick={handleClick}
-          className="cursor-pointer"
-        >
-          {/* Chrome suspension chain line */}
-          <mesh position={[0, -0.85, 0]} material={cordChainMat} castShadow>
-            <cylinderGeometry args={[0.008, 0.008, 1.7, 8]} />
-          </mesh>
-
-          {/* Polished Chrome Ball-Chain Spheres */}
-          {Array.from({ length: 8 }).map((_, i) => (
+        <group position={[1.44, 0.50, 0]}>
+          {/* Invisible expanded hit-cylinder around pull-cord & pull-tab for easy grabbing */}
+          {!isLampOn && (
             <mesh
-              key={i}
-              position={[0, -0.20 * (i + 1), 0]}
-              material={cordBeadMat}
-              castShadow
+              position={[0, -0.9, 0]}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onClick={handleClick}
+              visible={false}
             >
-              <sphereGeometry args={[0.026, 16, 16]} />
+              <cylinderGeometry args={[0.35, 0.35, 2.5, 16]} />
+              <meshBasicMaterial transparent opacity={0} />
             </mesh>
-          ))}
+          )}
 
-          {/* Interactive Pull-Tab Weighted Handle */}
-          <group position={[0, -1.82, 0]}>
+          {/* Ball-chain cylinder (stretches vertically via scale.y) */}
+          <group ref={cordChainRef} position={[0, 0, 0]}>
+            {/* Chrome suspension chain line */}
+            <mesh position={[0, -0.85, 0]} material={cordChainMat} castShadow>
+              <cylinderGeometry args={[0.008, 0.008, 1.7, 8]} />
+            </mesh>
+
+            {/* Polished Chrome Ball-Chain Spheres */}
+            {Array.from({ length: 8 }).map((_, i) => (
+              <mesh
+                key={i}
+                position={[0, -0.20 * (i + 1), 0]}
+                material={cordBeadMat}
+                castShadow
+              >
+                <sphereGeometry args={[0.026, 16, 16]} />
+              </mesh>
+            ))}
+          </group>
+
+          {/* Interactive Pull-Tab Weighted Handle (lowered via position.y) */}
+          <group
+            ref={cordHandleRef}
+            position={[0, REST_HANDLE_Y, 0]}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onClick={handleClick}
+          >
             {/* Chrome Top Ring */}
             <mesh position={[0, 0.06, 0]} material={cordChainMat}>
               <torusGeometry args={[0.040, 0.012, 12, 24]} />
