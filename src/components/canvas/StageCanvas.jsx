@@ -24,7 +24,7 @@ export default function StageCanvas({ forceProcedural = false }) {
     <div className="fixed inset-0 w-full h-full pointer-events-auto z-0 bg-[#050505] overflow-hidden">
       <Canvas
         shadows
-        camera={{ position: [0, 8, 9], fov: 42 }}
+        camera={{ position: [0, 7.6, 7.8], fov: 42 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         className="w-full h-full"
       >
@@ -36,39 +36,39 @@ export default function StageCanvas({ forceProcedural = false }) {
 
         {/* Studio Ambient Light: Pure white when off to keep chrome/glass reflections crisp */}
         <ambientLight
-          intensity={isLampOn ? 0.35 : 0.16}
+          intensity={isLampOn ? 0.35 : 0.18}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Top/Back Rim Backlight (Carves out the shade silhouette & suspension rod against the black abyss) */}
+        {/* Top/Back Rim Backlight (Carves out the ceiling mount, cable & shade against the black void) */}
         <directionalLight
-          position={[0, 12, -4]}
-          intensity={isLampOn ? 1.2 : 3.4}
+          position={[0, 13.5, -3.5]}
+          intensity={isLampOn ? 1.2 : 3.8}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
         {/* Left Studio Glint Light (Produces sharp specular shine along chrome rim and glass envelope) */}
         <directionalLight
-          position={[-3.8, 9, 3.2]}
-          intensity={isLampOn ? 0.4 : 2.5}
+          position={[-4.5, 9.5, 3.5]}
+          intensity={isLampOn ? 0.4 : 2.8}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Right Studio Glint Light (Produces specular reflections on beaded pull chain) */}
+        {/* Right Studio Glint Light (Illuminates the cantilever arm & beaded pull chain) */}
         <directionalLight
-          position={[3.8, 9, 2.2]}
-          intensity={isLampOn ? 0.4 : 2.5}
+          position={[4.8, 9.5, 2.5]}
+          intensity={isLampOn ? 0.4 : 2.8}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
         {/* Front Key Light */}
         <directionalLight
           position={[0, 7.5, 7.5]}
-          intensity={isLampOn ? 0.6 : 1.5}
+          intensity={isLampOn ? 0.6 : 1.6}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Overhead Hanging Lightbulb Assembly (Monochrome & reflective when off) */}
+        {/* Overhead Hanging Lightbulb Assembly with Ceiling Mount & Physics */}
         <OverheadLamp />
 
         {/* MonopolyHouseDiorama: ONLY mounted and visible once the lamp powers ON! */}
