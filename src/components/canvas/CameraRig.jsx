@@ -8,24 +8,24 @@ import { useStage } from '../../context/StageContext';
 // ---------------------------------------------------------------------------
 const WAYPOINTS = [
   {
-    t: 0.0, // Waypoint 0 (Hero / 0% scroll): Full front view of Twisted Tree & Island
-    pos: new THREE.Vector3(0, 2.2, 8.5),
+    t: 0.0, // Waypoint 0 (Hero / 0% scroll): Full front view of Monopoly Board & Cutaway House
+    pos: new THREE.Vector3(0, 2.5, 9.2),
+    target: new THREE.Vector3(0, 1.2, 0),
+  },
+  {
+    t: 0.35, // Waypoint 1 (Event Tracks / 35% scroll): Dollies right to Room 1 Resource Vault & Turbines
+    pos: new THREE.Vector3(3.2, 1.7, 6.0),
+    target: new THREE.Vector3(0.5, 0.9, 0),
+  },
+  {
+    t: 0.70, // Waypoint 2 (Schedule & Timeline / 70% scroll): Sweeps left to Room 2 Debate Parlor & Bunker
+    pos: new THREE.Vector3(-3.0, 2.2, 5.8),
+    target: new THREE.Vector3(-0.4, 1.3, 0),
+  },
+  {
+    t: 1.0, // Waypoint 3 (Prizes & Footer / 100% scroll): High-angle theatrical overview of the Monopoly Board
+    pos: new THREE.Vector3(0, 5.8, 10.2),
     target: new THREE.Vector3(0, 0.8, 0),
-  },
-  {
-    t: 0.35, // Waypoint 1 (Event Tracks / 35% scroll): Dollies right to Clockwork Gears & Wind Turbines
-    pos: new THREE.Vector3(3.2, 1.8, 5.5),
-    target: new THREE.Vector3(1.0, 0.6, 0),
-  },
-  {
-    t: 0.70, // Waypoint 2 (Schedule & Timeline / 70% scroll): Sweeps left toward crooked lanterns & solar terrace
-    pos: new THREE.Vector3(-3.0, 1.6, 5.2),
-    target: new THREE.Vector3(-0.8, 0.5, -0.5),
-  },
-  {
-    t: 1.0, // Waypoint 3 (Prizes & Footer / 100% scroll): High-angle theatrical overview of the island
-    pos: new THREE.Vector3(0, 4.5, 9.5),
-    target: new THREE.Vector3(0, 0.5, 0),
   },
 ];
 

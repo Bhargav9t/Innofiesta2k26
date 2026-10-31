@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Html } from '@react-three/drei';
 import OverheadLamp from './OverheadLamp';
-import EcoDiorama from './EcoDiorama';
+import MonopolyHouseDiorama from './MonopolyHouseDiorama';
 import CameraRig from './CameraRig';
 import { useStage } from '../../context/StageContext';
 
@@ -11,7 +11,7 @@ function CanvasLoader() {
     <Html center>
       <div className="diorama-card !p-3 flex items-center gap-3 whitespace-nowrap text-[#F4F1EA] font-mono text-xs border border-[#C2410C]/40 bg-[#121316]">
         <div className="w-3.5 h-3.5 rounded-full border-2 border-t-[#EA580C] border-r-transparent animate-spin" />
-        <span>Fabricating 12 FPS Eco-Diorama...</span>
+        <span>Fabricating 12 FPS Monopoly House Diorama...</span>
       </div>
     </Html>
   );
@@ -60,18 +60,18 @@ export default function StageCanvas({ forceProcedural = false }) {
         {/* Hanging Cone Lightbulb Assembly & Interactive Pull Cord at [0, 7.5, 0] */}
         <OverheadLamp />
 
-        {/* EcoDiorama positioned at [0, 0, 0] directly under the cone spotlight */}
+        {/* MonopolyHouseDiorama positioned at [0, 0, 0] directly under the cone spotlight */}
         <Suspense fallback={<CanvasLoader />}>
-          <EcoDiorama forceProcedural={forceProcedural} />
+          <MonopolyHouseDiorama forceProcedural={forceProcedural} />
         </Suspense>
 
-        {/* Ground Contact Shadow */}
+        {/* Ground Contact Shadow under the 10x10 Monopoly Board */}
         <ContactShadows
-          position={[0, -0.96, 0]}
-          opacity={isLampOn ? 0.8 : 0.15}
-          scale={8.5}
+          position={[0, -0.16, 0]}
+          opacity={isLampOn ? 0.85 : 0.2}
+          scale={11.0}
           blur={1.8}
-          far={3.8}
+          far={4.0}
           color="#0D0E11"
         />
 
