@@ -617,8 +617,8 @@ function CutawayMiniatureHouse({ isLampOn }) {
                 </mesh>
               </group>
 
-              {/* Interlocking Clockwork Safety Gears */}
-              <group ref={clockworkRef} position={[0.7, 0.35, -0.4]}>
+              {/* Interlocking Clockwork Safety Gears (Static) */}
+              <group position={[0.7, 0.35, -0.4]}>
                 {/* Large Rusted Bronze Gear */}
                 <mesh
                   position={[0, 0, 0]}
