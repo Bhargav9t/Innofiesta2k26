@@ -16,10 +16,11 @@ export default function Navbar({ forceProcedural, setForceProcedural }) {
   };
 
   const navLinks = [
-    { label: 'Tracks', href: '#tracks' },
+    { label: 'Monopoly', href: '#monopoly' },
+    { label: 'Final Word', href: '#final-word' },
+    { label: 'SimCrash', href: '#simcrash' },
     { label: 'Schedule', href: '#schedule' },
-    { label: 'Prize Pool', href: '#prizes' },
-    { label: 'FAQs', href: '#faqs' },
+    { label: 'Prizes', href: '#prizes' },
   ];
 
   if (!isCameraSettled) return null;

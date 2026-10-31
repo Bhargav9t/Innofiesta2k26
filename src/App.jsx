@@ -6,8 +6,10 @@ import LampPullOverlay from './components/LampPullOverlay';
 import Navbar from './components/ui/Navbar';
 import StoryChapterHUD from './components/ui/StoryChapterHUD';
 import HeroOverlay from './components/ui/HeroOverlay';
-import EventsBento from './components/ui/EventsBento';
-import ScheduleAndFooter from './components/ui/ScheduleAndFooter';
+import MonopolySection from './components/ui/MonopolySection';
+import FinalWordSection from './components/ui/FinalWordSection';
+import SimCrashSection from './components/ui/SimCrashSection';
+import MasterSchedule from './components/ui/MasterSchedule';
 
 function StageExperience() {
   const { isCameraSettled } = useStage();
@@ -35,8 +37,10 @@ function StageExperience() {
             />
             <StoryChapterHUD />
             <HeroOverlay />
-            <EventsBento />
-            <ScheduleAndFooter />
+            <MonopolySection />
+            <FinalWordSection />
+            <SimCrashSection />
+            <MasterSchedule />
           </div>
         )}
       </main>

@@ -39,7 +39,7 @@ export default function HeroOverlay() {
   if (!isCameraSettled) return null;
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 lg:px-24 pt-28 pb-16 max-w-7xl mx-auto pointer-events-none select-none">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 lg:px-24 pt-28 pb-16 max-w-7xl mx-auto pointer-events-none select-none">
       {/* Top Left: Stitched Badge & Main Headline */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}
@@ -93,7 +93,7 @@ export default function HeroOverlay() {
           </a>
 
           <a
-            href="#tracks"
+            href="#monopoly"
             className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-[#D97706]" />

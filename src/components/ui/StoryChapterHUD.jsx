@@ -9,7 +9,7 @@ const CHAPTERS = [
     number: '01',
     name: 'The Board',
     subtitle: 'Hero Stage & Perimeter Overview',
-    targetScroll: 0.0,
+    sectionId: 'hero',
     room: 'Overhead Soundstage',
     color: '#EA580C',
   },
@@ -18,7 +18,7 @@ const CHAPTERS = [
     number: '02',
     name: 'Monopoly Vault',
     subtitle: 'Ground Floor Drafting Lab & SDGs',
-    targetScroll: 0.42,
+    sectionId: 'monopoly',
     room: 'Ground Floor Room',
     color: '#C2410C',
   },
@@ -27,7 +27,7 @@ const CHAPTERS = [
     number: '03',
     name: 'Attic Podium',
     subtitle: 'The Final Word Debate Arena',
-    targetScroll: 0.68,
+    sectionId: 'final-word',
     room: 'Upper Attic Loft',
     color: '#D97706',
   },
@@ -36,7 +36,7 @@ const CHAPTERS = [
     number: '04',
     name: 'Crash Bunker',
     subtitle: 'Sim-Crash State Machines & Hazards',
-    targetScroll: 0.84,
+    sectionId: 'simcrash',
     room: 'Subterranean Bunker',
     color: '#48A842',
   },
@@ -45,7 +45,7 @@ const CHAPTERS = [
     number: '05',
     name: 'Master Timeline',
     subtitle: 'Two-Day Schedule & Grand Rewards',
-    targetScroll: 0.98,
+    sectionId: 'schedule',
     room: 'Theatrical Pull-Back',
     color: '#EA580C',
   },
@@ -57,13 +57,10 @@ export default function StoryChapterHUD() {
 
   if (!isCameraSettled) return null;
 
-  const handleChapterClick = (targetT) => {
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollHeight > 0) {
-      window.scrollTo({
-        top: scrollHeight * targetT,
-        behavior: 'smooth',
-      });
+  const handleChapterClick = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -115,7 +112,7 @@ export default function StoryChapterHUD() {
             return (
               <button
                 key={chap.id}
-                onClick={() => handleChapterClick(chap.targetScroll)}
+                onClick={() => handleChapterClick(chap.sectionId)}
                 className={`relative z-10 flex items-center gap-3 text-left group transition-all cursor-pointer p-1 rounded-md ${
                   isActive
                     ? 'bg-[#121316]/90 border border-[#EA580C]/40 shadow-[2px_2px_0px_#0D0E11]'
