@@ -14,6 +14,7 @@ import {
   CheckCircle,
   Ticket,
 } from 'lucide-react';
+import { useStage } from '../../context/StageContext';
 
 const SCHEDULE_DAY1 = [
   { time: '08:30 AM', title: 'Delegate Registration & Soundstage Welcome', desc: 'Material box distribution, identity pass stamping, and team table assignment.' },
@@ -50,6 +51,7 @@ const FAQS_DATA = [
 ];
 
 export default function ScheduleAndFooter() {
+  const { isCameraSettled } = useStage();
   const [activeDay, setActiveDay] = useState(1);
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -68,6 +70,8 @@ export default function ScheduleAndFooter() {
   };
 
   const scheduleItems = activeDay === 1 ? SCHEDULE_DAY1 : SCHEDULE_DAY2;
+
+  if (!isCameraSettled) return null;
 
   return (
     <div className="relative z-20 w-full pointer-events-auto">

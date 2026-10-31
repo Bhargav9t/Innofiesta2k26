@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StageProvider } from './context/StageContext';
+import { StageProvider, useStage } from './context/StageContext';
 import TactileNoise from './components/TactileNoise';
 import StageCanvas from './components/canvas/StageCanvas';
 import LampPullOverlay from './components/LampPullOverlay';
@@ -8,38 +8,44 @@ import HeroOverlay from './components/ui/HeroOverlay';
 import EventsBento from './components/ui/EventsBento';
 import ScheduleAndFooter from './components/ui/ScheduleAndFooter';
 
-export default function App() {
-  // Toggle between GLB model and procedural stop-motion sculpted clay tree
+function StageExperience() {
+  const { isCameraSettled } = useStage();
   const [forceProcedural, setForceProcedural] = useState(false);
 
   return (
-    <StageProvider>
-      {/* 1. Global Tactile Noise Overlay (feTurbulence 0.85 opacity-[0.04] pointer-events-none) */}
+    <>
+      {/* 1. Global Tactile Noise Overlay */}
       <TactileNoise />
 
       {/* Main Soundstage Container */}
       <main className="relative min-h-screen bg-[#0D0E11] text-[#A1A1AA] selection:bg-[#C2410C] selection:text-[#F4F1EA]">
-        {/* 2. 3D WebGL Canvas Wrapper with OverheadLamp, EcoDiorama, and CameraRig */}
+        {/* 2. 3D WebGL Canvas: Overhead Lamp, EcoDiorama, and CameraRig */}
         <StageCanvas forceProcedural={forceProcedural} />
 
-        {/* 3. Initial Soundstage Banner & Quick Enter (When Lamp is Off) */}
+        {/* 3. Initial Soundstage Hanging Lamp Pull-Cord Overlay (When Lamp is Off) */}
         <LampPullOverlay />
 
-        {/* 4. Persistent Pull-Cord Navbar (Once isCameraSettled is true) */}
-        <Navbar
-          forceProcedural={forceProcedural}
-          setForceProcedural={setForceProcedural}
-        />
-
-        {/* 5. Hero Overlay with Mechanical Flip Countdown Timer */}
-        <HeroOverlay />
-
-        {/* 6. Event Tracks Bento Grid with Unfolded Blueprint Modal */}
-        <EventsBento />
-
-        {/* 7. Schedule Timeline, Prize Pool Spotlight, Register Pass & Footer */}
-        <ScheduleAndFooter />
+        {/* 4. HTML UI Overlay Layer: ONLY rendered once the camera pan settles down to the diorama! */}
+        {isCameraSettled && (
+          <div className="relative z-10 w-full animate-fade-in">
+            <Navbar
+              forceProcedural={forceProcedural}
+              setForceProcedural={setForceProcedural}
+            />
+            <HeroOverlay />
+            <EventsBento />
+            <ScheduleAndFooter />
+          </div>
+        )}
       </main>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <StageProvider>
+      <StageExperience />
     </StageProvider>
   );
 }

@@ -7,6 +7,7 @@ import {
   FileText,
   Pin,
 } from 'lucide-react';
+import { useStage } from '../../context/StageContext';
 
 const TRACKS_DATA = [
   {
@@ -92,6 +93,7 @@ const CATEGORIES = [
 ];
 
 export default function EventsBento() {
+  const { isCameraSettled } = useStage();
   const [selectedCategory, setSelectedCategory] = useState('All Tracks');
   const [activeModalTrack, setActiveModalTrack] = useState(null);
 
@@ -99,6 +101,8 @@ export default function EventsBento() {
     selectedCategory === 'All Tracks'
       ? TRACKS_DATA
       : TRACKS_DATA.filter((t) => t.category === selectedCategory);
+
+  if (!isCameraSettled) return null;
 
   return (
     <section id="tracks" className="relative min-h-screen py-24 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto z-20 pointer-events-auto">

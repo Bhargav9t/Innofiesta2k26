@@ -6,24 +6,11 @@ export const StageContext = createContext(null);
 const STORAGE_KEY = 'innofiesta_lamp_on';
 
 export function StageProvider({ children }) {
-  // 1. isLampOn: defaults to false. Persisted in sessionStorage as quick-enter state.
-  const [isLampOn, setIsLampOnState] = useState(() => {
-    try {
-      return sessionStorage.getItem(STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  // 1. isLampOn: defaults to false so the user always sees the hanging lamp at the start
+  const [isLampOn, setIsLampOnState] = useState(false);
 
-  // 2. isCameraSettled: if lamp was already persisted as on, camera starts settled.
-  // Otherwise false until camera finishes panning down from lightbulb to diorama.
-  const [isCameraSettled, setIsCameraSettled] = useState(() => {
-    try {
-      return sessionStorage.getItem(STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  // 2. isCameraSettled: false until camera finishes panning down from lightbulb to diorama
+  const [isCameraSettled, setIsCameraSettled] = useState(false);
 
   // 3. activeSection: tracks scroll progress across diorama waypoints (0 to 3)
   const [activeSection, setActiveSection] = useState(0);
