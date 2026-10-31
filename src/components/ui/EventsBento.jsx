@@ -6,101 +6,40 @@ import {
   CheckCircle2,
   FileText,
   Pin,
+  AlertTriangle,
+  Award,
 } from 'lucide-react';
 import { useStage } from '../../context/StageContext';
-
-const TRACKS_DATA = [
-  {
-    id: 'eco-ai',
-    category: 'Flagship Eco-AI',
-    isFlagship: true,
-    title: 'Bio-Circular Intelligence & Moss AI',
-    tagline: 'Living organic computing nodes grown on HITAM botanical moss.',
-    shortDesc: 'Deploy lightweight neural models interfacing with biological mycelium and moss substrate impedance sensors.',
-    prize: '$10,000',
-    teamSize: '2 - 4 Makers',
-    color: '#48A842',
-    colSpan: 'md:col-span-2 md:row-span-2',
-    rules: [
-      'Models must run on low-power edge devices (Raspberry Pi, ESP32, or Jetson).',
-      'At least 30% of sensor telemetry must originate from organic bio-substrates.',
-      'Code and neural network weights must be open-sourced with zero-waste documentation.',
-    ],
-    deliverables: 'Functional prototype demonstration + 5-minute technical stop-motion pitch video.',
-  },
-  {
-    id: 'hardware-armature',
-    category: 'Hardware & Armature',
-    isFlagship: false,
-    title: 'Kinematic Armatures & Stop-Motion Lab',
-    tagline: 'Claymation puppet mechanics fused with kinetic gearboxes.',
-    shortDesc: 'Fabricate physical gear reduction systems, copper-riveted linkages, and stop-motion robotic armatures.',
-    prize: '$6,000',
-    teamSize: '2 - 4 Makers',
-    color: '#EA580C',
-    colSpan: 'md:col-span-1 md:row-span-2',
-    rules: [
-      'Chassis and linkages must utilize upcycled cardboard, brass wire, or scrap metal.',
-      'Mechanisms must demonstrate functional gear reduction and kinetic articulation.',
-      'Must withstand a 100-cycle continuous load test without joint failure.',
-    ],
-    deliverables: 'Physical mechanical armature + CAD blueprint and kinematics stress report.',
-  },
-  {
-    id: 'clean-energy',
-    category: 'Clean Energy & Circular',
-    isFlagship: false,
-    title: 'Origami Wind Turbines & Clean Grids',
-    tagline: 'Aerodynamic folded paper blades generating micro-power.',
-    shortDesc: 'Design folded-paper aerodynamic rotors and solar flower concentrators feeding into decentralized capacitors.',
-    prize: '$5,000',
-    teamSize: '2 - 4 Makers',
-    color: '#D97706',
-    colSpan: 'md:col-span-1 md:row-span-1',
-    rules: [
-      'Rotor assemblies must be constructed from treated waterproof origami cardstock.',
-      'Must output steady 5V regulated DC into an energy storage bank.',
-      'Tested inside the HITAM wind-tunnel test rig during Day 2 evaluation.',
-    ],
-    deliverables: 'Working turbine module + power output multimeter log curves.',
-  },
-  {
-    id: 'ewaste-iot',
-    category: 'Bio-Hackathon',
-    isFlagship: false,
-    title: 'Zero-Waste Silicon & E-Waste Refactoring',
-    tagline: 'Salvaging discarded microchips into decentralized sensor nodes.',
-    shortDesc: 'De-solder, reclaim, and refactor discarded consumer electronics into long-range environmental alert nodes.',
-    prize: '$4,000',
-    teamSize: '1 - 3 Makers',
-    color: '#C2410C',
-    colSpan: 'md:col-span-2 md:row-span-1',
-    rules: [
-      'Minimum of 60% recovered silicon and passives from provided e-waste bins.',
-      'Must achieve a minimum 500-meter LoRa or mesh transmission radius.',
-      'Ultra-low quiescent standby current (< 15 microamps).',
-    ],
-    deliverables: 'Refactored circuit board + RF signal reception map on soundstage screen.',
-  },
-];
+import {
+  allFlagshipTracks,
+  innovationMonopolyData,
+  finalWordData,
+  simCrashData,
+  festMeta,
+} from '../../data/innofiestaData';
 
 const CATEGORIES = [
   'All Tracks',
-  'Flagship Eco-AI',
-  'Hardware & Armature',
-  'Clean Energy & Circular',
-  'Bio-Hackathon',
+  'Innovation & SDGs',
+  'Communication Arena',
+  'Systems & Safety',
 ];
 
 export default function EventsBento() {
   const { isCameraSettled } = useStage();
   const [selectedCategory, setSelectedCategory] = useState('All Tracks');
   const [activeModalTrack, setActiveModalTrack] = useState(null);
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'rounds' | 'problems' | 'rubric'
 
   const filteredTracks =
     selectedCategory === 'All Tracks'
-      ? TRACKS_DATA
-      : TRACKS_DATA.filter((t) => t.category === selectedCategory);
+      ? allFlagshipTracks
+      : allFlagshipTracks.filter((t) => t.category === selectedCategory);
+
+  const openTrackModal = (track) => {
+    setActiveModalTrack(track);
+    setActiveTab('overview');
+  };
 
   if (!isCameraSettled) return null;
 
@@ -111,14 +50,13 @@ export default function EventsBento() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2024] border border-[#C2410C]/40 text-[#D97706] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0D0E11]">
             <Pin className="w-3.5 h-3.5 text-[#EA580C]" />
-            <span>Soundstage Challenge Tracks</span>
+            <span>Official Flagship Tracks // {festMeta.dates}</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-serif font-black text-[#F4F1EA]">
-            Event Tracks <span className="text-[#EA580C]">Bento Grid</span>
+            Flagship Arenas <span className="text-[#EA580C]">Bento Grid</span>
           </h2>
-          <p className="mt-2 text-sm text-[#A1A1AA] max-w-lg">
-            Choose your arena. Asymmetric engineering challenges blending physical 
-            craftsmanship with biological intelligence.
+          <p className="mt-2 text-sm text-[#A1A1AA] max-w-xl">
+            {festMeta.policy} Explore our three premier tracks designed for practical innovation, rhetoric, and systems safety.
           </p>
         </div>
 
@@ -126,7 +64,7 @@ export default function EventsBento() {
         <div className="flex flex-wrap items-center gap-2">
           {CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat;
-            const isFlagshipCategory = cat === 'Flagship Eco-AI';
+            const isFlagshipCategory = cat === 'Innovation & SDGs';
 
             return (
               <button
@@ -145,7 +83,7 @@ export default function EventsBento() {
                 {/* +1 Badge on Flagship Track */}
                 {isFlagshipCategory && (
                   <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#EA580C] text-[#F4F1EA] text-[10px] font-bold font-mono animate-pulse shadow-[0_0_8px_rgba(234,88,12,0.8)]">
-                    +1
+                    Board
                   </span>
                 )}
               </button>
@@ -161,7 +99,7 @@ export default function EventsBento() {
             <motion.div
               layout
               key={track.id}
-              onClick={() => setActiveModalTrack(track)}
+              onClick={() => openTrackModal(track)}
               className={`diorama-card !bg-[#1E2024]/85 backdrop-blur-md cursor-pointer group flex flex-col justify-between hover:border-[#EA580C]/80 ${track.colSpan}`}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
@@ -182,36 +120,48 @@ export default function EventsBento() {
                     </span>
                   </div>
 
-                  {track.isFlagship && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/50 text-[#EA580C] font-mono text-[10px] font-bold">
-                      FLAGSHIP (+1)
-                    </span>
-                  )}
+                  <span className="px-2 py-0.5 rounded-full bg-[#121316] border border-[#C2410C]/40 text-[#D97706] font-mono text-[10px] font-bold">
+                    {track.badge}
+                  </span>
+                </div>
+
+                <div className="font-mono text-[11px] text-[#EA580C] mb-1 font-semibold">
+                  // {track.tagline}
                 </div>
 
                 <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA] group-hover:text-[#EA580C] transition-colors leading-snug">
                   {track.title}
                 </h3>
 
-                <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                <p className="mt-3 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
                   {track.shortDesc}
                 </p>
+
+                {/* Quick Track Highlight Badges */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="px-2 py-1 rounded bg-[#121316]/90 border border-[#27272A] font-mono text-[10px] text-[#F4F1EA]">
+                    Format: {track.formatSummary}
+                  </span>
+                  <span className="px-2 py-1 rounded bg-[#121316]/90 border border-[#48A842]/30 font-mono text-[10px] text-[#48A842]">
+                    {track.policy}
+                  </span>
+                </div>
               </div>
 
               {/* Card Footer Info */}
               <div className="mt-6 pt-4 border-t border-[#C2410C]/20 flex items-center justify-between">
                 <div className="flex items-center gap-4 text-xs font-mono">
                   <div className="text-[#F4F1EA]">
-                    <span className="text-[#A1A1AA]">Prize:</span>{' '}
-                    <strong className="text-[#D97706]">{track.prize}</strong>
+                    <span className="text-[#A1A1AA]">Team:</span>{' '}
+                    <strong className="text-[#D97706]">{track.teamSize}</strong>
                   </div>
                   <div className="hidden sm:inline-block text-[#A1A1AA]">
-                    {track.teamSize}
+                    {track.roundsCount} Rounds
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1 font-mono text-xs text-[#EA580C] group-hover:translate-x-1 transition-transform">
-                  <span>Blueprint</span>
+                  <span>View Details</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
@@ -228,10 +178,10 @@ export default function EventsBento() {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-2xl diorama-card !p-6 sm:!p-8 !bg-[#1E2024] border-2 border-dashed border-[#C2410C] shadow-[8px_8px_0px_#0D0E11] max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-3xl diorama-card !p-6 sm:!p-8 !bg-[#1E2024] border-2 border-dashed border-[#C2410C] shadow-[8px_8px_0px_#0D0E11] max-h-[90vh] overflow-y-auto"
             >
               {/* Technical Blueprint Header Stamp */}
-              <div className="flex items-center justify-between border-b border-dashed border-[#C2410C]/40 pb-4 mb-6">
+              <div className="flex items-center justify-between border-b border-dashed border-[#C2410C]/40 pb-4 mb-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <FileText className="w-4 h-4 text-[#EA580C]" />
@@ -242,6 +192,9 @@ export default function EventsBento() {
                   <h3 className="font-serif font-black text-2xl text-[#F4F1EA] mt-1">
                     {activeModalTrack.title}
                   </h3>
+                  <div className="font-mono text-xs text-[#EA580C] mt-0.5">
+                    {activeModalTrack.tagline}
+                  </div>
                 </div>
 
                 <button
@@ -253,51 +206,380 @@ export default function EventsBento() {
               </div>
 
               {/* Tagline & Specs Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 rounded-lg bg-[#121316] border border-[#27272A] mb-6 font-mono text-xs">
-                <div>
-                  <span className="text-[#A1A1AA] block text-[10px]">TOTAL POOL</span>
-                  <strong className="text-[#D97706] text-sm">{activeModalTrack.prize}</strong>
-                </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-lg bg-[#121316] border border-[#27272A] mb-5 font-mono text-xs">
                 <div>
                   <span className="text-[#A1A1AA] block text-[10px]">TEAM SIZE</span>
-                  <strong className="text-[#F4F1EA] text-sm">{activeModalTrack.teamSize}</strong>
+                  <strong className="text-[#F4F1EA] text-xs">{activeModalTrack.teamSize}</strong>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <span className="text-[#A1A1AA] block text-[10px]">EVALUATION</span>
-                  <strong className="text-[#48A842] text-sm">Hardware + Code</strong>
-                </div>
-              </div>
-
-              {/* Blueprint Guidelines */}
-              <div className="space-y-4">
                 <div>
-                  <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
-                    // Operational Mandates & Rules
-                  </h4>
-                  <ul className="space-y-2">
-                    {activeModalTrack.rules.map((rule, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-[#A1A1AA]">
-                        <CheckCircle2 className="w-4 h-4 text-[#48A842] shrink-0 mt-0.5" />
-                        <span>{rule}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="text-[#A1A1AA] block text-[10px]">TOTAL ROUNDS</span>
+                  <strong className="text-[#D97706] text-xs">{activeModalTrack.roundsCount} Rounds</strong>
                 </div>
-
-                <div className="p-3.5 rounded-lg bg-[#121316]/70 border border-dashed border-[#D97706]/40">
-                  <h4 className="font-mono text-[11px] uppercase text-[#D97706] font-semibold">
-                    Expected Jury Deliverable:
-                  </h4>
-                  <p className="mt-1 text-xs text-[#F4F1EA]">
-                    {activeModalTrack.deliverables}
-                  </p>
+                <div>
+                  <span className="text-[#A1A1AA] block text-[10px]">POLICY</span>
+                  <strong className="text-[#48A842] text-xs">Non-Elimination</strong>
+                </div>
+                <div>
+                  <span className="text-[#A1A1AA] block text-[10px]">CATEGORY</span>
+                  <strong className="text-[#EA580C] text-xs">{activeModalTrack.category}</strong>
                 </div>
               </div>
+
+              {/* Interactive Modal Sub-Navigation Tabs */}
+              <div className="flex items-center gap-2 border-b border-[#27272A] pb-3 mb-5 overflow-x-auto">
+                {[
+                  { id: 'overview', label: 'Overview & Objectives' },
+                  { id: 'rounds', label: 'Rounds & Structure' },
+                  activeModalTrack.id === 'innovation-monopoly'
+                    ? { id: 'problems', label: 'UN SDG Challenges' }
+                    : activeModalTrack.id === 'simcrash'
+                    ? { id: 'problems', label: '8 Safety Domains' }
+                    : { id: 'problems', label: 'Debate Motions' },
+                  { id: 'awards', label: 'Rubric & Awards' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 py-1.5 rounded font-mono text-xs whitespace-nowrap transition-all ${
+                      activeTab === tab.id
+                        ? 'bg-[#C2410C] text-[#F4F1EA] font-bold shadow-[2px_2px_0px_#0D0E11]'
+                        : 'bg-[#121316] text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#27272A]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* TAB 1: OVERVIEW & OBJECTIVES */}
+              {activeTab === 'overview' && (
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                      // Track Overview
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed bg-[#121316]/60 p-3.5 rounded-lg border border-[#27272A]">
+                      {activeModalTrack.details.overview}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="font-mono text-xs uppercase text-[#D97706] font-semibold mb-2">
+                      // Core Learning Objectives
+                    </h4>
+                    <ul className="space-y-2">
+                      {activeModalTrack.details.objectives.map((obj, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-xs text-[#F4F1EA]/90">
+                          <CheckCircle2 className="w-4 h-4 text-[#48A842] shrink-0 mt-0.5" />
+                          <span>{obj}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Monopoly Specific: Resources */}
+                  {activeModalTrack.id === 'innovation-monopoly' && (
+                    <div className="mt-4 pt-4 border-t border-[#27272A]">
+                      <h4 className="font-mono text-xs uppercase text-[#48A842] font-semibold mb-2.5">
+                        // Board Resources (No Virtual Currency)
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {innovationMonopolyData.boardResources.map((res) => (
+                          <div
+                            key={res.name}
+                            className="p-2.5 rounded bg-[#121316] border border-[#27272A] text-xs"
+                          >
+                            <strong className="text-[#EA580C] block font-mono">{res.name}</strong>
+                            <span className="text-[#A1A1AA] text-[11px]">{res.description}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 2: ROUNDS & STAGES */}
+              {activeTab === 'rounds' && (
+                <div className="space-y-4">
+                  {/* Innovation Monopoly Stages */}
+                  {activeModalTrack.id === 'innovation-monopoly' && (
+                    <div className="space-y-3">
+                      {innovationMonopolyData.stages.map((stg) => (
+                        <div
+                          key={stg.stage}
+                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between font-mono text-xs">
+                            <span className="text-[#EA580C] font-bold">
+                              {stg.stage} // {stg.title}
+                            </span>
+                            <span className="text-[#D97706]">{stg.duration}</span>
+                          </div>
+                          <div className="font-mono text-[10px] text-[#48A842]">
+                            Deliverable: {stg.deliverable}
+                          </div>
+                          <p className="text-xs text-[#A1A1AA]">{stg.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* The Final Word Rounds */}
+                  {activeModalTrack.id === 'final-word' && (
+                    <div className="space-y-3">
+                      {finalWordData.rounds.map((rnd) => (
+                        <div
+                          key={rnd.roundNumber}
+                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between font-mono text-xs">
+                            <span className="text-[#EA580C] font-bold">
+                              Round {rnd.roundNumber}: {rnd.name} ({rnd.points} pts)
+                            </span>
+                            <span className="text-[#D97706]">{rnd.duration}</span>
+                          </div>
+                          <div className="font-mono text-[10px] text-[#48A842]">
+                            Format: {rnd.formatType}
+                          </div>
+                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* SimCrash Rounds */}
+                  {activeModalTrack.id === 'simcrash' && (
+                    <div className="space-y-3">
+                      {simCrashData.rounds.map((rnd) => (
+                        <div
+                          key={rnd.roundNumber}
+                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between font-mono text-xs">
+                            <span className="text-[#EA580C] font-bold">
+                              Round {rnd.roundNumber}: {rnd.name} ({rnd.points} pts)
+                            </span>
+                            <span className="text-[#D97706]">{rnd.focus}</span>
+                          </div>
+                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
+                          {rnd.scoreBreakdown && (
+                            <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-[#48A842]">
+                              <span>Hazard: {rnd.scoreBreakdown.hazardResilience} pts</span>
+                              <span>• Conflicting Sensors: {rnd.scoreBreakdown.conflictingSensorsHandling} pts</span>
+                              <span>• Fail-safe: {rnd.scoreBreakdown.failSafeExecution} pts</span>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 3: PROBLEMS / MOTIONS */}
+              {activeTab === 'problems' && (
+                <div className="space-y-4">
+                  {/* Monopoly SDG Problem Statements */}
+                  {activeModalTrack.id === 'innovation-monopoly' && (
+                    <div className="space-y-3">
+                      {innovationMonopolyData.sdgProblemStatements.map((sdg) => (
+                        <div
+                          key={sdg.id}
+                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                        >
+                          <div className="flex items-center gap-2 font-mono text-xs">
+                            <span className="px-2 py-0.5 rounded bg-[#C2410C]/30 text-[#EA580C] font-bold">
+                              SDG {sdg.sdgNumber}
+                            </span>
+                            <span className="text-[#F4F1EA] font-semibold">{sdg.title}</span>
+                          </div>
+                          <p className="text-xs text-[#A1A1AA]">
+                            <strong className="text-[#D97706]">Target Problem:</strong> {sdg.targetProblem}
+                          </p>
+                          <p className="text-xs text-[#A1A1AA]">
+                            <strong className="text-[#48A842]">Challenge Prompt:</strong> {sdg.challengePrompt}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* The Final Word Debate Motions */}
+                  {activeModalTrack.id === 'final-word' && (
+                    <div className="space-y-3">
+                      <div className="font-mono text-xs text-[#D97706] mb-2">
+                        // Sample Live Debate Motions (Round 2 Cross-Examination)
+                      </div>
+                      {finalWordData.sampleDebateMotions.map((motionText, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex items-start gap-3"
+                        >
+                          <span className="font-mono text-xs text-[#EA580C] font-bold">M{idx + 1}.</span>
+                          <span className="text-xs sm:text-sm text-[#F4F1EA]">"{motionText}"</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* SimCrash 8 Safety Domains */}
+                  {activeModalTrack.id === 'simcrash' && (
+                    <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
+                      {simCrashData.problemStatements.map((prob) => (
+                        <div
+                          key={prob.id}
+                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-2"
+                        >
+                          <div className="flex items-center gap-2 font-mono text-xs">
+                            <span className="px-2 py-0.5 rounded bg-[#48A842]/20 text-[#48A842] font-bold">
+                              SYS {prob.number}
+                            </span>
+                            <strong className="text-[#F4F1EA]">{prob.title}</strong>
+                          </div>
+                          <div className="font-mono text-[10px] text-[#D97706]">
+                            Domain: {prob.domain}
+                          </div>
+                          <p className="text-xs text-[#A1A1AA]">{prob.context}</p>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
+                            <div className="bg-[#0D0E11]/80 p-2 rounded border border-[#27272A]">
+                              <strong className="text-[#EA580C] block font-mono">Sensors / Inputs:</strong>
+                              <ul className="list-disc list-inside text-[#A1A1AA] space-y-0.5 mt-1">
+                                {prob.sensors.slice(0, 3).map((s, si) => (
+                                  <li key={si}>{s}</li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div className="bg-[#0D0E11]/80 p-2 rounded border border-[#27272A]">
+                              <strong className="text-[#48A842] block font-mono">Actuators / Outputs:</strong>
+                              <ul className="list-disc list-inside text-[#A1A1AA] space-y-0.5 mt-1">
+                                {prob.actuators.slice(0, 3).map((a, ai) => (
+                                  <li key={ai}>{a}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div className="bg-[#C2410C]/10 border border-dashed border-[#C2410C]/40 p-2 rounded">
+                            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#EA580C] font-semibold">
+                              <AlertTriangle className="w-3 h-3" />
+                              <span>Sample Live Crash Challenge:</span>
+                            </div>
+                            <div className="text-[11px] text-[#F4F1EA] mt-0.5">
+                              {prob.crashChallenges[0]}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 4: RUBRIC & AWARDS */}
+              {activeTab === 'awards' && (
+                <div className="space-y-4">
+                  {/* Rubric Breakdown for Monopoly */}
+                  {activeModalTrack.id === 'innovation-monopoly' && (
+                    <div>
+                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                        // 100-Point Evaluation Rubric
+                      </h4>
+                      <div className="space-y-2">
+                        {innovationMonopolyData.judgingRubric.map((rubric) => (
+                          <div
+                            key={rubric.criterion}
+                            className="p-2.5 rounded bg-[#121316] border border-[#27272A] flex items-center justify-between gap-3 text-xs"
+                          >
+                            <div>
+                              <strong className="text-[#F4F1EA] block">{rubric.criterion}</strong>
+                              <span className="text-[#A1A1AA] text-[10px]">{rubric.stageEvaluated}</span>
+                            </div>
+                            <span className="font-mono font-bold text-[#EA580C] text-sm shrink-0">
+                              {rubric.points} pts
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Criteria for Final Word */}
+                  {activeModalTrack.id === 'final-word' && (
+                    <div className="space-y-3">
+                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                        // Scoring Criteria (100 Points Total)
+                      </h4>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
+                        <strong className="text-[#D97706] font-mono text-xs block">Round 1 — Your Take (30 pts):</strong>
+                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                          {finalWordData.judgingCriteria.round1.map((c, i) => <li key={i}>{c}</li>)}
+                        </ul>
+                      </div>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
+                        <strong className="text-[#EA580C] font-mono text-xs block">Round 2 — The Other Side (40 pts):</strong>
+                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                          {finalWordData.judgingCriteria.round2.map((c, i) => <li key={i}>{c}</li>)}
+                        </ul>
+                      </div>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
+                        <strong className="text-[#48A842] font-mono text-xs block">Round 3 — The Unwritten (30 pts):</strong>
+                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                          {finalWordData.judgingCriteria.round3.map((c, i) => <li key={i}>{c}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Rubric for SimCrash */}
+                  {activeModalTrack.id === 'simcrash' && (
+                    <div className="space-y-3">
+                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                        // 100-Point Scoring Rubric
+                      </h4>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                        <span>Round 1: System Architecture & State Machine Design</span>
+                        <strong className="font-mono text-[#EA580C]">25 pts</strong>
+                      </div>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                        <span>Round 2: Decision Logic Build & Baseline Simulator Run</span>
+                        <strong className="font-mono text-[#EA580C]">25 pts</strong>
+                      </div>
+                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                        <div>
+                          <span>Round 3: Live Disaster & Edge Crash Scenarios</span>
+                          <div className="text-[10px] text-[#A1A1AA]">Hazard 20 pts • Conflicting Sensors 15 pts • Fail-safe 15 pts</div>
+                        </div>
+                        <strong className="font-mono text-[#EA580C]">50 pts</strong>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Official Awards List */}
+                  <div className="mt-4 pt-4 border-t border-[#27272A]">
+                    <h4 className="font-mono text-xs uppercase text-[#D97706] font-semibold mb-2 flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#D97706]" />
+                      <span>Official Track Awards</span>
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {activeModalTrack.details.awards.map((awd, ai) => (
+                        <span
+                          key={ai}
+                          className="px-2.5 py-1 rounded bg-[#121316] border border-[#D97706]/40 font-mono text-xs text-[#F4F1EA]"
+                        >
+                          🏆 {awd}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Modal CTA */}
               <div className="mt-8 pt-4 border-t border-[#C2410C]/30 flex flex-wrap items-center justify-between gap-4">
                 <span className="font-mono text-xs text-[#A1A1AA]">
-                  Registration closes March 20, 2026
+                  {festMeta.policy}
                 </span>
 
                 <div className="flex items-center gap-3">
@@ -312,7 +594,7 @@ export default function EventsBento() {
                     onClick={() => setActiveModalTrack(null)}
                     className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider"
                   >
-                    Enter This Track
+                    Register for {activeModalTrack.title}
                   </a>
                 </div>
               </div>

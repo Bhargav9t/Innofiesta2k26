@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, ChevronDown, Award } from 'lucide-react';
+import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
 import { useStage } from '../../context/StageContext';
+import { festMeta } from '../../data/innofiestaData';
 
-// Target Fest Date: March 27, 2026
-const TARGET_DATE = new Date('2026-03-27T09:00:00+05:30').getTime();
+// Target Fest Date: 18 December 2026
+const TARGET_DATE = new Date(festMeta.startDate).getTime();
 
 export default function HeroOverlay() {
   const { isCameraSettled } = useStage();
@@ -49,17 +50,17 @@ export default function HeroOverlay() {
         {/* Stitched Header Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E2024]/90 border border-dashed border-[#C2410C]/60 text-[#D97706] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-sm">
           <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
-          <span>HITAM'S FLAGSHIP SUSTAINABILITY & INNOVATION FEST</span>
+          <span>{festMeta.dates} • {festMeta.organizer.name}</span>
         </div>
 
         {/* Headline */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black text-[#F4F1EA] tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-          Engineering a <br />
+          Where Ideas <br />
           <span className="text-[#EA580C] drop-shadow-[0_0_25px_rgba(234,88,12,0.4)]">
-            Sustainable
+            Get Real
           </span>{' '}
           <span className="relative inline-block text-[#F4F1EA]">
-            Tomorrow
+            .
             <svg
               className="absolute -bottom-2 left-0 w-full h-3 text-[#C2410C]"
               viewBox="0 0 100 12"
@@ -77,8 +78,8 @@ export default function HeroOverlay() {
         </h1>
 
         <p className="mt-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl font-sans bg-[#0D0E11]/60 p-3 rounded-lg backdrop-blur-sm border border-[#27272A]/40">
-          Where physical stop-motion craft meets biological circuits and circular hardware.
-          Join engineers, bio-hackers, and tactile armature makers under the studio spotlight.
+          The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
+          Turn UN SDG problems into prototypes in <strong className="text-[#F4F1EA]">Innovation Monopoly</strong>, test rhetoric in <strong className="text-[#F4F1EA]">The Final Word</strong>, and engineer resilient state machines in <strong className="text-[#F4F1EA]">SimCrash</strong>.
         </p>
 
         {/* CTA Buttons */}
@@ -96,7 +97,7 @@ export default function HeroOverlay() {
             className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-[#D97706]" />
-            <span>Explore Tracks</span>
+            <span>Explore 3 Flagship Tracks</span>
           </a>
         </div>
       </motion.div>
@@ -111,8 +112,8 @@ export default function HeroOverlay() {
         {/* Mechanical Flip-Style Countdown Timer in .diorama-card plaques */}
         <div className="flex flex-col gap-2">
           <span className="font-mono text-xs uppercase tracking-widest text-[#D97706] flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
-            Countdown to Ignition
+            <Calendar className="w-3.5 h-3.5 text-[#EA580C]" />
+            <span>Countdown to 18 December 2026</span>
           </span>
 
           <div className="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-md">
@@ -147,18 +148,18 @@ export default function HeroOverlay() {
         {/* Quick Highlights Strip */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#121316]/90 border border-[#48A842]/40 backdrop-blur-md">
-            <Award className="w-5 h-5 text-[#48A842]" />
+            <ShieldCheck className="w-5 h-5 text-[#48A842]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#F4F1EA]">$25,000 Prize Pool</div>
-              <div className="font-mono text-[10px] text-[#A1A1AA]">Across 4 Technical Tracks</div>
+              <div className="font-mono text-xs font-bold text-[#F4F1EA]">100% Non-Elimination</div>
+              <div className="font-mono text-[10px] text-[#A1A1AA]">Every team plays all 3 rounds</div>
             </div>
           </div>
 
-          <div className="hidden sm:flex diorama-card !py-2.5 !px-4 items-center gap-3 !bg-[#121316]/90 border border-[#C2410C]/40 backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse" />
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#121316]/90 border border-[#C2410C]/40 backdrop-blur-md">
+            <Award className="w-5 h-5 text-[#EA580C]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#F4F1EA]">48-Hour Soundstage Sprint</div>
-              <div className="font-mono text-[10px] text-[#A1A1AA]">Physical Hardware & Bio-AI</div>
+              <div className="font-mono text-xs font-bold text-[#F4F1EA]">{festMeta.stats.awardsCashPool}</div>
+              <div className="font-mono text-[10px] text-[#A1A1AA]">Across 3 Flagship Tracks</div>
             </div>
           </div>
         </div>
@@ -167,7 +168,7 @@ export default function HeroOverlay() {
       {/* Subtle Scroll Prompter */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA] animate-bounce pointer-events-none">
         <ChevronDown className="w-4 h-4 text-[#EA580C]" />
-        <span>Scroll to enter Event Tracks Bento</span>
+        <span>Scroll to explore Flagship Tracks</span>
       </div>
     </section>
   );
