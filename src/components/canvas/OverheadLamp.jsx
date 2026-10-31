@@ -23,20 +23,25 @@ export default function OverheadLamp() {
     }
   }, [isLampOn]);
 
-  // Camera lookAt target vector
-  const lookTargetRef = useRef(new THREE.Vector3(0, 7, 0));
+  // Camera lookAt target vector (centered to frame both shade and cord handle)
+  const lookTargetRef = useRef(new THREE.Vector3(0, 6.8, 0));
   const hasAnimatedRef = useRef(false);
 
-  // Initialize camera position when lamp is not on
+  // Initialize camera position based on lamp state
   useEffect(() => {
     if (!isLampOn) {
       camera.position.set(0, 8, 9);
-      lookTargetRef.current.set(0, 7, 0);
-      camera.lookAt(0, 7, 0);
+      lookTargetRef.current.set(0, 6.8, 0);
+      camera.lookAt(0, 6.8, 0);
       setIsCameraSettled(false);
       hasAnimatedRef.current = false;
+    } else if (isLampOn && isCameraSettled) {
+      camera.position.set(0, 2.2, 8.5);
+      lookTargetRef.current.set(0, 0.8, 0);
+      camera.lookAt(0, 0.8, 0);
+      hasAnimatedRef.current = true;
     }
-  }, [isLampOn, camera, setIsCameraSettled]);
+  }, [isLampOn, isCameraSettled, camera, setIsCameraSettled]);
 
   // Trigger cord pull & GSAP camera pan
   const triggerPull = () => {
@@ -59,7 +64,7 @@ export default function OverheadLamp() {
     // Turn on the lamp
     setIsLampOn(true);
 
-    // GSAP Camera Transition from [0, 8, 9] looking at [0, 7, 0]
+    // GSAP Camera Transition from [0, 8, 9] looking at [0, 6.8, 0]
     // down to Hero diorama framing at [0, 2.2, 8.5] looking at [0, 0.8, 0] over 2.2s (power3.inOut)
     hasAnimatedRef.current = true;
     const camTl = gsap.timeline({
@@ -149,15 +154,15 @@ export default function OverheadLamp() {
 
   return (
     <group position={[0, 7.5, 0]}>
-      {/* Upper Ceiling Suspension Cord */}
-      <mesh position={[0, 1.8, 0]}>
-        <cylinderGeometry args={[0.015, 0.015, 3.6, 12]} />
-        <meshStandardMaterial color="#121316" roughness={0.9} metalness={0.8} />
+      {/* Upper Ceiling Suspension Cord reaching into rafters */}
+      <mesh position={[0, 2.2, 0]}>
+        <cylinderGeometry args={[0.016, 0.016, 4.4, 12]} />
+        <meshStandardMaterial color="#1E2024" roughness={0.88} metalness={0.7} />
       </mesh>
 
       {/* Brass Socket Assembly */}
-      <mesh position={[0, 0.55, 0]}>
-        <cylinderGeometry args={[0.18, 0.22, 0.35, 24]} />
+      <mesh position={[0, 0.55, 0]} castShadow>
+        <cylinderGeometry args={[0.2, 0.24, 0.38, 24]} />
         <meshStandardMaterial
           color="#D97706"
           roughness={0.35}
@@ -169,20 +174,20 @@ export default function OverheadLamp() {
           ConeGeometry open-ended with dark charcoal metallic outside,
           and warm reflective copper inside */}
       <group position={[0, 0.15, 0]}>
-        {/* Exterior: Dark charcoal metallic */}
-        <mesh>
-          <coneGeometry args={[1.1, 0.8, 36, 1, true]} />
+        {/* Exterior: Weathered dark iron */}
+        <mesh castShadow receiveShadow>
+          <coneGeometry args={[1.15, 0.82, 36, 1, true]} />
           <meshStandardMaterial
-            color="#121316"
+            color="#27272A"
             roughness={0.45}
-            metalness={0.85}
+            metalness={0.75}
             side={THREE.FrontSide}
           />
         </mesh>
 
         {/* Interior: Warm reflective copper */}
-        <mesh>
-          <coneGeometry args={[1.09, 0.79, 36, 1, true]} />
+        <mesh receiveShadow>
+          <coneGeometry args={[1.14, 0.81, 36, 1, true]} />
           <meshStandardMaterial
             color="#C2410C"
             roughness={0.25}
@@ -191,24 +196,24 @@ export default function OverheadLamp() {
           />
         </mesh>
 
-        {/* Shade rim trim */}
-        <mesh position={[0, -0.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.1, 0.02, 12, 36]} />
-          <meshStandardMaterial color="#D97706" metalness={0.8} roughness={0.3} />
+        {/* Golden Brass Rim Ring on the bottom lip of the shade */}
+        <mesh position={[0, -0.41, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.15, 0.024, 12, 36]} />
+          <meshStandardMaterial color="#D97706" metalness={0.85} roughness={0.25} />
         </mesh>
       </group>
 
       {/* Glass Bulb & Filament Mesh */}
       <group position={[0, -0.15, 0]}>
-        {/* Glass envelope */}
+        {/* Transparent Glass Envelope */}
         <mesh>
           <sphereGeometry args={[0.22, 24, 24]} />
           <meshPhysicalMaterial
-            color={isLampOn ? '#F4F1EA' : '#A1A1AA'}
-            transmission={0.85}
-            opacity={0.7}
+            color={isLampOn ? '#F4F1EA' : '#EA580C'}
+            transmission={0.82}
+            opacity={0.65}
             transparent
-            roughness={0.1}
+            roughness={0.15}
             ior={1.45}
           />
         </mesh>
@@ -217,19 +222,19 @@ export default function OverheadLamp() {
         <mesh>
           <torusGeometry args={[0.07, 0.018, 12, 24]} />
           <meshBasicMaterial
-            color={isLampOn ? '#EA580C' : '#3A1A0A'}
+            color="#EA580C"
           />
         </mesh>
 
-        {/* Filament Core Spark */}
-        {isLampOn && (
-          <pointLight
-            color="#EA580C"
-            intensity={12}
-            distance={4}
-            decay={2}
-          />
-        )}
+        {/* Glowing Filament Core Light:
+            Faint warm pilot amber when lamp is off (3.0 intensity)
+            Full blazing filament orange when lamp is on (25 intensity) */}
+        <pointLight
+          color="#EA580C"
+          intensity={isLampOn ? 25 : 3.0}
+          distance={6}
+          decay={1.8}
+        />
       </group>
 
       {/* Target object for Spotlight in world space at [0, 0, 0] */}
@@ -265,8 +270,7 @@ export default function OverheadLamp() {
             decay={1.8}
           />
 
-          {/* Subtle semi-transparent light-cone mesh beam:
-              ConeGeometry / open-ended cylinder with additive blending and opacity={0.07} */}
+          {/* Subtle semi-transparent light-cone mesh beam */}
           <mesh position={[0, -3.75, 0]}>
             <cylinderGeometry args={[0.25, 4.8, 7.5, 32, 1, true]} />
             <meshBasicMaterial
@@ -284,26 +288,26 @@ export default function OverheadLamp() {
       {/* Vertical Beaded Pull-Cord hanging from socket side */}
       <group
         ref={cordGroupRef}
-        position={[0.68, 0.45, 0]}
+        position={[0.72, 0.45, 0]}
       >
         {/* Vertical thin chain line */}
-        <mesh position={[0, -0.9, 0]}>
-          <cylinderGeometry args={[0.007, 0.007, 1.8, 8]} />
+        <mesh position={[0, -0.9, 0]} castShadow>
+          <cylinderGeometry args={[0.008, 0.008, 1.8, 8]} />
           <meshStandardMaterial
             color="#D97706"
             metalness={0.8}
-            roughness={0.3}
+            roughness={0.25}
           />
         </mesh>
 
         {/* Small spheres along the cord creating beaded chain */}
         {Array.from({ length: 7 }).map((_, i) => (
-          <mesh key={i} position={[0, -0.25 * (i + 1), 0]}>
-            <sphereGeometry args={[0.024, 10, 10]} />
+          <mesh key={i} position={[0, -0.25 * (i + 1), 0]} castShadow>
+            <sphereGeometry args={[0.026, 12, 12]} />
             <meshStandardMaterial
-              color="#EA580C"
+              color={i % 2 === 0 ? '#EA580C' : '#D97706'}
               metalness={0.7}
-              roughness={0.3}
+              roughness={0.25}
             />
           </mesh>
         ))}
@@ -319,7 +323,7 @@ export default function OverheadLamp() {
         >
           {/* Brass Collar Ring */}
           <mesh position={[0, 0.06, 0]}>
-            <torusGeometry args={[0.038, 0.012, 10, 20]} />
+            <torusGeometry args={[0.042, 0.014, 10, 20]} />
             <meshStandardMaterial
               color="#D97706"
               metalness={0.85}
@@ -328,20 +332,20 @@ export default function OverheadLamp() {
           </mesh>
 
           {/* Weighted Handle Barrel */}
-          <mesh position={[0, 0, 0]}>
-            <cylinderGeometry args={[0.045, 0.035, 0.16, 16]} />
+          <mesh position={[0, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.048, 0.038, 0.16, 16]} />
             <meshStandardMaterial
-              color={isLampOn ? '#EA580C' : '#C2410C'}
-              metalness={0.6}
-              roughness={0.35}
-              emissive={isLampOn ? '#EA580C' : '#000000'}
-              emissiveIntensity={isLampOn ? 0.4 : 0}
+              color="#EA580C"
+              metalness={0.5}
+              roughness={0.3}
+              emissive="#EA580C"
+              emissiveIntensity={isLampOn ? 0.3 : 0.6}
             />
           </mesh>
 
           {/* Handle bottom bead */}
           <mesh position={[0, -0.09, 0]}>
-            <sphereGeometry args={[0.04, 16, 16]} />
+            <sphereGeometry args={[0.042, 16, 16]} />
             <meshStandardMaterial
               color="#D97706"
               metalness={0.85}
@@ -352,16 +356,21 @@ export default function OverheadLamp() {
           {/* Floating 3D HTML prompt next to cord handle when lamp is off */}
           {!isLampOn && (
             <Html
-              position={[0.35, 0, 0]}
-              distanceFactor={8}
+              position={[0.42, 0, 0]}
+              distanceFactor={8.5}
               center={false}
               className="pointer-events-none select-none"
             >
-              <div className="diorama-card !p-2 !px-3 flex items-center gap-2.5 whitespace-nowrap bg-[#27272A]/95 border border-[#EA580C]/50 shadow-[4px_4px_0px_#0D0E11] text-[#F4F1EA]">
+              <div className="diorama-card !p-2.5 !px-3.5 flex items-center gap-2.5 whitespace-nowrap bg-[#1E2024]/95 border border-[#EA580C]/70 shadow-[5px_5px_0px_#0D0E11] text-[#F4F1EA]">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-ping" />
-                <span className="font-mono text-xs tracking-wider uppercase font-semibold">
-                  Pull Cord to Power On
-                </span>
+                <div className="flex flex-col">
+                  <span className="font-mono text-xs tracking-wider uppercase font-bold text-[#F4F1EA]">
+                    Pull Cord to Power On
+                  </span>
+                  <span className="font-mono text-[10px] text-[#D97706]">
+                    Click or drag cord downward
+                  </span>
+                </div>
               </div>
             </Html>
           )}

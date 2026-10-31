@@ -32,14 +32,29 @@ export default function StageCanvas({ forceProcedural = false }) {
         <color attach="background" args={['#0D0E11']} />
 
         {/* Exponential Atmospheric Depth Fog */}
-        <fogExp2 attach="fog" args={['#0D0E11', 0.045]} />
+        <fogExp2 attach="fog" args={['#0D0E11', 0.038]} />
 
-        {/* Ambient Light:
-            Near zero (0.08) when lamp is off so only the metal silhouette & cord are visible;
-            Warms up slightly (0.35) when lamp illuminates the soundstage. */}
+        {/* Studio Ambient Light:
+            Subtle baseline illumination so metallic silhouettes stand out in the dark soundstage */}
         <ambientLight
-          intensity={isLampOn ? 0.35 : 0.08}
-          color={isLampOn ? '#F4F1EA' : '#121316'}
+          intensity={isLampOn ? 0.35 : 0.15}
+          color="#F4F1EA"
+        />
+
+        {/* Studio Rafter Rim Backlight:
+            Backlights the hanging cone shade, brass socket, and suspension cable against the void */}
+        <directionalLight
+          position={[0, 12, -4]}
+          intensity={isLampOn ? 1.2 : 2.4}
+          color="#F4F1EA"
+        />
+
+        {/* Studio Front Key/Fill Light:
+            Illuminates the front geometry of the cone shade, brass socket, and beaded pull-cord */}
+        <directionalLight
+          position={[0, 7.5, 8.5]}
+          intensity={isLampOn ? 0.6 : 1.4}
+          color="#F4F1EA"
         />
 
         {/* Hanging Cone Lightbulb Assembly & Interactive Pull Cord at [0, 7.5, 0] */}
