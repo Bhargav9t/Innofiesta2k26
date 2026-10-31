@@ -10,16 +10,15 @@ function createSpiderverseHalftoneTexture() {
   canvas.width = 128;
   canvas.height = 128;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#141416';
+  ctx.fillStyle = '#161618';
   ctx.fillRect(0, 0, 128, 128);
 
-  // Stylized Ben-Day dot grid
   ctx.fillStyle = '#222328';
   const spacing = 16;
   for (let x = 0; x < 128; x += spacing) {
     for (let y = 0; y < 128; y += spacing) {
       ctx.beginPath();
-      ctx.arc(x + 8, y + 8, 3.2, 0, Math.PI * 2);
+      ctx.arc(x + 8, y + 8, 2.8, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -27,7 +26,7 @@ function createSpiderverseHalftoneTexture() {
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(6, 6);
+  texture.repeat.set(5, 5);
   return texture;
 }
 
@@ -35,8 +34,9 @@ export default function OverheadLamp() {
   const { isLampOn, setIsLampOn, isCameraSettled, setIsCameraSettled } = useStage();
   const { camera } = useThree();
 
-  // Root pendulum anchor (sways from the ceiling mount at y = 11.2)
-  const pendulumGroupRef = useRef();
+  // Root pendulum anchor (sways from ceiling anchor at y = 12.5)
+  const pendulumAnchorRef = useRef();
+  const lampBodyRef = useRef();
   const cordGroupRef = useRef();
   const spotLightRef = useRef();
   const spotTargetRef = useRef();
@@ -46,17 +46,8 @@ export default function OverheadLamp() {
   const dragStartYRef = useRef(0);
   const currentDragYRef = useRef(0);
 
-  // Pendulum Physics Simulation State
-  const physicsRef = useRef({
-    angleZ: 0,
-    velZ: 0,
-    angleX: 0,
-    velX: 0,
-    cordAngleZ: 0,
-    cordVelZ: 0,
-    prevPointerX: 0,
-    prevPointerY: 0,
-  });
+  // Grounded realistic physics state
+  const tiltRef = useRef({ z: 0, x: 0 });
 
   // Connect spotlight to target object
   useEffect(() => {
@@ -65,16 +56,16 @@ export default function OverheadLamp() {
     }
   }, [isLampOn]);
 
-  // Camera lookAt target vector (centered on the larger hanging lamp)
-  const lookTargetRef = useRef(new THREE.Vector3(0, 7.0, 0));
+  // Camera lookAt target vector (centered on the lamp body)
+  const lookTargetRef = useRef(new THREE.Vector3(0, 6.0, 0));
   const hasAnimatedRef = useRef(false);
 
-  // Initialize camera position based on lamp state (closer & commanding framing)
+  // Initialize camera position based on lamp state (framed centered & clean)
   useEffect(() => {
     if (!isLampOn) {
-      camera.position.set(0, 7.6, 7.8);
-      lookTargetRef.current.set(0, 7.0, 0);
-      camera.lookAt(0, 7.0, 0);
+      camera.position.set(0, 6.2, 5.0);
+      lookTargetRef.current.set(0, 6.0, 0);
+      camera.lookAt(0, 6.0, 0);
       setIsCameraSettled(false);
       hasAnimatedRef.current = false;
     } else if (isLampOn && isCameraSettled) {
@@ -89,20 +80,27 @@ export default function OverheadLamp() {
   const triggerPull = () => {
     if (isLampOn) return;
 
-    // Give the pendulum a sharp recoil kick from the downward pull on the right
-    physicsRef.current.velZ += 0.08;
-    physicsRef.current.cordVelZ -= 0.12;
+    // Physical downward jolt on the lamp body
+    if (lampBodyRef.current) {
+      gsap.to(lampBodyRef.current.position, {
+        y: -6.36,
+        duration: 0.12,
+        ease: 'power2.in',
+        yoyo: true,
+        repeat: 1,
+      });
+    }
 
-    // Cord stretch and snap-back with stepped spring recoil
+    // Cord stretch and snap-back with crisp spring recoil
     if (cordGroupRef.current) {
       const tl = gsap.timeline();
       tl.to(cordGroupRef.current.position, {
-        y: -0.55,
+        y: 0.1,
         duration: 0.14,
         ease: 'power2.in',
       }).to(cordGroupRef.current.position, {
-        y: 0,
-        duration: 0.7,
+        y: 0.50,
+        duration: 0.65,
         ease: 'elastic.out(1.4, 0.35)',
       });
     }
@@ -110,8 +108,7 @@ export default function OverheadLamp() {
     // Turn on the lamp (burst of warm amber & spotlight)
     setIsLampOn(true);
 
-    // GSAP Camera Transition from [0, 7.6, 7.8] looking at [0, 7.0, 0]
-    // down to Hero diorama overview at [0, 3.8, 9.5] looking at [0, 1.0, 0] over 2.2s
+    // GSAP Camera Transition from [0, 6.2, 5.0] down to Hero diorama overview at [0, 3.8, 9.5] over 2.2s
     hasAnimatedRef.current = true;
     const camTl = gsap.timeline({
       onComplete: () => {
@@ -154,14 +151,11 @@ export default function OverheadLamp() {
     if (!isDraggingRef.current || isLampOn) return;
     const deltaY = e.clientY - dragStartYRef.current;
     if (deltaY > 0) {
-      currentDragYRef.current = Math.min(deltaY * 0.005, 0.6);
+      currentDragYRef.current = Math.min(deltaY * 0.004, 0.4);
       if (cordGroupRef.current) {
-        cordGroupRef.current.position.y = -currentDragYRef.current;
+        cordGroupRef.current.position.y = 0.50 - currentDragYRef.current;
       }
-      // Apply torque to the lamp as user pulls down
-      physicsRef.current.velZ = Math.min(physicsRef.current.velZ + 0.004, 0.05);
-
-      if (deltaY > 40) {
+      if (deltaY > 30) {
         isDraggingRef.current = false;
         triggerPull();
       }
@@ -172,13 +166,13 @@ export default function OverheadLamp() {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
     e.target.releasePointerCapture?.(e.pointerId);
-    if (currentDragYRef.current > 0.12) {
+    if (currentDragYRef.current > 0.1) {
       triggerPull();
     } else {
       if (cordGroupRef.current) {
         gsap.to(cordGroupRef.current.position, {
-          y: 0,
-          duration: 0.35,
+          y: 0.50,
+          duration: 0.3,
           ease: 'power2.out',
         });
       }
@@ -193,83 +187,46 @@ export default function OverheadLamp() {
   };
 
   // ---------------------------------------------------------------------------
-  // PENDULUM HANGING PHYSICS LOOP (useFrame)
-  // Harmonic oscillation anchored to ceiling mount with mouse breeze interaction
+  // GROUNDED, REALISTIC PENDULUM SWAY (useFrame)
+  // Suspended from ceiling anchor at y = 12.5; subtle natural micro-drift
   // ---------------------------------------------------------------------------
   useFrame((state, delta) => {
-    // Keep camera facing lookTargetRef during the initial lamp pull-down transition
     if (!isCameraSettled) {
       camera.lookAt(lookTargetRef.current);
     }
 
-    const p = physicsRef.current;
+    if (isLampOn) return;
 
-    // Mouse breeze disturbance
-    const pointerDeltaX = state.pointer.x - p.prevPointerX;
-    const pointerDeltaY = state.pointer.y - p.prevPointerY;
-    p.prevPointerX = state.pointer.x;
-    p.prevPointerY = state.pointer.y;
-
-    if (!isLampOn) {
-      p.velZ += pointerDeltaX * 0.015;
-      p.velX += pointerDeltaY * 0.01;
-    }
-
-    // Ambient draft
     const time = state.clock.getElapsedTime();
-    const draftZ = Math.sin(time * 0.8) * 0.0006;
-    const draftX = Math.cos(time * 0.65) * 0.0004;
 
-    // Second-order damped harmonic pendulum physics
-    const gravityK = 2.8;
-    const damping = 0.982;
+    // 1. Natural subtle micro-drift of a heavy fixture (0.0035 rad ≈ 0.2 deg)
+    const ambientZ = Math.sin(time * 0.8) * 0.0035;
+    const ambientX = Math.cos(time * 0.6) * 0.0025;
 
-    p.velZ += (-gravityK * p.angleZ + draftZ) * delta;
-    p.velZ *= damping;
-    p.angleZ += p.velZ;
+    // 2. Controlled, grounded mouse reaction (strictly clamped to max ±0.008 rad)
+    const mouseTargetZ = -THREE.MathUtils.clamp(state.pointer.x * 0.007, -0.008, 0.008);
+    const mouseTargetX = THREE.MathUtils.clamp(state.pointer.y * 0.004, -0.006, 0.006);
 
-    p.velX += (-gravityK * p.angleX + draftX) * delta;
-    p.velX *= damping;
-    p.angleX += p.velX;
+    // 3. Smooth critical damping
+    tiltRef.current.z = THREE.MathUtils.damp(tiltRef.current.z, ambientZ + mouseTargetZ, 2.8, delta);
+    tiltRef.current.x = THREE.MathUtils.damp(tiltRef.current.x, ambientX + mouseTargetX, 2.8, delta);
 
-    // Secondary chain inertia lag
-    p.cordVelZ += (-4.2 * (p.cordAngleZ - p.angleZ)) * delta;
-    p.cordVelZ *= 0.96;
-    p.cordAngleZ += p.cordVelZ;
-
-    // Spider-Verse discrete frame quantization ("On the Twos" - 24 FPS quantize)
-    const quantizeStep = 1 / 180;
-    const displayAngleZ = Math.round(p.angleZ / quantizeStep) * quantizeStep;
-    const displayAngleX = Math.round(p.angleX / quantizeStep) * quantizeStep;
-    const displayCordZ = Math.round((p.cordAngleZ - p.angleZ) / quantizeStep) * quantizeStep;
-
-    if (pendulumGroupRef.current) {
-      pendulumGroupRef.current.rotation.z = displayAngleZ;
-      pendulumGroupRef.current.rotation.x = displayAngleX;
-    }
-
-    if (cordGroupRef.current) {
-      cordGroupRef.current.rotation.z = displayCordZ;
+    if (pendulumAnchorRef.current) {
+      pendulumAnchorRef.current.rotation.z = tiltRef.current.z;
+      pendulumAnchorRef.current.rotation.x = tiltRef.current.x;
     }
   });
 
   // ---------------------------------------------------------------------------
-  // MEMOIZED SPIDER-VERSE × MONOCHROME NOIR MATERIALS
+  // MEMOIZED HIGH-CONTRAST NOIR & CHROMATIC SPECULAR MATERIALS
   // ---------------------------------------------------------------------------
   const halftoneTexture = useMemo(() => createSpiderverseHalftoneTexture(), []);
 
-  // Ceiling Mount Flange Material
-  const ceilingMountMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#18181B',
-    roughness: 0.35,
-    metalness: 0.85,
-  }), []);
-
-  // Braided Suspension Cable
+  // Braided Suspension Cable: Distinct brushed steel tone with specular glint
   const cableMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#121316',
-    roughness: 0.6,
-    metalness: 0.7,
+    color: '#94A3B8',
+    roughness: 0.28,
+    metalness: 0.9,
   }), []);
 
   // Turned Nickel & Steel Socket
@@ -303,26 +260,11 @@ export default function OverheadLamp() {
     roughness: 0.06,
   }), [isLampOn]);
 
-  // Spider-Verse Chromatic Aberration Fringe Rings (Cyan / Magenta split)
-  const cyanFringeMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: '#00FFFF',
-    transparent: true,
-    opacity: isLampOn ? 0.0 : 0.45,
-    blending: THREE.AdditiveBlending,
-  }), [isLampOn]);
-
-  const magentaFringeMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: '#FF0055',
-    transparent: true,
-    opacity: isLampOn ? 0.0 : 0.45,
-    blending: THREE.AdditiveBlending,
-  }), [isLampOn]);
-
   // Crystal Glass Envelope
   const bulbGlassMat = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: isLampOn ? '#F4F1EA' : '#FFFFFF',
     transmission: 0.95,
-    opacity: 0.88,
+    opacity: 0.9,
     transparent: true,
     roughness: 0.03,
     ior: 1.54,
@@ -364,255 +306,216 @@ export default function OverheadLamp() {
   }), [isLampOn]);
 
   return (
-    <group position={[0, 0, 0]}>
-      {/* ------------------------------------------------------------- */}
-      {/* 1. INDUSTRIAL CEILING MOUNT FIXTURE (At y = 11.2)             */}
-      {/* ------------------------------------------------------------- */}
-      <group position={[0, 11.2, 0]}>
-        {/* Circular Ceiling Rose Flange */}
-        <mesh material={ceilingMountMat}>
-          <cylinderGeometry args={[0.7, 0.75, 0.12, 32]} />
-        </mesh>
+    /* ------------------------------------------------------------- */
+    /* 1. ROOT PENDULUM ANCHORED ABOVE VIEWPORT CEILING (y = 12.5)   */
+    /* The string physically spans through the top of the browser!    */
+    /* ------------------------------------------------------------- */
+    <group ref={pendulumAnchorRef} position={[0, 12.5, 0]}>
+      {/* Ceiling Mounting Rose Canopy (above browser top) */}
+      <mesh position={[0, 0, 0]} material={socketMat}>
+        <cylinderGeometry args={[0.18, 0.22, 0.14, 24]} />
+      </mesh>
 
-        {/* 4 Hex Mounting Bolts around Flange */}
-        {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((angle, i) => (
+      {/* Heavy Steel Suspension Cable (Spans from ceiling at y = 0 down to socket at y = -5.75) */}
+      <mesh position={[0, -2.875, 0]} material={cableMat} castShadow>
+        <cylinderGeometry args={[0.022, 0.022, 5.75, 16]} />
+      </mesh>
+
+      {/* Cable Strain-Relief Hex Collet where string enters the lamp */}
+      <mesh position={[0, -5.74, 0]} material={socketMat}>
+        <cylinderGeometry args={[0.055, 0.075, 0.12, 16]} />
+      </mesh>
+
+      {/* ------------------------------------------------------------- */}
+      {/* 2. LAMP BODY (Positioned at y = -6.3 -> World y = 6.2)         */}
+      {/* ------------------------------------------------------------- */}
+      <group ref={lampBodyRef} position={[0, -6.3, 0]}>
+        {/* Invisible hit box for easy clicking anywhere around the lamp */}
+        {!isLampOn && (
           <mesh
-            key={i}
-            position={[Math.cos(angle) * 0.52, -0.06, Math.sin(angle) * 0.52]}
-            material={socketMat}
-          >
-            <cylinderGeometry args={[0.045, 0.045, 0.06, 6]} />
-          </mesh>
-        ))}
-
-        {/* Heavy Cast Iron Suspension Eyelet Hook */}
-        <mesh position={[0, -0.15, 0]} rotation={[0, 0, 0]} material={socketMat}>
-          <torusGeometry args={[0.15, 0.038, 16, 24]} />
-        </mesh>
-      </group>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 2. ROOT PENDULUM SWAY GROUP (Anchored at Ceiling Hook [0, 11.2, 0]) */}
-      {/* ------------------------------------------------------------- */}
-      <group ref={pendulumGroupRef} position={[0, 11.2, 0]}>
-        {/* Braided Industrial Steel Cable dropping 3.7m to the lamp socket */}
-        <mesh position={[0, -1.85, 0]} material={cableMat}>
-          <cylinderGeometry args={[0.024, 0.024, 3.7, 16]} />
-        </mesh>
-
-        {/* Cable Strain-Relief Collar just above socket */}
-        <mesh position={[0, -3.6, 0]} material={socketMat}>
-          <cylinderGeometry args={[0.08, 0.08, 0.15, 24]} />
-        </mesh>
-
-        {/* ----------------------------------------------------------- */}
-        {/* 3. SCALED-UP COMMANDING LAMP ASSEMBLY (Centered at y = -3.8) */}
-        {/* ----------------------------------------------------------- */}
-        <group position={[0, -3.8, 0]} scale={[1.65, 1.65, 1.65]}>
-          {/* Invisible Expanded Hitbox for effortless clicks */}
-          {!isLampOn && (
-            <mesh
-              position={[0, -0.6, 0]}
-              onClick={handleClick}
-              visible={false}
-            >
-              <cylinderGeometry args={[2.5, 2.5, 4.0, 16]} />
-              <meshBasicMaterial transparent opacity={0} />
-            </mesh>
-          )}
-
-          {/* Turned Metal Socket Housing (High Specular Reflections) */}
-          <mesh
-            position={[0, 0.55, 0]}
-            castShadow
-            material={socketMat}
+            position={[0, -0.2, 0]}
             onClick={handleClick}
-          >
-            <cylinderGeometry args={[0.2, 0.24, 0.38, 32]} />
-          </mesh>
-
-          {/* Sleek Cantilever Bracket Arm holding pull cord far from shade */}
-          <group position={[0, 0.55, 0]}>
-            {/* Horizontal Chrome Bracket Rod extending to x = 1.65 */}
-            <mesh position={[0.85, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={socketMat}>
-              <cylinderGeometry args={[0.022, 0.022, 1.7, 16]} />
-            </mesh>
-
-            {/* Support Strut Angle */}
-            <mesh position={[0.45, -0.15, 0]} rotation={[0, 0, -Math.PI / 4]} material={socketMat}>
-              <cylinderGeometry args={[0.016, 0.016, 0.45, 12]} />
-            </mesh>
-
-            {/* Chrome Eyelet Bushing Ring where cord drops */}
-            <mesh position={[1.7, 0, 0]} rotation={[Math.PI / 2, 0, 0]} material={cordChainMat}>
-              <torusGeometry args={[0.07, 0.02, 12, 24]} />
-            </mesh>
-          </group>
-
-          {/* Industrial Cone Shade with Spider-Verse Halftone Texture */}
-          <group position={[0, 0.15, 0]}>
-            {/* Exterior: Matte Charcoal with Ben-Day Halftone */}
-            <mesh
-              castShadow
-              receiveShadow
-              material={shadeExteriorMat}
-              onClick={handleClick}
-            >
-              <coneGeometry args={[1.18, 0.84, 48, 1, true]} />
-            </mesh>
-
-            {/* Interior: Polished Silver Chrome Reflector Mirror */}
-            <mesh
-              receiveShadow
-              material={shadeInteriorReflectorMat}
-              onClick={handleClick}
-            >
-              <coneGeometry args={[1.17, 0.83, 48, 1, true]} />
-            </mesh>
-
-            {/* Polished Chrome Lip Ring around bottom brim */}
-            <mesh
-              position={[0, -0.42, 0]}
-              rotation={[Math.PI / 2, 0, 0]}
-              material={shadeRimMat}
-            >
-              <torusGeometry args={[1.18, 0.026, 16, 48]} />
-            </mesh>
-
-            {/* Spider-Verse Chromatic Aberration Fringe Rings (Cyan / Magenta offset) */}
-            <mesh
-              position={[-0.015, -0.42, 0.01]}
-              rotation={[Math.PI / 2, 0, 0]}
-              material={cyanFringeMat}
-            >
-              <torusGeometry args={[1.182, 0.018, 8, 48]} />
-            </mesh>
-
-            <mesh
-              position={[0.015, -0.42, -0.01]}
-              rotation={[Math.PI / 2, 0, 0]}
-              material={magentaFringeMat}
-            >
-              <torusGeometry args={[1.182, 0.018, 8, 48]} />
-            </mesh>
-          </group>
-
-          {/* Glass Bulb & Filament Envelope */}
-          <group position={[0, -0.15, 0]} onClick={handleClick}>
-            {/* Transparent Optical Glass Envelope */}
-            <mesh material={bulbGlassMat}>
-              <sphereGeometry args={[0.24, 32, 32]} />
-            </mesh>
-
-            {/* Tungsten Filament */}
-            <mesh material={isLampOn ? filamentHotMat : filamentColdMat}>
-              <torusGeometry args={[0.075, 0.02, 16, 32]} />
-            </mesh>
-
-            {/* Active Filament Core Light (Blazing Orange when ON) */}
-            {isLampOn && (
-              <pointLight
-                color="#EA580C"
-                intensity={45}
-                distance={9}
-                decay={1.8}
-              />
-            )}
-          </group>
-
-          {/* Target object for Spotlight in world space */}
-          <mesh
-            ref={spotTargetRef}
-            position={[0, -7.5, 0]}
             visible={false}
           >
-            <boxGeometry args={[0.1, 0.1, 0.1]} />
+            <cylinderGeometry args={[2.0, 2.0, 3.0, 16]} />
+            <meshBasicMaterial transparent opacity={0} />
+          </mesh>
+        )}
+
+        {/* Turned Metal Socket Assembly */}
+        <mesh
+          position={[0, 0.55, 0]}
+          castShadow
+          material={socketMat}
+          onClick={handleClick}
+        >
+          <cylinderGeometry args={[0.22, 0.26, 0.42, 32]} />
+        </mesh>
+
+        {/* Socket Knurled Collar Ring */}
+        <mesh position={[0, 0.40, 0]} material={cordChainMat}>
+          <torusGeometry args={[0.26, 0.02, 16, 32]} />
+        </mesh>
+
+        {/* Sculpted cast bracket arm for pull string (extends neatly to x = 1.44) */}
+        <group position={[0, 0.50, 0]}>
+          {/* Horizontal cast support arm connecting socket collar to chain drop */}
+          <mesh position={[0.82, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={socketMat}>
+            <cylinderGeometry args={[0.016, 0.016, 1.20, 16]} />
           </mesh>
 
-          {/* Volumetric SpotLight & Light Cone Beam ONLY when ON */}
-          {isLampOn && (
-            <>
-              <spotLight
-                ref={spotLightRef}
-                position={[0, -0.15, 0]}
-                color="#EA580C"
-                intensity={110}
-                angle={0.65}
-                penumbra={0.5}
-                castShadow
-                shadow-mapSize={[1024, 1024]}
-                shadow-bias={-0.0001}
-              />
+          {/* Chrome Eyelet Guide Ring where cord drops */}
+          <mesh position={[1.44, 0, 0]} rotation={[Math.PI / 2, 0, 0]} material={cordChainMat}>
+            <torusGeometry args={[0.046, 0.014, 12, 24]} />
+          </mesh>
+        </group>
 
-              <pointLight
-                position={[0, -0.2, 0]}
-                color="#D97706"
-                intensity={25}
-                distance={9}
-                decay={1.8}
-              />
-
-              {/* Volumetric light cone */}
-              <mesh position={[0, -3.75, 0]}>
-                <cylinderGeometry args={[0.25, 4.8, 7.5, 32, 1, true]} />
-                <meshBasicMaterial
-                  color="#EA580C"
-                  transparent
-                  opacity={0.09}
-                  blending={THREE.AdditiveBlending}
-                  side={THREE.DoubleSide}
-                  depthWrite={false}
-                />
-              </mesh>
-            </>
-          )}
-
-          {/* --------------------------------------------------------- */}
-          {/* 4. BEADED PULL-CORD AT AMPLE DISTANCE (At x = 1.7)        */}
-          {/* --------------------------------------------------------- */}
-          <group
-            ref={cordGroupRef}
-            position={[1.7, 0.45, 0]}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
+        {/* Industrial Cone Shade */}
+        <group position={[0, 0.15, 0]}>
+          {/* Exterior: Matte Charcoal with Ben-Day Halftone */}
+          <mesh
+            castShadow
+            receiveShadow
+            material={shadeExteriorMat}
             onClick={handleClick}
-            className="cursor-pointer"
           >
-            {/* Chrome suspension chain line */}
-            <mesh position={[0, -1.0, 0]} material={cordChainMat} castShadow>
-              <cylinderGeometry args={[0.009, 0.009, 2.0, 8]} />
+            <coneGeometry args={[1.35, 0.78, 48, 1, true]} />
+          </mesh>
+
+          {/* Interior: Polished Silver Chrome Reflector Mirror */}
+          <mesh
+            receiveShadow
+            material={shadeInteriorReflectorMat}
+            onClick={handleClick}
+          >
+            <coneGeometry args={[1.34, 0.77, 48, 1, true]} />
+          </mesh>
+
+          {/* Polished Chrome Lip Ring around bottom brim */}
+          <mesh
+            position={[0, -0.39, 0]}
+            rotation={[Math.PI / 2, 0, 0]}
+            material={shadeRimMat}
+          >
+            <torusGeometry args={[1.35, 0.024, 16, 48]} />
+          </mesh>
+        </group>
+
+        {/* Glass Bulb & Filament Envelope */}
+        <group position={[0, -0.15, 0]} onClick={handleClick}>
+          {/* Transparent Optical Glass Envelope */}
+          <mesh material={bulbGlassMat}>
+            <sphereGeometry args={[0.26, 32, 32]} />
+          </mesh>
+
+          {/* Tungsten Filament */}
+          <mesh material={isLampOn ? filamentHotMat : filamentColdMat}>
+            <torusGeometry args={[0.08, 0.02, 16, 32]} />
+          </mesh>
+
+          {/* Active Filament Core Light (Blazing Orange when ON) */}
+          {isLampOn && (
+            <pointLight
+              color="#EA580C"
+              intensity={45}
+              distance={9}
+              decay={1.8}
+            />
+          )}
+        </group>
+
+        {/* Target object for Spotlight in world space */}
+        <mesh
+          ref={spotTargetRef}
+          position={[0, -6.2, 0]}
+          visible={false}
+        >
+          <boxGeometry args={[0.1, 0.1, 0.1]} />
+        </mesh>
+
+        {/* Volumetric SpotLight & Light Cone Beam ONLY when ON */}
+        {isLampOn && (
+          <>
+            <spotLight
+              ref={spotLightRef}
+              position={[0, -0.15, 0]}
+              color="#EA580C"
+              intensity={110}
+              angle={0.65}
+              penumbra={0.5}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+              shadow-bias={-0.0001}
+            />
+
+            <pointLight
+              position={[0, -0.2, 0]}
+              color="#D97706"
+              intensity={25}
+              distance={9}
+              decay={1.8}
+            />
+
+            <mesh position={[0, -3.75, 0]}>
+              <cylinderGeometry args={[0.25, 4.8, 7.5, 32, 1, true]} />
+              <meshBasicMaterial
+                color="#EA580C"
+                transparent
+                opacity={0.09}
+                blending={THREE.AdditiveBlending}
+                side={THREE.DoubleSide}
+                depthWrite={false}
+              />
+            </mesh>
+          </>
+        )}
+
+        {/* ----------------------------------------------------------- */}
+        {/* 3. BEADED PULL-CORD AT CLEAN, TIGHT DISTANCE (x = 1.44)     */}
+        {/* Just 0.09 units outside the 1.35 brim — close, clean, grounded! */}
+        {/* ----------------------------------------------------------- */}
+        <group
+          ref={cordGroupRef}
+          position={[1.44, 0.50, 0]}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onClick={handleClick}
+          className="cursor-pointer"
+        >
+          {/* Chrome suspension chain line */}
+          <mesh position={[0, -0.85, 0]} material={cordChainMat} castShadow>
+            <cylinderGeometry args={[0.008, 0.008, 1.7, 8]} />
+          </mesh>
+
+          {/* Polished Chrome Ball-Chain Spheres */}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <mesh
+              key={i}
+              position={[0, -0.20 * (i + 1), 0]}
+              material={cordBeadMat}
+              castShadow
+            >
+              <sphereGeometry args={[0.026, 16, 16]} />
+            </mesh>
+          ))}
+
+          {/* Interactive Pull-Tab Weighted Handle */}
+          <group position={[0, -1.82, 0]}>
+            {/* Chrome Top Ring */}
+            <mesh position={[0, 0.06, 0]} material={cordChainMat}>
+              <torusGeometry args={[0.040, 0.012, 12, 24]} />
             </mesh>
 
-            {/* Polished Chrome Ball-Chain Spheres */}
-            {Array.from({ length: 9 }).map((_, i) => (
-              <mesh
-                key={i}
-                position={[0, -0.22 * (i + 1), 0]}
-                material={cordBeadMat}
-                castShadow
-              >
-                <sphereGeometry args={[0.028, 16, 16]} />
-              </mesh>
-            ))}
+            {/* Turned Metal Barrel */}
+            <mesh position={[0, 0, 0]} material={cordHandleMat} castShadow>
+              <cylinderGeometry args={[0.046, 0.036, 0.15, 24]} />
+            </mesh>
 
-            {/* Interactive Pull-Tab Weighted Handle */}
-            <group position={[0, -2.18, 0]}>
-              {/* Chrome Top Ring */}
-              <mesh position={[0, 0.07, 0]} material={cordChainMat}>
-                <torusGeometry args={[0.048, 0.015, 12, 24]} />
-              </mesh>
-
-              {/* Turned Metal Barrel */}
-              <mesh position={[0, 0, 0]} material={cordHandleMat} castShadow>
-                <cylinderGeometry args={[0.052, 0.042, 0.18, 24]} />
-              </mesh>
-
-              {/* Chrome Bottom Bead */}
-              <mesh position={[0, -0.1, 0]} material={cordBeadMat}>
-                <sphereGeometry args={[0.046, 20, 20]} />
-              </mesh>
-            </group>
+            {/* Chrome Bottom Bead */}
+            <mesh position={[0, -0.085, 0]} material={cordBeadMat}>
+              <sphereGeometry args={[0.040, 20, 20]} />
+            </mesh>
           </group>
         </group>
       </group>
