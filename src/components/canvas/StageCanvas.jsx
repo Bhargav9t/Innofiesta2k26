@@ -21,61 +21,74 @@ export default function StageCanvas({ forceProcedural = false }) {
   const { isLampOn } = useStage();
 
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-auto z-0 bg-[#0D0E11] overflow-hidden">
+    <div className="fixed inset-0 w-full h-full pointer-events-auto z-0 bg-[#050505] overflow-hidden">
       <Canvas
         shadows
         camera={{ position: [0, 8, 9], fov: 42 }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         className="w-full h-full"
       >
-        {/* Deep Soundstage Void Background */}
-        <color attach="background" args={['#0D0E11']} />
+        {/* Pure Soundstage Void Background (Pure monochrome black when off) */}
+        <color attach="background" args={[isLampOn ? '#0D0E11' : '#050505']} />
 
-        {/* Exponential Atmospheric Depth Fog */}
-        <fogExp2 attach="fog" args={['#0D0E11', 0.038]} />
+        {/* Depth Fog (Pure black fog when off) */}
+        <fogExp2 attach="fog" args={[isLampOn ? '#0D0E11' : '#000000', isLampOn ? 0.038 : 0.05]} />
 
-        {/* Studio Ambient Light:
-            Subtle baseline illumination so metallic silhouettes stand out in the dark soundstage */}
+        {/* Studio Ambient Light: Pure white when off to keep chrome/glass reflections crisp */}
         <ambientLight
-          intensity={isLampOn ? 0.35 : 0.15}
-          color="#F4F1EA"
+          intensity={isLampOn ? 0.35 : 0.16}
+          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Studio Rafter Rim Backlight:
-            Backlights the hanging cone shade, brass socket, and suspension cable against the void */}
+        {/* Top/Back Rim Backlight (Carves out the shade silhouette & suspension rod against the black abyss) */}
         <directionalLight
           position={[0, 12, -4]}
-          intensity={isLampOn ? 1.2 : 2.4}
-          color="#F4F1EA"
+          intensity={isLampOn ? 1.2 : 3.4}
+          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Studio Front Key/Fill Light:
-            Illuminates the front geometry of the cone shade, brass socket, and beaded pull-cord */}
+        {/* Left Studio Glint Light (Produces sharp specular shine along chrome rim and glass envelope) */}
         <directionalLight
-          position={[0, 7.5, 8.5]}
-          intensity={isLampOn ? 0.6 : 1.4}
-          color="#F4F1EA"
+          position={[-3.8, 9, 3.2]}
+          intensity={isLampOn ? 0.4 : 2.5}
+          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Hanging Cone Lightbulb Assembly & Interactive Pull Cord at [0, 7.5, 0] */}
+        {/* Right Studio Glint Light (Produces specular reflections on beaded pull chain) */}
+        <directionalLight
+          position={[3.8, 9, 2.2]}
+          intensity={isLampOn ? 0.4 : 2.5}
+          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+        />
+
+        {/* Front Key Light */}
+        <directionalLight
+          position={[0, 7.5, 7.5]}
+          intensity={isLampOn ? 0.6 : 1.5}
+          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+        />
+
+        {/* Overhead Hanging Lightbulb Assembly (Monochrome & reflective when off) */}
         <OverheadLamp />
 
-        {/* MonopolyHouseDiorama positioned at [0, 0, 0] directly under the cone spotlight */}
-        <Suspense fallback={<CanvasLoader />}>
-          <MonopolyHouseDiorama forceProcedural={forceProcedural} />
-        </Suspense>
+        {/* MonopolyHouseDiorama: ONLY mounted and visible once the lamp powers ON! */}
+        {isLampOn && (
+          <Suspense fallback={<CanvasLoader />}>
+            <MonopolyHouseDiorama forceProcedural={forceProcedural} />
+          </Suspense>
+        )}
 
-        {/* Ground Contact Shadow under the 10x10 Monopoly Board */}
+        {/* Ground Contact Shadow (Strictly 0 opacity when off so void is completely empty) */}
         <ContactShadows
           position={[0, -0.16, 0]}
-          opacity={isLampOn ? 0.85 : 0.2}
+          opacity={isLampOn ? 0.85 : 0}
           scale={11.0}
           blur={1.8}
           far={4.0}
           color="#0D0E11"
         />
 
-        {/* Camera Choreography Rig (Scroll Waypoints & Mouse Parallax) */}
+        {/* Camera Rig */}
         <CameraRig />
       </Canvas>
     </div>

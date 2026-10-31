@@ -1,6 +1,5 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useMemo } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { useStage } from '../../context/StageContext';
@@ -23,7 +22,7 @@ export default function OverheadLamp() {
     }
   }, [isLampOn]);
 
-  // Camera lookAt target vector (centered to frame both shade and cord handle)
+  // Camera lookAt target vector (centered on the hanging monochrome lamp)
   const lookTargetRef = useRef(new THREE.Vector3(0, 6.8, 0));
   const hasAnimatedRef = useRef(false);
 
@@ -36,16 +35,16 @@ export default function OverheadLamp() {
       setIsCameraSettled(false);
       hasAnimatedRef.current = false;
     } else if (isLampOn && isCameraSettled) {
-      camera.position.set(0, 2.2, 8.5);
-      lookTargetRef.current.set(0, 0.8, 0);
-      camera.lookAt(0, 0.8, 0);
+      camera.position.set(0, 3.8, 9.5);
+      lookTargetRef.current.set(0, 1.0, 0);
+      camera.lookAt(0, 1.0, 0);
       hasAnimatedRef.current = true;
     }
   }, [isLampOn, isCameraSettled, camera, setIsCameraSettled]);
 
   // Trigger cord pull & GSAP camera pan
   const triggerPull = () => {
-    if (isLampOn) return; // already active
+    if (isLampOn) return;
 
     // Cord stretch and snap-back with stepped spring recoil
     if (cordGroupRef.current) {
@@ -61,11 +60,11 @@ export default function OverheadLamp() {
       });
     }
 
-    // Turn on the lamp
+    // Turn on the lamp (transitions from black & white into warm Coraline amber)
     setIsLampOn(true);
 
     // GSAP Camera Transition from [0, 8, 9] looking at [0, 6.8, 0]
-    // down to Hero diorama framing at [0, 2.2, 8.5] looking at [0, 0.8, 0] over 2.2s (power3.inOut)
+    // down to Hero diorama overview at [0, 3.8, 9.5] looking at [0, 1.0, 0] over 2.2s
     hasAnimatedRef.current = true;
     const camTl = gsap.timeline({
       onComplete: () => {
@@ -75,8 +74,8 @@ export default function OverheadLamp() {
 
     camTl.to(camera.position, {
       x: 0,
-      y: 2.2,
-      z: 8.5,
+      y: 3.8,
+      z: 9.5,
       duration: 2.2,
       ease: 'power3.inOut',
     });
@@ -85,7 +84,7 @@ export default function OverheadLamp() {
       lookTargetRef.current,
       {
         x: 0,
-        y: 0.8,
+        y: 1.0,
         z: 0,
         duration: 2.2,
         ease: 'power3.inOut',
@@ -112,8 +111,7 @@ export default function OverheadLamp() {
       if (cordGroupRef.current) {
         cordGroupRef.current.position.y = -currentDragYRef.current;
       }
-      // If pulled past threshold
-      if (deltaY > 40) {
+      if (deltaY > 35) {
         isDraggingRef.current = false;
         triggerPull();
       }
@@ -124,10 +122,9 @@ export default function OverheadLamp() {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
     e.target.releasePointerCapture?.(e.pointerId);
-    if (currentDragYRef.current > 0.12) {
+    if (currentDragYRef.current > 0.1) {
       triggerPull();
     } else {
-      // Snap back if released before threshold
       if (cordGroupRef.current) {
         gsap.to(cordGroupRef.current.position, {
           y: 0,
@@ -152,89 +149,164 @@ export default function OverheadLamp() {
     }
   });
 
+  // ---------------------------------------------------------------------------
+  // MEMOIZED MATERIALS FOR MAXIMUM SPECULAR REFLECTIONS & PERFORMANCE
+  // Pure Black & White (Monochrome) when !isLampOn
+  // ---------------------------------------------------------------------------
+  const socketMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#D97706' : '#94A3B8',
+    metalness: 0.95,
+    roughness: 0.18,
+  }), [isLampOn]);
+
+  const shadeExteriorMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#27272A' : '#141416',
+    metalness: 0.88,
+    roughness: 0.22,
+    side: THREE.FrontSide,
+  }), [isLampOn]);
+
+  const shadeInteriorReflectorMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#C2410C' : '#E2E8F0',
+    metalness: 0.98,
+    roughness: 0.06,
+    side: THREE.BackSide,
+  }), [isLampOn]);
+
+  const shadeRimMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#D97706' : '#F8FAFC',
+    metalness: 0.98,
+    roughness: 0.08,
+  }), [isLampOn]);
+
+  const bulbGlassMat = useMemo(() => new THREE.MeshPhysicalMaterial({
+    color: isLampOn ? '#F4F1EA' : '#FFFFFF',
+    transmission: 0.94,
+    opacity: 0.88,
+    transparent: true,
+    roughness: 0.03,
+    ior: 1.52,
+    metalness: 0.05,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
+  }), [isLampOn]);
+
+  const filamentColdMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#64748B',
+    metalness: 0.9,
+    roughness: 0.2,
+  }), []);
+
+  const filamentHotMat = useMemo(() => new THREE.MeshBasicMaterial({
+    color: '#EA580C',
+  }), []);
+
+  const cordChainMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#D97706' : '#E2E8F0',
+    metalness: 0.95,
+    roughness: 0.15,
+  }), [isLampOn]);
+
+  const cordBeadMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#EA580C' : '#F8FAFC',
+    metalness: 0.98,
+    roughness: 0.08,
+  }), [isLampOn]);
+
+  const cordHandleMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: isLampOn ? '#EA580C' : '#CBD5E1',
+    metalness: 0.9,
+    roughness: 0.18,
+    emissive: isLampOn ? '#EA580C' : '#000000',
+    emissiveIntensity: isLampOn ? 0.6 : 0,
+  }), [isLampOn]);
+
   return (
     <group position={[0, 7.5, 0]}>
-      {/* Upper Ceiling Suspension Cord reaching into rafters */}
-      <mesh position={[0, 2.2, 0]}>
-        <cylinderGeometry args={[0.016, 0.016, 4.4, 12]} />
-        <meshStandardMaterial color="#1E2024" roughness={0.88} metalness={0.7} />
-      </mesh>
+      {/* Invisible Expanded Interaction Hitbox to make clicking effortless */}
+      {!isLampOn && (
+        <mesh
+          position={[0, -0.6, 0]}
+          onClick={handleClick}
+          visible={false}
+        >
+          <cylinderGeometry args={[2.0, 2.0, 3.5, 16]} />
+          <meshBasicMaterial transparent opacity={0} />
+        </mesh>
+      )}
 
-      {/* Brass Socket Assembly */}
-      <mesh position={[0, 0.55, 0]} castShadow>
-        <cylinderGeometry args={[0.2, 0.24, 0.38, 24]} />
+      {/* Upper Ceiling Suspension Rod into the void */}
+      <mesh position={[0, 2.2, 0]}>
+        <cylinderGeometry args={[0.016, 0.016, 4.4, 16]} />
         <meshStandardMaterial
-          color="#D97706"
-          roughness={0.35}
-          metalness={0.75}
+          color="#1E2024"
+          roughness={0.4}
+          metalness={0.8}
         />
       </mesh>
 
-      {/* Weathered Dark-Iron Cone Shade:
-          ConeGeometry open-ended with dark charcoal metallic outside,
-          and warm reflective copper inside */}
+      {/* Turned Metal Socket Assembly (High Specular Reflections) */}
+      <mesh
+        position={[0, 0.55, 0]}
+        castShadow
+        material={socketMat}
+        onClick={handleClick}
+      >
+        <cylinderGeometry args={[0.2, 0.24, 0.38, 32]} />
+      </mesh>
+
+      {/* Industrial Cone Shade with Deep Mirrors & Reflections */}
       <group position={[0, 0.15, 0]}>
-        {/* Exterior: Weathered dark iron */}
-        <mesh castShadow receiveShadow>
-          <coneGeometry args={[1.15, 0.82, 36, 1, true]} />
-          <meshStandardMaterial
-            color="#27272A"
-            roughness={0.45}
-            metalness={0.75}
-            side={THREE.FrontSide}
-          />
+        {/* Exterior: Matte Charcoal / Gunmetal */}
+        <mesh
+          castShadow
+          receiveShadow
+          material={shadeExteriorMat}
+          onClick={handleClick}
+        >
+          <coneGeometry args={[1.15, 0.82, 48, 1, true]} />
         </mesh>
 
-        {/* Interior: Warm reflective copper */}
-        <mesh receiveShadow>
-          <coneGeometry args={[1.14, 0.81, 36, 1, true]} />
-          <meshStandardMaterial
-            color="#C2410C"
-            roughness={0.25}
-            metalness={0.9}
-            side={THREE.BackSide}
-          />
+        {/* Interior: Polished Silver Chrome Reflector (Monochrome before on) */}
+        <mesh
+          receiveShadow
+          material={shadeInteriorReflectorMat}
+          onClick={handleClick}
+        >
+          <coneGeometry args={[1.14, 0.81, 48, 1, true]} />
         </mesh>
 
-        {/* Golden Brass Rim Ring on the bottom lip of the shade */}
-        <mesh position={[0, -0.41, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.15, 0.024, 12, 36]} />
-          <meshStandardMaterial color="#D97706" metalness={0.85} roughness={0.25} />
+        {/* Polished Chrome Lip Ring around the bottom of the cone */}
+        <mesh
+          position={[0, -0.41, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={shadeRimMat}
+        >
+          <torusGeometry args={[1.15, 0.024, 16, 48]} />
         </mesh>
       </group>
 
-      {/* Glass Bulb & Filament Mesh */}
-      <group position={[0, -0.15, 0]}>
-        {/* Transparent Glass Envelope */}
-        <mesh>
-          <sphereGeometry args={[0.22, 24, 24]} />
-          <meshPhysicalMaterial
-            color={isLampOn ? '#F4F1EA' : '#EA580C'}
-            transmission={0.82}
-            opacity={0.65}
-            transparent
-            roughness={0.15}
-            ior={1.45}
-          />
+      {/* Glass Bulb & Filament Envelope */}
+      <group position={[0, -0.15, 0]} onClick={handleClick}>
+        {/* Transparent Optical Glass Envelope with Specular Glints */}
+        <mesh material={bulbGlassMat}>
+          <sphereGeometry args={[0.22, 32, 32]} />
         </mesh>
 
-        {/* Emissive Tungsten Filament Mesh */}
-        <mesh>
-          <torusGeometry args={[0.07, 0.018, 12, 24]} />
-          <meshBasicMaterial
+        {/* Tungsten Filament (Cold metallic steel when off, blazing orange when on) */}
+        <mesh material={isLampOn ? filamentHotMat : filamentColdMat}>
+          <torusGeometry args={[0.07, 0.018, 16, 32]} />
+        </mesh>
+
+        {/* Active Filament Core Light (Strictly 0 when off to maintain pure monochrome void) */}
+        {isLampOn && (
+          <pointLight
             color="#EA580C"
+            intensity={35}
+            distance={7}
+            decay={1.8}
           />
-        </mesh>
-
-        {/* Glowing Filament Core Light:
-            Faint warm pilot amber when lamp is off (3.0 intensity)
-            Full blazing filament orange when lamp is on (25 intensity) */}
-        <pointLight
-          color="#EA580C"
-          intensity={isLampOn ? 25 : 3.0}
-          distance={6}
-          decay={1.8}
-        />
+        )}
       </group>
 
       {/* Target object for Spotlight in world space at [0, 0, 0] */}
@@ -246,14 +318,14 @@ export default function OverheadLamp() {
         <boxGeometry args={[0.1, 0.1, 0.1]} />
       </mesh>
 
-      {/* Volumetric SpotLight & Light Cone Beam when Lamp is ON */}
+      {/* Volumetric SpotLight & Light Cone Beam ONLY when Lamp is ON */}
       {isLampOn && (
         <>
           <spotLight
             ref={spotLightRef}
             position={[0, -0.15, 0]}
             color="#EA580C"
-            intensity={80}
+            intensity={90}
             angle={0.65}
             penumbra={0.5}
             castShadow
@@ -261,22 +333,21 @@ export default function OverheadLamp() {
             shadow-bias={-0.0001}
           />
 
-          {/* Secondary warm lantern gold ambient bounce */}
           <pointLight
             position={[0, -0.2, 0]}
             color="#D97706"
-            intensity={15}
+            intensity={20}
             distance={8}
             decay={1.8}
           />
 
-          {/* Subtle semi-transparent light-cone mesh beam */}
+          {/* Semi-transparent volumetric cone beam */}
           <mesh position={[0, -3.75, 0]}>
             <cylinderGeometry args={[0.25, 4.8, 7.5, 32, 1, true]} />
             <meshBasicMaterial
               color="#EA580C"
               transparent
-              opacity={0.07}
+              opacity={0.08}
               blending={THREE.AdditiveBlending}
               side={THREE.DoubleSide}
               depthWrite={false}
@@ -285,95 +356,49 @@ export default function OverheadLamp() {
         </>
       )}
 
-      {/* Vertical Beaded Pull-Cord hanging from socket side */}
+      {/* Vertical Beaded Chrome Pull-Cord (Completely Monochrome & Reflective) */}
       <group
         ref={cordGroupRef}
         position={[0.72, 0.45, 0]}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onClick={handleClick}
+        className="cursor-pointer"
       >
-        {/* Vertical thin chain line */}
-        <mesh position={[0, -0.9, 0]} castShadow>
+        {/* Chrome suspension chain line */}
+        <mesh position={[0, -0.9, 0]} material={cordChainMat} castShadow>
           <cylinderGeometry args={[0.008, 0.008, 1.8, 8]} />
-          <meshStandardMaterial
-            color="#D97706"
-            metalness={0.8}
-            roughness={0.25}
-          />
         </mesh>
 
-        {/* Small spheres along the cord creating beaded chain */}
-        {Array.from({ length: 7 }).map((_, i) => (
-          <mesh key={i} position={[0, -0.25 * (i + 1), 0]} castShadow>
-            <sphereGeometry args={[0.026, 12, 12]} />
-            <meshStandardMaterial
-              color={i % 2 === 0 ? '#EA580C' : '#D97706'}
-              metalness={0.7}
-              roughness={0.25}
-            />
+        {/* Polished Chrome Ball-Chain Spheres */}
+        {Array.from({ length: 8 }).map((_, i) => (
+          <mesh
+            key={i}
+            position={[0, -0.22 * (i + 1), 0]}
+            material={cordBeadMat}
+            castShadow
+          >
+            <sphereGeometry args={[0.026, 16, 16]} />
           </mesh>
         ))}
 
-        {/* Interactive Pull-Tab Handle at bottom */}
-        <group
-          position={[0, -1.95, 0]}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onClick={handleClick}
-          className="cursor-grab active:cursor-grabbing"
-        >
-          {/* Brass Collar Ring */}
-          <mesh position={[0, 0.06, 0]}>
-            <torusGeometry args={[0.042, 0.014, 10, 20]} />
-            <meshStandardMaterial
-              color="#D97706"
-              metalness={0.85}
-              roughness={0.25}
-            />
+        {/* Interactive Pull-Tab Weighted Handle */}
+        <group position={[0, -1.98, 0]}>
+          {/* Chrome Top Ring */}
+          <mesh position={[0, 0.06, 0]} material={cordChainMat}>
+            <torusGeometry args={[0.042, 0.014, 12, 24]} />
           </mesh>
 
-          {/* Weighted Handle Barrel */}
-          <mesh position={[0, 0, 0]} castShadow>
-            <cylinderGeometry args={[0.048, 0.038, 0.16, 16]} />
-            <meshStandardMaterial
-              color="#EA580C"
-              metalness={0.5}
-              roughness={0.3}
-              emissive="#EA580C"
-              emissiveIntensity={isLampOn ? 0.3 : 0.6}
-            />
+          {/* Turned Metal Barrel */}
+          <mesh position={[0, 0, 0]} material={cordHandleMat} castShadow>
+            <cylinderGeometry args={[0.048, 0.038, 0.16, 24]} />
           </mesh>
 
-          {/* Handle bottom bead */}
-          <mesh position={[0, -0.09, 0]}>
-            <sphereGeometry args={[0.042, 16, 16]} />
-            <meshStandardMaterial
-              color="#D97706"
-              metalness={0.85}
-              roughness={0.25}
-            />
+          {/* Chrome Bottom Bead */}
+          <mesh position={[0, -0.09, 0]} material={cordBeadMat}>
+            <sphereGeometry args={[0.042, 20, 20]} />
           </mesh>
-
-          {/* Floating 3D HTML prompt next to cord handle when lamp is off */}
-          {!isLampOn && (
-            <Html
-              position={[0.42, 0, 0]}
-              distanceFactor={8.5}
-              center={false}
-              className="pointer-events-none select-none"
-            >
-              <div className="diorama-card !p-2.5 !px-3.5 flex items-center gap-2.5 whitespace-nowrap bg-[#1E2024]/95 border border-[#EA580C]/70 shadow-[5px_5px_0px_#0D0E11] text-[#F4F1EA]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-ping" />
-                <div className="flex flex-col">
-                  <span className="font-mono text-xs tracking-wider uppercase font-bold text-[#F4F1EA]">
-                    Pull Cord to Power On
-                  </span>
-                  <span className="font-mono text-[10px] text-[#D97706]">
-                    Click or drag cord downward
-                  </span>
-                </div>
-              </div>
-            </Html>
-          )}
         </group>
       </group>
     </group>
