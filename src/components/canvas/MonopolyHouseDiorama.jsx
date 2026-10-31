@@ -52,10 +52,10 @@ function OrigamiTurbine({ position, scale = 1, speed = 2.0, offset = 0, isLampOn
     flatShading: true,
   }), []);
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     if (!isLampOn || !rotorRef.current) return;
-    const steppedTime = Math.floor(clock.getElapsedTime() * 12) / 12;
-    rotorRef.current.rotation.z = steppedTime * speed + offset;
+    // Smooth, graceful continuous aerodynamic fan rotation
+    rotorRef.current.rotation.z += delta * (speed * 1.8);
   });
 
   return (
@@ -90,329 +90,175 @@ function OrigamiTurbine({ position, scale = 1, speed = 2.0, offset = 0, isLampOn
 }
 
 // ---------------------------------------------------------------------------
-// 2. MONOPOLY BOARD PERIMETER TILES & HOPPING TOKEN
+// 2. LUSH BOTANICAL MEADOW BASE
+// Handcrafted Coraline-style organic grassy turf, terraced moss mounds,
+// curved flagstone pathway, and delicate wildflower clusters grounding the diorama.
 // ---------------------------------------------------------------------------
-function PerimeterMonopolyBoard({ isLampOn }) {
-  const tokenRef = useRef();
+function LushMeadowBoard() {
+  // Memoized Base Geometries
+  const pedestalSlabGeo = useMemo(() => new THREE.BoxGeometry(9.6, 0.28, 9.6), []);
+  const outerBorderTrimGeo = useMemo(() => new THREE.BoxGeometry(9.8, 0.08, 9.8), []);
+  const mainMeadowTurfGeo = useMemo(() => new THREE.BoxGeometry(9.0, 0.18, 9.0), []);
+  const terracedMoundGeo = useMemo(() => new THREE.CylinderGeometry(2.2, 2.6, 0.22, 16), []);
+  const turbineMoundGeo = useMemo(() => new THREE.CylinderGeometry(1.6, 1.9, 0.18, 14), []);
+  const flagstoneGeo = useMemo(() => new THREE.BoxGeometry(0.55, 0.04, 0.42), []);
+  const flowerGeo = useMemo(() => new THREE.DodecahedronGeometry(0.04, 0), []);
+  const mossTuftGeo = useMemo(() => new THREE.DodecahedronGeometry(0.18, 0), []);
 
-  // Perimeter Tile Definitions (Coordinates along the square perimeter 7.8 x 7.8)
-  const tilePoints = useMemo(() => {
-    const pts = [];
-    const span = 3.6;
-    const steps = 5;
-
-    // Bottom edge (South): -span to +span along X at Z = span
-    for (let i = 0; i <= steps; i++) {
-      const x = -span + (i * 2 * span) / steps;
-      pts.push({
-        pos: [x, 0.16, span],
-        rot: [0, 0, 0],
-        type: i === 0 ? 'GO' : i === steps ? 'COLLAB' : i % 2 === 0 ? 'DESIGN' : 'TECH',
-        isCorner: i === 0 || i === steps,
-      });
-    }
-    // Right edge (East): span to -span along Z at X = span
-    for (let i = 1; i <= steps; i++) {
-      const z = span - (i * 2 * span) / steps;
-      pts.push({
-        pos: [span, 0.16, z],
-        rot: [0, -Math.PI / 2, 0],
-        type: i === steps ? 'SURPRISE' : i % 2 === 0 ? 'PROTOTYPE' : 'TEST',
-        isCorner: i === steps,
-      });
-    }
-    // Top edge (North): span to -span along X at Z = -span
-    for (let i = 1; i <= steps; i++) {
-      const x = span - (i * 2 * span) / steps;
-      pts.push({
-        pos: [x, 0.16, -span],
-        rot: [0, Math.PI, 0],
-        type: i === steps ? 'MENTOR' : i % 2 === 0 ? 'COMMUNITY' : 'DESIGN',
-        isCorner: i === steps,
-      });
-    }
-    // Left edge (West): -span to span along Z at X = -span
-    for (let i = 1; i < steps; i++) {
-      const z = -span + (i * 2 * span) / steps;
-      pts.push({
-        pos: [-span, 0.16, z],
-        rot: [0, Math.PI / 2, 0],
-        type: i % 2 === 0 ? 'TECH' : 'PROTOTYPE',
-        isCorner: false,
-      });
-    }
-    return pts;
-  }, []);
-
-  // Memoized Board Geometries
-  const boardSlabGeo = useMemo(() => new THREE.BoxGeometry(9.6, 0.3, 9.6), []);
-  const rimTrimGeo = useMemo(() => new THREE.BoxGeometry(9.8, 0.08, 9.8), []);
-  const innerCarpetGeo = useMemo(() => new THREE.BoxGeometry(6.2, 0.02, 6.2), []);
-  const standardTileGeo = useMemo(() => new THREE.BoxGeometry(1.1, 0.05, 1.2), []);
-  const cornerTileGeo = useMemo(() => new THREE.BoxGeometry(1.4, 0.07, 1.4), []);
-  const tilePlaqueGeo = useMemo(() => new THREE.BoxGeometry(0.95, 0.02, 0.4), []);
-
-  // Dice Geometries
-  const diceGeo = useMemo(() => new THREE.BoxGeometry(0.38, 0.38, 0.38), []);
-  const pipGeo = useMemo(() => new THREE.SphereGeometry(0.04, 6, 6), []);
-
-  // Player Token (Interlocking Brass Gear)
-  const gearCoreGeo = useMemo(() => new THREE.CylinderGeometry(0.24, 0.24, 0.1, 12), []);
-  const gearTeethGeo = useMemo(() => new THREE.BoxGeometry(0.56, 0.08, 0.14), []);
-
-  // Memoized Materials
-  const slateMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#1A1B1E',
+  // Memoized Tactile Materials
+  const slatePedestalMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#16171A',
     roughness: 0.9,
     metalness: 0.1,
     flatShading: true,
   }), []);
 
-  const rimMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#121316',
+  const rimTrimMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#101114',
     roughness: 0.85,
     metalness: 0.2,
     flatShading: true,
   }), []);
 
-  const carpetMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#17181C',
-    roughness: 0.95,
-    metalness: 0.05,
-    flatShading: true,
-  }), []);
-
-  const parchmentTileMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#E8E3D7',
+  const lushGrassMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#346B31',
     roughness: 0.88,
+    metalness: 0.08,
+    flatShading: true,
+  }), []);
+
+  const mossCarpetMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#48A842',
+    roughness: 0.84,
     metalness: 0.05,
     flatShading: true,
   }), []);
 
-  const cornerGoMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#C2410C',
-    roughness: 0.82,
-    metalness: 0.15,
+  const flagstoneMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#D8D4CA',
+    roughness: 0.92,
+    metalness: 0.05,
     flatShading: true,
   }), []);
 
-  const cornerCollabMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#48A842',
-    roughness: 0.82,
-    metalness: 0.15,
-    flatShading: true,
-  }), []);
-
-  const cornerSurpriseMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#DC2626',
-    roughness: 0.82,
-    metalness: 0.15,
-    flatShading: true,
-  }), []);
-
-  const cornerMentorMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#D97706',
-    roughness: 0.82,
-    metalness: 0.2,
-    flatShading: true,
-  }), []);
-
-  const terracottaAccentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#C2410C',
-    roughness: 0.85,
-    flatShading: true,
-  }), []);
-
-  const orangeAccentMat = useMemo(() => new THREE.MeshStandardMaterial({
+  const flowerOrangeMat = useMemo(() => new THREE.MeshStandardMaterial({
     color: '#EA580C',
-    roughness: 0.85,
+    roughness: 0.8,
     flatShading: true,
   }), []);
 
-  const mossAccentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#48A842',
-    roughness: 0.85,
-    flatShading: true,
-  }), []);
-
-  const goldAccentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#D97706',
-    roughness: 0.85,
-    flatShading: true,
-  }), []);
-
-  const diceMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#F4F1EA',
-    roughness: 0.85,
-    metalness: 0.05,
-    flatShading: true,
-  }), []);
-
-  const pipMat = useMemo(() => new THREE.MeshStandardMaterial({
+  const flowerTerracottaMat = useMemo(() => new THREE.MeshStandardMaterial({
     color: '#C2410C',
-    roughness: 0.9,
+    roughness: 0.8,
     flatShading: true,
   }), []);
 
-  const brassTokenMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#E5A93B',
-    roughness: 0.5,
-    metalness: 0.8,
+  const flowerCreamMat = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#F4F1EA',
+    roughness: 0.8,
     flatShading: true,
   }), []);
 
-  // 12 FPS Hopping Token Movement along Perimeter Waypoints
-  useFrame(({ clock }) => {
-    if (!tokenRef.current) return;
-    const steppedTime = Math.floor(clock.getElapsedTime() * 12) / 12;
+  // Procedural flagstone path coordinates curving to the house entrance
+  const pathSteps = useMemo(() => [
+    { pos: [0, 0.20, 3.4], rot: [0, 0.05, 0], scale: [1.1, 1, 1] },
+    { pos: [0.15, 0.20, 2.7], rot: [0, -0.1, 0], scale: [1, 1, 1.1] },
+    { pos: [0.05, 0.20, 2.0], rot: [0, 0.12, 0], scale: [1.2, 1, 0.9] },
+    { pos: [0.2, 0.20, 1.3], rot: [0, -0.05, 0], scale: [1, 1, 1] },
+    { pos: [0.1, 0.20, 0.6], rot: [0, 0.08, 0], scale: [1.1, 1, 1] },
+  ], []);
 
-    if (!isLampOn) {
-      // Idle on GO tile
-      tokenRef.current.position.set(tilePoints[0].pos[0], 0.25, tilePoints[0].pos[2]);
-      return;
-    }
-
-    // Advance 1 tile every 1.25 seconds with 12 FPS quantized hop arc
-    const hopSpeed = 0.8;
-    const progress = steppedTime * hopSpeed;
-    const totalTiles = tilePoints.length;
-    const currentIndex = Math.floor(progress) % totalTiles;
-    const nextIndex = (currentIndex + 1) % totalTiles;
-    const subProgress = progress % 1; // 0 to 1
-
-    const currentP = tilePoints[currentIndex].pos;
-    const nextP = tilePoints[nextIndex].pos;
-
-    // Linear stepped interpolation across X/Z
-    const px = currentP[0] + (nextP[0] - currentP[0]) * subProgress;
-    const pz = currentP[2] + (nextP[2] - currentP[2]) * subProgress;
-
-    // Vertical parabolic hop arc (stepped quantized)
-    const hopHeight = Math.sin(subProgress * Math.PI) * 0.45;
-    const py = 0.25 + hopHeight;
-
-    tokenRef.current.position.set(px, py, pz);
-    tokenRef.current.rotation.y = steppedTime * 1.5;
-  });
+  // Scattered wildflower dots across the meadow
+  const wildflowerList = useMemo(() => [
+    { pos: [-3.2, 0.22, 2.8], mat: flowerOrangeMat },
+    { pos: [-2.8, 0.22, 3.2], mat: flowerCreamMat },
+    { pos: [-1.8, 0.22, 3.5], mat: flowerTerracottaMat },
+    { pos: [1.8, 0.22, 3.2], mat: flowerOrangeMat },
+    { pos: [2.6, 0.22, 2.8], mat: flowerCreamMat },
+    { pos: [3.4, 0.22, 2.2], mat: flowerTerracottaMat },
+    { pos: [3.6, 0.22, 0.8], mat: flowerOrangeMat },
+    { pos: [3.2, 0.22, -1.2], mat: flowerCreamMat },
+    { pos: [-3.5, 0.22, -1.5], mat: flowerOrangeMat },
+    { pos: [-3.0, 0.22, -2.8], mat: flowerTerracottaMat },
+    { pos: [1.4, 0.22, -3.2], mat: flowerCreamMat },
+    { pos: [-1.2, 0.22, -3.4], mat: flowerOrangeMat },
+  ], [flowerOrangeMat, flowerTerracottaMat, flowerCreamMat]);
 
   return (
     <group position={[0, 0, 0]}>
-      {/* 1. Main Slate Tabletop Base */}
+      {/* 1. Main Weathered Slate Pedestal */}
       <mesh
         position={[0, 0, 0]}
-        geometry={boardSlabGeo}
-        material={slateMat}
+        geometry={pedestalSlabGeo}
+        material={slatePedestalMat}
         receiveShadow
         castShadow
       />
 
-      {/* 2. Raised Outer Border Rim */}
+      {/* 2. Outer Charcoal Border Trim */}
       <mesh
-        position={[0, 0.16, 0]}
-        geometry={rimTrimGeo}
-        material={rimMat}
+        position={[0, 0.14, 0]}
+        geometry={outerBorderTrimGeo}
+        material={rimTrimMat}
         receiveShadow
       />
 
-      {/* 3. Recessed Inner Board Courtyard */}
+      {/* 3. Lush Green Botanical Meadow Turf Base */}
       <mesh
-        position={[0, 0.155, 0]}
-        geometry={innerCarpetGeo}
-        material={carpetMat}
+        position={[0, 0.18, 0]}
+        geometry={mainMeadowTurfGeo}
+        material={lushGrassMat}
+        receiveShadow
+        castShadow
+      />
+
+      {/* 4. Raised Meadow Mound (West) supporting Tree of Innovation */}
+      <mesh
+        position={[-2.1, 0.24, 1.1]}
+        rotation={[0, 0.4, 0]}
+        geometry={terracedMoundGeo}
+        material={mossCarpetMat}
         receiveShadow
       />
 
-      {/* 4. Perimeter Monopoly Stage Tiles */}
-      {tilePoints.map((tile, i) => {
-        const mat =
-          tile.type === 'GO'
-            ? cornerGoMat
-            : tile.type === 'COLLAB'
-            ? cornerCollabMat
-            : tile.type === 'SURPRISE'
-            ? cornerSurpriseMat
-            : tile.type === 'MENTOR'
-            ? cornerMentorMat
-            : parchmentTileMat;
+      {/* 5. Raised Meadow Mound (East) supporting Wind Turbines */}
+      <mesh
+        position={[2.4, 0.22, -0.6]}
+        rotation={[0, -0.3, 0]}
+        geometry={turbineMoundGeo}
+        material={mossCarpetMat}
+        receiveShadow
+      />
 
-        const accentMat =
-          tile.type === 'TECH'
-            ? goldAccentMat
-            : tile.type === 'PROTOTYPE'
-            ? orangeAccentMat
-            : tile.type === 'TEST'
-            ? mossAccentMat
-            : terracottaAccentMat;
-
-        return (
-          <group key={i} position={tile.pos} rotation={tile.rot}>
-            {/* Tile Surface */}
-            <mesh
-              geometry={tile.isCorner ? cornerTileGeo : standardTileGeo}
-              material={mat}
-              receiveShadow
-              castShadow
-            />
-
-            {/* Inset Color Header Strip */}
-            {!tile.isCorner && (
-              <mesh
-                position={[0, 0.03, -0.35]}
-                geometry={tilePlaqueGeo}
-                material={accentMat}
-                receiveShadow
-              />
-            )}
-
-            {/* Corner Decorative Stud */}
-            {tile.isCorner && (
-              <mesh position={[0, 0.04, 0]}>
-                <boxGeometry args={[0.7, 0.02, 0.7]} />
-                <meshStandardMaterial
-                  color="#1E2024"
-                  roughness={0.9}
-                  flatShading
-                />
-              </mesh>
-            )}
-          </group>
-        );
-      })}
-
-      {/* 5. Two 3D Low-Poly Clay Dice */}
-      <group position={[2.4, 0.35, 2.2]} rotation={[0.2, 0.5, 0.1]}>
-        <mesh geometry={diceGeo} material={diceMat} castShadow receiveShadow />
-        {/* Pips */}
-        <mesh position={[0, 0.2, 0]} geometry={pipGeo} material={pipMat} />
-        <mesh position={[0.2, 0, 0.08]} geometry={pipGeo} material={pipMat} />
-        <mesh position={[0.2, 0, -0.08]} geometry={pipGeo} material={pipMat} />
-      </group>
-
-      <group position={[2.8, 0.35, 1.7]} rotation={[-0.1, -0.8, 0.2]}>
-        <mesh geometry={diceGeo} material={diceMat} castShadow receiveShadow />
-        {/* Pips */}
-        <mesh position={[0, 0.2, 0.08]} geometry={pipGeo} material={pipMat} />
-        <mesh position={[0, 0.2, -0.08]} geometry={pipGeo} material={pipMat} />
-        <mesh position={[0, 0, 0.2]} geometry={pipGeo} material={pipMat} />
-      </group>
-
-      {/* 6. Hopping Player Token (Brass Gear) */}
-      <group ref={tokenRef} position={[tilePoints[0].pos[0], 0.25, tilePoints[0].pos[2]]}>
-        <mesh geometry={gearCoreGeo} material={brassTokenMat} castShadow />
-        <mesh geometry={gearTeethGeo} material={brassTokenMat} castShadow />
+      {/* 6. Soft Flagstone Pathway to House */}
+      {pathSteps.map((step, i) => (
         <mesh
-          geometry={gearTeethGeo}
-          material={brassTokenMat}
-          rotation={[0, Math.PI / 3, 0]}
-          castShadow
+          key={i}
+          position={step.pos}
+          rotation={step.rot}
+          scale={step.scale}
+          geometry={flagstoneGeo}
+          material={flagstoneMat}
+          receiveShadow
         />
+      ))}
+
+      {/* 7. Clay Wildflower Clusters */}
+      {wildflowerList.map((flower, i) => (
         <mesh
-          geometry={gearTeethGeo}
-          material={brassTokenMat}
-          rotation={[0, (2 * Math.PI) / 3, 0]}
-          castShadow
+          key={i}
+          position={flower.pos}
+          geometry={flowerGeo}
+          material={flower.mat}
+          receiveShadow
         />
-      </group>
+      ))}
+
+      {/* 8. Tactile Moss Tufts around Foundations */}
+      <mesh position={[-0.8, 0.22, 1.6]} geometry={mossTuftGeo} material={mossCarpetMat} />
+      <mesh position={[1.4, 0.22, 1.2]} geometry={mossTuftGeo} material={mossCarpetMat} />
+      <mesh position={[-2.8, 0.24, 0.4]} geometry={mossTuftGeo} material={mossCarpetMat} />
+      <mesh position={[2.9, 0.22, -1.8]} geometry={mossTuftGeo} material={mossCarpetMat} />
     </group>
   );
 }
@@ -422,7 +268,6 @@ function PerimeterMonopolyBoard({ isLampOn }) {
 // Coraline Stop-Motion Aesthetic: Crooked timber, cutaway front view, 3 themed rooms
 // ---------------------------------------------------------------------------
 function CutawayMiniatureHouse({ isLampOn }) {
-  const clockworkRef = useRef();
   const warningBeaconRef = useRef();
   const floatingPapersRef = useRef();
 
@@ -523,16 +368,10 @@ function CutawayMiniatureHouse({ isLampOn }) {
     flatShading: true,
   }), [isLampOn]);
 
-  // 12 FPS Discrete Loop for Clockwork & Beacons
+  // 12 FPS Discrete Loop for Beacon & Floating Notes
   useFrame(({ clock }) => {
     if (!isLampOn) return;
     const steppedTime = Math.floor(clock.getElapsedTime() * 12) / 12;
-
-    // Clockwork gear rotation
-    if (clockworkRef.current) {
-      clockworkRef.current.children[0].rotation.y = steppedTime * 1.8;
-      clockworkRef.current.children[1].rotation.y = -steppedTime * 2.8;
-    }
 
     // Warning beacon pulse
     if (warningBeaconRef.current) {
@@ -825,8 +664,8 @@ export default function MonopolyHouseDiorama() {
 
   return (
     <group ref={dioramaRef} position={[0, 0, 0]}>
-      {/* 1. Perimeter Monopoly Board with Tiles, Dice & Hopping Token */}
-      <PerimeterMonopolyBoard isLampOn={isLampOn} />
+      {/* 1. Lush Botanical Meadow Grounding Base */}
+      <LushMeadowBoard isLampOn={isLampOn} />
 
       {/* 2. Centerpiece Cutaway Miniature House (Vault, Parlor, Bunker) */}
       <CutawayMiniatureHouse isLampOn={isLampOn} />

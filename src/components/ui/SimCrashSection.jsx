@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Terminal,
-  Cpu,
   AlertTriangle,
   Zap,
   Activity,
@@ -10,10 +9,13 @@ import {
   ChevronRight,
   Radio,
   Sliders,
+  Layers,
+  ShieldAlert,
 } from 'lucide-react';
 import { simCrashData } from '../../data/innofiestaData';
 
 export default function SimCrashSection() {
+  const [activeTab, setActiveTab] = useState('blueprints'); // 'blueprints' | 'gauntlet' | 'specs'
   const [selectedSystemIdx, setSelectedSystemIdx] = useState(0);
 
   const activeSystem = simCrashData.problemStatements[selectedSystemIdx];
@@ -25,29 +27,35 @@ export default function SimCrashSection() {
     { name: 'Abnormal / Conflicting Inputs', icon: <Sliders className="w-4 h-4 text-[#48A842]" />, desc: 'Conflicting sensor readings (e.g. high thermal spike vs clean optical sensor).' },
   ];
 
+  const tabs = [
+    { id: 'blueprints', label: '8 Safety Blueprints', icon: <Terminal className="w-3.5 h-3.5" /> },
+    { id: 'gauntlet', label: '3-Round Gauntlet & Hazards', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+    { id: 'specs', label: 'Track Specifications', icon: <Layers className="w-3.5 h-3.5" /> },
+  ];
+
   return (
-    <section id="simcrash" className="relative py-28 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto z-20 pointer-events-auto">
+    <section id="simcrash" className="relative min-h-screen py-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto z-20 pointer-events-auto flex flex-col justify-center">
       {/* ------------------------------------------------------------- */}
       {/* 1. SECTION HEADER BANNER                                      */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2024] border border-[#48A842]/40 text-[#48A842] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0D0E11]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1512]/80 border border-[#48A842]/40 text-[#48A842] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0D0E11] backdrop-blur-md">
             <Terminal className="w-3.5 h-3.5 text-[#48A842]" />
             <span>Act IV // The Subterranean Lab Bunker</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F4F1EA] leading-tight">
             Sim-Crash <span className="text-[#48A842]">Safety Control</span>
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#A1A1AA] max-w-xl font-sans">
+          <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] max-w-xl font-sans">
             Design. Simulate. Survive. Code state-machine logic for mission-critical safety automation and survive real-time disaster crash injections.
           </p>
         </div>
 
         {/* Simulator Policy Badges */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="diorama-card !py-2.5 !px-4 !bg-[#121316] border border-[#48A842]/40 shadow-[3px_3px_0px_#0D0E11]">
-            <div className="font-mono text-[10px] text-[#48A842] uppercase tracking-wider font-bold">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="diorama-card !py-2 !px-3.5 !bg-[#0D1512]/75 border border-[#48A842]/40 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-md">
+            <div className="font-mono text-[9px] text-[#48A842] uppercase tracking-wider font-bold">
               100% Simulation
             </div>
             <div className="font-mono text-xs text-[#F4F1EA]">
@@ -55,8 +63,8 @@ export default function SimCrashSection() {
             </div>
           </div>
 
-          <div className="diorama-card !py-2.5 !px-4 !bg-[#121316] border border-[#EA580C]/40 shadow-[3px_3px_0px_#0D0E11]">
-            <div className="font-mono text-[10px] text-[#EA580C] uppercase tracking-wider font-bold">
+          <div className="diorama-card !py-2 !px-3.5 !bg-[#0D1512]/75 border border-[#EA580C]/40 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-md">
+            <div className="font-mono text-[9px] text-[#EA580C] uppercase tracking-wider font-bold">
               Team Size
             </div>
             <div className="font-mono text-xs text-[#F4F1EA]">
@@ -67,262 +75,278 @@ export default function SimCrashSection() {
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. THREE-ROUND HACKATHON GAUNTLET                            */}
+      {/* 2. INTERACTIVE SUB-NAVIGATION TABS                            */}
       {/* ------------------------------------------------------------- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-        {simCrashData.rounds.map((rnd) => (
-          <div
-            key={rnd.roundNumber}
-            className="diorama-card !p-6 !bg-[#1E2024]/95 border-2 border-[#27272A] hover:border-[#48A842]/70 shadow-[6px_6px_0px_#0D0E11] flex flex-col justify-between"
-          >
-            <div>
-              {/* Round Header Badge */}
-              <div className="flex items-center justify-between gap-2 border-b border-[#27272A] pb-3 mb-4">
-                <span className="font-mono text-xs font-bold text-[#48A842] uppercase tracking-wider">
-                  Round 0{rnd.roundNumber} //
-                </span>
-                <span className="font-mono text-xs font-bold text-[#EA580C] px-2 py-0.5 rounded bg-[#121316] border border-[#EA580C]/30">
-                  {rnd.points} PTS
-                </span>
-              </div>
-
-              {/* Title & Focus */}
-              <div className="mb-3">
-                <h3 className="font-serif font-black text-xl text-[#F4F1EA]">
-                  {rnd.name}
-                </h3>
-                <span className="font-mono text-[11px] text-[#D97706] font-semibold mt-0.5 block">
-                  // {rnd.focus}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-4">
-                {rnd.description}
-              </p>
-            </div>
-
-            {/* Score Sub-Breakdown for Round 3 */}
-            {rnd.scoreBreakdown ? (
-              <div className="pt-3 border-t border-[#27272A] space-y-1 font-mono text-[10px] text-[#48A842]">
-                <div className="flex justify-between">
-                  <span>Hazard Resilience:</span>
-                  <strong>{rnd.scoreBreakdown.hazardResilience} pts</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Conflicting Sensors:</span>
-                  <strong>{rnd.scoreBreakdown.conflictingSensorsHandling} pts</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Fail-safe Execution:</span>
-                  <strong>{rnd.scoreBreakdown.failSafeExecution} pts</strong>
-                </div>
-              </div>
-            ) : (
-              <div className="pt-3 border-t border-[#27272A] flex items-center justify-between font-mono text-[11px] text-[#A1A1AA]">
-                <span>Evaluation Type:</span>
-                <strong className="text-[#F4F1EA]">Baseline Verification</strong>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 3. FOUR JUDGE-INJECTED CRASH SCENARIOS                        */}
-      {/* ------------------------------------------------------------- */}
-      <div className="diorama-card !p-6 sm:!p-8 !bg-[#1E2024]/90 border border-[#27272A] shadow-[6px_6px_0px_#0D0E11] mb-20">
-        <div className="flex items-center gap-2 border-b border-[#27272A] pb-3 mb-6">
-          <AlertTriangle className="w-5 h-5 text-[#EF4444]" />
-          <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA]">
-            Round 3 Live Crash Injections // 4 Adversarial Vectors
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {crashScenarios.map((cs) => (
-            <div
-              key={cs.name}
-              className="p-4 rounded-xl bg-[#121316] border border-[#27272A] space-y-2"
-            >
-              <div className="flex items-center gap-2">
-                {cs.icon}
-                <strong className="font-serif text-sm text-[#F4F1EA]">{cs.name}</strong>
-              </div>
-              <p className="text-[11px] text-[#A1A1AA] leading-relaxed">
-                {cs.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 4. INTERACTIVE 8-TAB SAFETY SYSTEM BLUEPRINT SELECTOR         */}
-      {/* ------------------------------------------------------------- */}
-      <div className="diorama-card !p-6 sm:!p-10 !bg-[#1E2024] border-2 border-dashed border-[#48A842]/60 shadow-[8px_8px_0px_#0D0E11] mb-20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#27272A]">
-          <div>
-            <div className="font-mono text-xs uppercase tracking-widest text-[#48A842] mb-1 flex items-center gap-1.5">
-              <Cpu className="w-4 h-4 text-[#48A842]" />
-              <span>Engineering Systems Catalog</span>
-            </div>
-            <h3 className="font-serif font-black text-2xl text-[#F4F1EA]">
-              8 Mission-Critical <span className="text-[#48A842]">Safety Blueprints</span>
-            </h3>
-          </div>
-
-          <span className="font-mono text-xs text-[#D97706]">
-            Select domain to view I/O matrix & state transitions
-          </span>
-        </div>
-
-        {/* 8 System Selector Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 mb-8">
-          {simCrashData.problemStatements.map((prob, idx) => (
+      <div className="flex flex-wrap items-center gap-2 mb-6 p-1.5 rounded-2xl bg-[#0D0E11]/80 backdrop-blur-xl border border-white/10 w-fit shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
             <button
-              key={prob.id}
-              onClick={() => setSelectedSystemIdx(idx)}
-              className={`p-2.5 rounded-lg diorama-card text-center transition-all cursor-pointer ${
-                selectedSystemIdx === idx
-                  ? '!bg-[#27272A] border-2 border-[#48A842] text-[#F4F1EA] shadow-[3px_3px_0px_#0D0E11] -translate-y-0.5'
-                  : '!bg-[#121316] text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#27272A]'
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+                isActive
+                  ? 'text-[#F4F1EA] font-bold shadow-[2px_2px_0px_#0D0E11]'
+                  : 'text-[#A1A1AA] hover:text-[#F4F1EA]'
               }`}
             >
-              <div className="font-mono text-[10px] text-[#48A842] font-bold">SYS 0{prob.number}</div>
-              <div className="font-mono text-[10px] truncate mt-0.5 text-[#F4F1EA]">
-                {prob.title.split(' ')[1] || 'System'}
-              </div>
+              {isActive && (
+                <motion.div
+                  layoutId="simcrash-active-tab"
+                  className="absolute inset-0 rounded-xl bg-[#2D7336] -z-10"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                />
+              )}
+              {tab.icon}
+              <span>{tab.label}</span>
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
-        {/* Active System Blueprint Display */}
-        <AnimatePresence mode="wait">
+      {/* ------------------------------------------------------------- */}
+      {/* 3. TAB CONTENT PANELS                                         */}
+      {/* ------------------------------------------------------------- */}
+      <AnimatePresence mode="wait">
+        {/* TAB 1: 8 SAFETY SYSTEM BLUEPRINTS */}
+        {activeTab === 'blueprints' && (
           <motion.div
-            key={activeSystem.id}
-            initial={{ opacity: 0, y: 10 }}
+            key="tab-blueprints"
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
             className="space-y-6"
           >
-            {/* System Header Card */}
-            <div className="p-5 rounded-xl bg-[#121316] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span className="px-2.5 py-0.5 rounded bg-[#48A842]/20 border border-[#48A842]/40 text-[#48A842] font-mono text-xs font-bold">
-                  SYSTEM 0{activeSystem.number} // {activeSystem.domain}
-                </span>
-                <h4 className="font-serif font-black text-2xl text-[#F4F1EA] mt-2">
-                  {activeSystem.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 leading-relaxed max-w-3xl">
-                  {activeSystem.context}
+            {/* 8 Systems Horizontal Scroller / Tabs */}
+            <div className="flex flex-wrap gap-2">
+              {simCrashData.problemStatements.map((sys, sIdx) => {
+                const isSelected = selectedSystemIdx === sIdx;
+                return (
+                  <button
+                    key={sys.id}
+                    onClick={() => setSelectedSystemIdx(sIdx)}
+                    className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#48A842] text-[#0D0E11] font-bold shadow-[2px_2px_0px_#0D0E11]'
+                        : 'bg-[#0D1512]/70 text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#48A842]/20'
+                    }`}
+                  >
+                    Sys 0{sIdx + 1}: {sys.title.split(' ')[0]}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Selected System Blueprint Card */}
+            {activeSystem && (
+              <div className="diorama-card !p-6 sm:!p-8 !bg-[#0D1512]/80 backdrop-blur-md border border-[#48A842]/40 shadow-[6px_6px_0px_#0D0E11]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#48A842]/20 pb-4 mb-4">
+                  <div>
+                    <span className="font-mono text-xs text-[#48A842] uppercase tracking-wider block mb-1">
+                      Mission Blueprint 0{selectedSystemIdx + 1} //
+                    </span>
+                    <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA]">
+                      {activeSystem.title}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-xs text-[#EA580C] px-3 py-1 rounded bg-[#0D0E11]/70 border border-[#EA580C]/30 w-fit">
+                    Simulation Platform: Wokwi / Tinkercad
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-6">
+                  {activeSystem.description}
+                </p>
+
+                {/* State Machine Transition Flow */}
+                <div className="p-4 rounded-xl bg-[#0D0E11]/70 border border-[#48A842]/20 mb-6">
+                  <div className="font-mono text-xs text-[#48A842] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Activity className="w-3.5 h-3.5 text-[#48A842]" />
+                    <span>State Machine Transition Sequence:</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    {activeSystem.states.map((st, i) => (
+                      <React.Fragment key={st}>
+                        <span className="px-2.5 py-1 rounded-md bg-[#141C16] border border-[#48A842]/40 text-[#48A842] font-bold">
+                          {st}
+                        </span>
+                        {i < activeSystem.states.length - 1 && (
+                          <span className="text-[#A1A1AA]">→</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Sensors & Actuators Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
+                    <strong className="font-mono text-xs uppercase text-[#D97706] block">
+                      Required Sensor Inputs:
+                    </strong>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeSystem.sensors.map((sn) => (
+                        <span key={sn} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
+                          {sn}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-1.5">
+                    <strong className="font-mono text-xs uppercase text-[#EA580C] block">
+                      Target Actuators & Indicators:
+                    </strong>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeSystem.actuators.map((ac) => (
+                        <span key={ac} className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#14161B] text-[#F4F1EA] border border-white/10">
+                          {ac}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {/* TAB 2: 3-ROUND GAUNTLET & CRASH SCENARIOS */}
+        {activeTab === 'gauntlet' && (
+          <motion.div
+            key="tab-gauntlet"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-6"
+          >
+            {/* 3 Rounds */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {simCrashData.rounds.map((rnd) => (
+                <div
+                  key={rnd.roundNumber}
+                  className="diorama-card !p-5 !bg-[#0D1512]/75 backdrop-blur-md border border-white/10 hover:border-[#48A842]/70 shadow-[4px_4px_0px_#0D0E11] flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
+                      <span className="font-mono text-xs font-bold text-[#48A842] uppercase tracking-wider">
+                        Round 0{rnd.roundNumber} //
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#EA580C] px-2 py-0.5 rounded-lg bg-[#0D0E11]/70 border border-[#EA580C]/30">
+                        {rnd.points} PTS
+                      </span>
+                    </div>
+
+                    <h4 className="font-serif font-black text-xl text-[#F4F1EA]">
+                      {rnd.title}
+                    </h4>
+                    <div className="font-mono text-[11px] text-[#A1A1AA] uppercase mt-0.5 mb-3">
+                      {rnd.format} • {rnd.duration}
+                    </div>
+
+                    <p className="text-xs text-[#A1A1AA] leading-relaxed mb-4">
+                      {rnd.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#48A842] block mb-1">
+                      Deliverable & Rubric:
+                    </span>
+                    <div className="font-mono text-xs text-[#F4F1EA]">
+                      {rnd.deliverable}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 4 Injected Hazard Scenarios Strip */}
+            <div className="diorama-card !p-5 !bg-[#0D1512]/75 backdrop-blur-md border border-[#EA580C]/30 shadow-[4px_4px_0px_#0D0E11]">
+              <div className="font-mono text-xs uppercase tracking-widest text-[#EA580C] font-bold mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-[#EA580C]" />
+                <span>Round 03 Judge-Injected Crash Scenarios</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {crashScenarios.map((cs) => (
+                  <div key={cs.name} className="p-3 rounded-lg bg-[#0D0E11]/60 border border-white/5 space-y-1">
+                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#F4F1EA]">
+                      {cs.icon}
+                      <span>{cs.name}</span>
+                    </div>
+                    <p className="text-[11px] text-[#A1A1AA] leading-snug">
+                      {cs.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* TAB 3: TRACK SPECIFICATIONS */}
+        {activeTab === 'specs' && (
+          <motion.div
+            key="tab-specs"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="diorama-card !p-6 sm:!p-8 !bg-[#0D1512]/80 backdrop-blur-md border border-white/10 shadow-[6px_6px_0px_#0D0E11]"
+          >
+            <div className="flex items-center gap-2 mb-6">
+              <Award className="w-5 h-5 text-[#48A842]" />
+              <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA]">
+                SimCrash Hackathon Guidelines
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="p-4 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-2">
+                <div className="font-mono text-xs uppercase text-[#48A842] font-bold">
+                  01 // Simulation Environments
+                </div>
+                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  Teams may utilize Wokwi, Tinkercad Circuits, Proteus, or Python SimPy. No physical microcontroller or soldering iron is needed.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-2">
+                <div className="font-mono text-xs uppercase text-[#EA580C] font-bold">
+                  02 // Judge Crash Injection
+                </div>
+                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  In Round 3, evaluators inject real-time edge faults into the simulated inputs. Points are awarded for fail-safe fallback and recovery.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#0D0E11]/60 border border-white/5 space-y-2">
+                <div className="font-mono text-xs uppercase text-[#D97706] font-bold">
+                  03 // Team Structure
+                </div>
+                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                  Teams of 3–5 undergraduate or postgraduate engineers. Interdisciplinary collaboration (Embedded, Software, Safety) is strongly recommended.
                 </p>
               </div>
             </div>
 
-            {/* Inputs & Outputs Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Sensors / Inputs */}
-              <div className="p-4 rounded-xl bg-[#121316] border border-[#EA580C]/30 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#EA580C] font-bold uppercase">
-                  <Radio className="w-4 h-4" />
-                  <span>Input Sensors & Signals ({activeSystem.sensors.length})</span>
-                </div>
-                <ul className="space-y-1.5 font-mono text-xs text-[#F4F1EA]/90">
-                  {activeSystem.sensors.map((sensor, sIdx) => (
-                    <li key={sIdx} className="flex items-start gap-2 bg-[#1E2024]/60 p-2 rounded border border-[#27272A]">
-                      <span className="text-[#EA580C] font-bold">▸</span>
-                      <span>{sensor}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="font-mono text-xs text-[#48A842]">
+                100% Non-Elimination • Full mentoring and cloud compute sandbox access included
               </div>
-
-              {/* Actuators / Outputs */}
-              <div className="p-4 rounded-xl bg-[#121316] border border-[#48A842]/30 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#48A842] font-bold uppercase">
-                  <Cpu className="w-4 h-4" />
-                  <span>Safety Output Actuators ({activeSystem.actuators.length})</span>
-                </div>
-                <ul className="space-y-1.5 font-mono text-xs text-[#F4F1EA]/90">
-                  {activeSystem.actuators.map((actuator, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-2 bg-[#1E2024]/60 p-2 rounded border border-[#27272A]">
-                      <span className="text-[#48A842] font-bold">▸</span>
-                      <span>{actuator}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* State Machine Transition Pipeline */}
-            <div className="p-4 rounded-xl bg-[#121316] border border-[#27272A] space-y-3">
-              <strong className="font-mono text-xs uppercase text-[#D97706] block">
-                State Machine Transition Sequence:
-              </strong>
-              <div className="flex flex-wrap items-center gap-2">
-                {activeSystem.stateMachineStates.map((stateName, stIdx) => (
-                  <React.Fragment key={stIdx}>
-                    <span className="px-3 py-1.5 rounded-lg bg-[#1E2024] border border-[#48A842]/40 font-mono text-xs text-[#F4F1EA] shadow-[2px_2px_0px_#0D0E11]">
-                      {stateName}
-                    </span>
-                    {stIdx < activeSystem.stateMachineStates.length - 1 && (
-                      <span className="text-[#EA580C] font-mono font-bold text-xs">→</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-
-            {/* Live Crash Injection Challenges */}
-            <div className="p-4 rounded-xl bg-[#C2410C]/10 border border-dashed border-[#C2410C]/60 space-y-2">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#EA580C] font-bold uppercase">
-                <AlertTriangle className="w-4 h-4" />
-                <span>Round 3 Injected Crash Scenarios (Jury Stress Tests):</span>
-              </div>
-              <ul className="space-y-1.5 text-xs text-[#F4F1EA] font-sans">
-                {activeSystem.crashChallenges.map((challenge, cIdx) => (
-                  <li key={cIdx} className="flex items-start gap-2">
-                    <span className="text-[#EA580C] font-bold">✕</span>
-                    <span>{challenge}</span>
-                  </li>
-                ))}
-              </ul>
+              <a
+                href="#register"
+                className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
+              >
+                <span>Register for SimCrash</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 5. AWARDS SPOTLIGHT                                           */}
-      {/* ------------------------------------------------------------- */}
-      <div className="diorama-card !p-6 sm:!p-8 !bg-[#1E2024]/90 border border-[#27272A] shadow-[6px_6px_0px_#0D0E11] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[#D97706]">
-            <Award className="w-4 h-4 text-[#48A842]" />
-            <span>Sim-Crash Recognitions // 4 Honors</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {simCrashData.awards.map((awardName, i) => (
-              <span
-                key={i}
-                className="px-3 py-1 rounded bg-[#121316] border border-[#48A842]/40 font-mono text-xs text-[#F4F1EA]"
-              >
-                🏆 {awardName}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <a
-          href="#register"
-          className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0"
-        >
-          <span>Register for Sim-Crash</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-        </a>
-      </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

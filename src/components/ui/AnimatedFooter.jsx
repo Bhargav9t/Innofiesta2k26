@@ -1,0 +1,589 @@
+import React, { useEffect, useMemo, useRef } from 'react';
+import gsap from 'gsap';
+import { ShieldCheck, ExternalLink, MapPin, Mail, Trophy } from 'lucide-react';
+import { festMeta } from '../../data/innofiestaData';
+import { cn } from '../../lib/utils';
+
+const DEFAULT_ASCII_CHARS = '........:::=+xX#0369';
+const HIGHLIGHT_LIFETIME = 320;
+const CLUSTER_SIZE = 12;
+const PARALLAX_EASE = 0.05;
+
+/**
+ * Procedurally generates high-contrast silhouette graphic data URLs for the ASCII sampler.
+ * Left: Precision Clockwork Gear & Caliper
+ * Right: Botanical Leaf & Wind Turbine
+ */
+function createProceduralSilhouette(type) {
+  if (typeof document === 'undefined') return '';
+  const canvas = document.createElement('canvas');
+  canvas.width = 240;
+  canvas.height = 240;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+
+  // Background: Pure black (translates to whitespace in ASCII)
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, 240, 240);
+
+  const cx = 120;
+  const cy = 120;
+
+  if (type === 'gear') {
+    // Mechanical Gear + Caliper Silhouette
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#FFFFFF';
+
+    // Outer gear rim with teeth
+    const teeth = 12;
+    const outerR = 90;
+    const innerR = 72;
+    ctx.beginPath();
+    for (let i = 0; i < teeth; i++) {
+      const a1 = (i * 2 * Math.PI) / teeth;
+      const a2 = a1 + Math.PI / teeth / 2;
+      const a3 = a1 + Math.PI / teeth;
+      const a4 = a1 + (Math.PI * 1.5) / teeth;
+
+      ctx.lineTo(cx + Math.cos(a1) * outerR, cy + Math.sin(a1) * outerR);
+      ctx.lineTo(cx + Math.cos(a2) * outerR, cy + Math.sin(a2) * outerR);
+      ctx.lineTo(cx + Math.cos(a3) * innerR, cy + Math.sin(a3) * innerR);
+      ctx.lineTo(cx + Math.cos(a4) * innerR, cy + Math.sin(a4) * innerR);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Cut out inner ring
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Central hub & spokes
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.lineWidth = 14;
+    for (let s = 0; s < 4; s++) {
+      const angle = (s * Math.PI) / 2 + Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(angle) * 65, cy + Math.sin(angle) * 65);
+      ctx.stroke();
+    }
+
+    // Small axle hole
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    // Sustainable Wind Turbine + Leaf Silhouette
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#FFFFFF';
+
+    // 3 Aerodynamic curved blades radiating outward
+    for (let b = 0; b < 3; b++) {
+      const angle = (b * 2 * Math.PI) / 3 - Math.PI / 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(28, -50, 6, -95);
+      ctx.quadraticCurveTo(-14, -60, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Central turbine spinner hub
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stylized botanical leaf overlay
+    ctx.save();
+    ctx.translate(cx, cy + 28);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(40, 20, 35, 75, 0, 85);
+    ctx.bezierCurveTo(-35, 75, -40, 20, 0, 0);
+    ctx.fill();
+
+    // Leaf center vein
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 80);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  return canvas.toDataURL('image/png');
+}
+
+/** Build the ASCII cell grid for one image by sampling its brightness */
+function buildHandCells(image, columns, asciiChars) {
+  const aspect = (image.naturalWidth || 240) / (image.naturalHeight || 240) || 1;
+  const rows = Math.max(1, Math.round(columns / aspect));
+
+  const sampler = document.createElement('canvas');
+  sampler.width = columns;
+  sampler.height = rows;
+  const sampleCtx = sampler.getContext('2d');
+  const cells = new Map();
+  if (!sampleCtx) return { rows, cells };
+
+  sampleCtx.drawImage(image, 0, 0, columns, rows);
+  const pixels = sampleCtx.getImageData(0, 0, columns, rows).data;
+  const backgroundCharIndex = asciiChars.lastIndexOf('.');
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      const offset = (row * columns + col) * 4;
+      const brightness =
+        (pixels[offset] * 0.299 + pixels[offset + 1] * 0.587 + pixels[offset + 2] * 0.114) / 255;
+      const charIndex = Math.min(
+        asciiChars.length - 1,
+        Math.floor((1 - brightness) * asciiChars.length)
+      );
+      if (charIndex <= backgroundCharIndex) continue;
+
+      cells.set(`${col},${row}`, {
+        col,
+        row,
+        char: asciiChars[charIndex],
+        highlightEndTime: 0,
+      });
+    }
+  }
+
+  return { rows, cells };
+}
+
+/** Light up a wandering cluster of cells starting from startCell */
+function highlightCluster(cells, startCell) {
+  const now = Date.now();
+  startCell.highlightEndTime = now + HIGHLIGHT_LIFETIME;
+
+  const steps = Math.floor(Math.random() * CLUSTER_SIZE) + 1;
+  const litCells = [startCell];
+  let current = startCell;
+
+  for (let step = 0; step < steps; step++) {
+    const neighbours = [];
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (dx === 0 && dy === 0) continue;
+        const neighbour = cells.get(`${current.col + dx},${current.row + dy}`);
+        if (neighbour && !litCells.includes(neighbour)) neighbours.push(neighbour);
+      }
+    }
+    if (neighbours.length === 0) break;
+
+    const next = neighbours[Math.floor(Math.random() * neighbours.length)];
+    next.highlightEndTime = now + HIGHLIGHT_LIFETIME + step * 12;
+    litCells.push(next);
+    current = next;
+  }
+}
+
+export default function AnimatedFooter({
+  headingLines = ['INNOFIESTA', '2026'],
+  columns = 70,
+  cellSize = 18,
+  fontSize = 15,
+  parallaxStrength = 18,
+  hoverRadius = 7,
+  revealOnScroll = true,
+  className,
+}) {
+  const rootRef = useRef(null);
+  const leftWrapRef = useRef(null);
+  const rightWrapRef = useRef(null);
+  const leftCanvasRef = useRef(null);
+  const rightCanvasRef = useRef(null);
+
+  const charColor = '#C2410C';
+  const hoverColor = '#EA580C';
+  const hoverCharColor = '#0D0E11';
+
+  // Live tunable values for animation loop
+  const liveRef = useRef({ charColor, hoverColor, hoverCharColor, parallaxStrength, hoverRadius });
+  useEffect(() => {
+    liveRef.current = { charColor, hoverColor, hoverCharColor, parallaxStrength, hoverRadius };
+  }, [charColor, hoverColor, hoverCharColor, parallaxStrength, hoverRadius]);
+
+  const sig = useMemo(
+    () =>
+      JSON.stringify({
+        columns,
+        cellSize,
+        fontSize,
+        revealOnScroll,
+        headingLines,
+      }),
+    [columns, cellSize, fontSize, revealOnScroll, headingLines]
+  );
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const leftWrap = leftWrapRef.current;
+    const rightWrap = rightWrapRef.current;
+    if (!root || !leftWrap || !rightWrap) return;
+
+    const hands = [];
+    const wrappers = [leftWrap, rightWrap];
+
+    // Setup ASCII grid on canvas
+    const setupHand = (image, canvas, direction) => {
+      const { rows, cells } = buildHandCells(image, columns, DEFAULT_ASCII_CHARS);
+      if (cells.size === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = columns * cellSize * dpr;
+      canvas.height = rows * cellSize * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${fontSize}px monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+
+      const metrics = ctx.measureText('X');
+      const glyphHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+      const baselineOffset = cellSize / 2 + glyphHeight / 2 - metrics.actualBoundingBoxDescent;
+
+      hands.push({
+        canvas,
+        ctx,
+        cells,
+        cellList: [...cells.values()],
+        rows,
+        columns,
+        cellSize,
+        baselineOffset,
+        direction,
+      });
+    };
+
+    const loadSilhouette = (dataUri, canvas, direction) => {
+      if (!dataUri || !canvas) return;
+      const image = new Image();
+      image.onload = () => {
+        setupHand(image, canvas, direction);
+      };
+      image.src = dataUri;
+    };
+
+    // Load procedural high-contrast emblems
+    const leftData = createProceduralSilhouette('gear');
+    const rightData = createProceduralSilhouette('turbine');
+    loadSilhouette(leftData, leftCanvasRef.current, 1);
+    loadSilhouette(rightData, rightCanvasRef.current, -1);
+
+    const renderHand = (hand, now) => {
+      const { ctx, cellList, cellSize: cs, baselineOffset, columns: cols, rows } = hand;
+      const { charColor: cc, hoverColor: hc, hoverCharColor: hcc } = liveRef.current;
+      ctx.clearRect(0, 0, cols * cs, rows * cs);
+
+      for (const cell of cellList) {
+        const x = cell.col * cs;
+        const y = cell.row * cs;
+        const isHighlighted = cell.highlightEndTime > now;
+
+        if (isHighlighted) {
+          ctx.fillStyle = hc;
+          ctx.fillRect(x, y, cs, cs);
+        }
+        ctx.fillStyle = isHighlighted ? hcc : cc;
+        ctx.fillText(cell.char, x + cs / 2, y + baselineOffset);
+      }
+    };
+
+    // Pointer hover & parallax target
+    const pointer = { x: 0, y: 0 };
+    const drift = { x: 0, y: 0 };
+    const curtain = { offset: revealOnScroll ? 120 : 0 };
+
+    const hoverHand = (hand, clientX, clientY) => {
+      const rect = hand.canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const mouseCol = ((clientX - rect.left) / rect.width) * hand.columns;
+      const mouseRow = ((clientY - rect.top) / rect.height) * hand.rows;
+
+      let closest = null;
+      let closestDist = Infinity;
+      for (const cell of hand.cellList) {
+        const dx = mouseCol - cell.col;
+        const dy = mouseRow - cell.row;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closest = cell;
+        }
+      }
+      if (closest && closestDist <= liveRef.current.hoverRadius) {
+        highlightCluster(hand.cells, closest);
+      }
+    };
+
+    const onMouseMove = (event) => {
+      const strength = liveRef.current.parallaxStrength;
+      const rect = root.getBoundingClientRect();
+      const w = rect.width || 1;
+      const h = rect.height || 1;
+      pointer.x = ((event.clientX - rect.left) / w - 0.5) * strength * 2;
+      pointer.y = ((event.clientY - rect.top) / h - 0.5) * strength * 2;
+      for (const hand of hands) hoverHand(hand, event.clientX, event.clientY);
+    };
+    window.addEventListener('mousemove', onMouseMove);
+
+    // RAF Loop
+    let rafId = 0;
+    const frame = () => {
+      const now = Date.now();
+      for (const hand of hands) renderHand(hand, now);
+
+      drift.x += (pointer.x - drift.x) * PARALLAX_EASE;
+      drift.y += (pointer.y - drift.y) * PARALLAX_EASE;
+      const strength = liveRef.current.parallaxStrength;
+      const scale = 1 + (strength * 2) / 200;
+
+      wrappers.forEach((wrapper, i) => {
+        const dir = i === 0 ? 1 : -1;
+        const revealX = i === 0 ? -curtain.offset : curtain.offset;
+        const x = drift.x * dir || 0;
+        const y = -drift.y || 0;
+        wrapper.style.transform = `translateX(${revealX}%) translate(${x}px, ${y}px) scale(${scale})`;
+      });
+
+      rafId = requestAnimationFrame(frame);
+    };
+    rafId = requestAnimationFrame(frame);
+
+    // Reveal animations
+    const chars = gsap.utils.toArray(root.querySelectorAll('[data-af-char]'));
+
+    const animateIn = () => {
+      gsap.to(curtain, { offset: 0, duration: 1.1, ease: 'power3.out', overwrite: true });
+      gsap.to(chars, {
+        yPercent: 0,
+        duration: 1,
+        ease: 'power3.out',
+        stagger: { each: 0.035, from: 'center' },
+        overwrite: true,
+      });
+    };
+
+    const animateOut = () => {
+      gsap.to(curtain, { offset: 120, duration: 0.45, ease: 'power2.in', overwrite: true });
+      gsap.to(chars, {
+        yPercent: 125,
+        duration: 0.45,
+        ease: 'power2.in',
+        stagger: { each: 0.01, from: 'center' },
+        overwrite: true,
+      });
+    };
+
+    gsap.set(chars, { yPercent: 125 });
+
+    let observer = null;
+    let isRevealed = false;
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !isRevealed) {
+            isRevealed = true;
+            animateIn();
+          } else if (!entry.isIntersecting && isRevealed) {
+            isRevealed = false;
+            animateOut();
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(root);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onMouseMove);
+      observer?.disconnect();
+      gsap.killTweensOf([curtain, ...chars]);
+    };
+  }, [sig, revealOnScroll, columns, cellSize, fontSize]);
+
+  return (
+    <footer
+      ref={rootRef}
+      className={cn(
+        'relative w-full overflow-hidden bg-[#0D0E11] text-[#F4F1EA] border-t border-[#27272A]/80 pt-20 pb-12',
+        className
+      )}
+      style={{ containerType: 'inline-size' }}
+    >
+      {/* ── Background ASCII Art Emblems ───────────────────────────── */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-between opacity-35 sm:opacity-45">
+        <div
+          ref={leftWrapRef}
+          className="relative w-1/3 min-w-[180px] max-w-[320px] will-change-transform"
+          style={{ transform: 'translateX(-120%)' }}
+        >
+          <canvas ref={leftCanvasRef} className="block h-auto w-full" />
+        </div>
+        <div
+          ref={rightWrapRef}
+          className="relative w-1/3 min-w-[180px] max-w-[320px] will-change-transform"
+          style={{ transform: 'translateX(120%)' }}
+        >
+          <canvas ref={rightCanvasRef} className="block h-auto w-full" />
+        </div>
+      </div>
+
+      {/* ── Ambient Radial Glow ────────────────────────────────────── */}
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-[#EA580C]/15 via-transparent to-transparent blur-3xl -z-10" />
+
+      {/* ── Structured Footer Content ──────────────────────────────── */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
+        {/* Top Info Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#27272A]/70">
+          {/* Brand & Mission */}
+          <div className="md:col-span-2 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2024]/80 border border-[#C2410C]/40 text-[#EA580C] font-mono text-xs uppercase tracking-widest backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
+              <span>Where Ideas Get Real</span>
+            </div>
+
+            <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F4F1EA] tracking-tight">
+              INNOFIESTA <span className="text-[#EA580C]">'26</span>
+            </h3>
+
+            <p className="text-sm text-[#A1A1AA] max-w-md leading-relaxed font-sans">
+              The premier stop-motion craft & engineering sustainability fest organized by{' '}
+              <strong className="text-[#F4F1EA]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks, zero virtual points, and 100% non-elimination.
+            </p>
+
+            {/* Official Chapter Link Badge */}
+            <div className="pt-2">
+              <a
+                href={festMeta.organizer.parentChapterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14161B]/80 border border-[#C2410C]/40 hover:border-[#EA580C] text-[#F4F1EA] font-mono text-xs shadow-[3px_3px_0px_#0D0E11] transition-all group backdrop-blur-md"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#48A842]" />
+                <span>Visit Official IUCEE HITAM Chapter</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#D97706] group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="space-y-3 font-mono text-xs">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D97706] flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-[#EA580C]" />
+              <span>Flagship Tracks</span>
+            </h4>
+            <ul className="space-y-2 text-[#A1A1AA]">
+              <li>
+                <a href="#monopoly" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#C2410C]">▸</span> Innovation Monopoly
+                </a>
+              </li>
+              <li>
+                <a href="#final-word" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#D97706]">▸</span> The Final Word
+                </a>
+              </li>
+              <li>
+                <a href="#simcrash" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#48A842]">▸</span> Sim-Crash Safety
+                </a>
+              </li>
+              <li>
+                <a href="#schedule" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#EA580C]">▸</span> Master Timeline
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Venue & Coordinates */}
+          <div className="space-y-3 font-mono text-xs">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D97706] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#EA580C]" />
+              <span>Campus Venue</span>
+            </h4>
+            <div className="text-[#A1A1AA] leading-relaxed">
+              {festMeta.venue.college}
+              <br />
+              {festMeta.venue.location}
+            </div>
+            <div className="text-[11px] text-[#48A842] font-semibold pt-1">
+              ● India's First Green Campus (LEED & IGBC Gold Certified)
+            </div>
+            <div className="flex items-center gap-2 pt-2 text-[#A1A1AA]">
+              <Mail className="w-3.5 h-3.5 text-[#EA580C]" />
+              <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F4F1EA]">
+                {festMeta.organizer.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Giant Reveal Headings along bottom ───────────────────── */}
+        <div className="pt-16 pb-8 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-6 overflow-hidden">
+          <div className="flex flex-wrap items-baseline gap-3 md:gap-6">
+            {headingLines.map((word, wi) => (
+              <h2
+                key={`${word}-${wi}`}
+                aria-label={word}
+                className="overflow-hidden font-serif font-black leading-none tracking-tight pb-[0.12em] -mb-[0.12em] text-[#F4F1EA]"
+                style={{ fontSize: 'clamp(2.5rem, 11cqw, 8rem)' }}
+              >
+                {Array.from(word).map((ch, ci) => (
+                  <span
+                    key={ci}
+                    data-af-char
+                    aria-hidden="true"
+                    className="inline-block transform-gpu"
+                  >
+                    {ch === ' ' ? '\u00A0' : ch}
+                  </span>
+                ))}
+              </h2>
+            ))}
+          </div>
+
+          {/* Non-Elimination Seal */}
+          <div className="shrink-0 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#14161B]/80 border border-[#48A842]/40 shadow-[3px_3px_0px_#0D0E11] font-mono text-xs backdrop-blur-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#48A842]" />
+            <div className="flex flex-col">
+              <span className="font-bold text-[#F4F1EA]">100% Non-Elimination</span>
+              <span className="text-[10px] text-[#A1A1AA]">All Teams Play All Rounds</span>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Copyright & Signature Bar ─────────────────────────────── */}
+        <div className="pt-6 border-t border-[#27272A]/50 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]">
+          <div>
+            © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-[#EA580C]">Coraline Stop-Motion Aesthetic</span>
+            <span>•</span>
+            <span className="text-[#48A842]">12 FPS Tactile Soundstage</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

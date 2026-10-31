@@ -10,6 +10,7 @@ import MonopolySection from './components/ui/MonopolySection';
 import FinalWordSection from './components/ui/FinalWordSection';
 import SimCrashSection from './components/ui/SimCrashSection';
 import MasterSchedule from './components/ui/MasterSchedule';
+import AnimatedFooter from './components/ui/AnimatedFooter';
 
 function StageExperience() {
   const { isCameraSettled } = useStage();
@@ -37,6 +38,7 @@ function StageExperience() {
             <FinalWordSection />
             <SimCrashSection />
             <MasterSchedule />
+            <AnimatedFooter />
           </div>
         )}
       </main>

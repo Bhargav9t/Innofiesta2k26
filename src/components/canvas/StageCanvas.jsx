@@ -40,39 +40,58 @@ export default function StageCanvas() {
         {/* Depth Fog (Pure black fog when off) */}
         <fogExp2 attach="fog" args={[isLampOn ? '#0D0E11' : '#000000', isLampOn ? 0.038 : 0.05]} />
 
-        {/* Studio Ambient Light: Pure white when off to keep chrome/glass reflections crisp */}
+        {/* Studio Ambient & Hemispheric Bounce Lighting */}
         <ambientLight
-          intensity={isLampOn ? 0.35 : 0.18}
+          intensity={isLampOn ? 0.75 : 0.18}
+          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
+        />
+
+        {isLampOn && (
+          <hemisphereLight
+            skyColor="#FFFBEB"
+            groundColor="#1C1917"
+            intensity={1.2}
+          />
+        )}
+
+        {/* Top/Back Rim Backlight (Carves out the ceiling mount, cable & roof contours) */}
+        <directionalLight
+          position={[0, 13.5, -4.0]}
+          intensity={isLampOn ? 1.8 : 3.8}
           color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
         />
 
-        {/* Top/Back Rim Backlight (Carves out the ceiling mount, cable & shade against the black void) */}
+        {/* Left Studio Fill Light */}
         <directionalLight
-          position={[0, 13.5, -3.5]}
-          intensity={isLampOn ? 1.2 : 3.8}
-          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+          position={[-5.5, 8.5, 4.5]}
+          intensity={isLampOn ? 1.4 : 2.8}
+          color={isLampOn ? '#FEF3C7' : '#FFFFFF'}
         />
 
-        {/* Left Studio Glint Light (Produces sharp specular shine along chrome rim and glass envelope) */}
+        {/* Right Studio Key Light */}
         <directionalLight
-          position={[-4.5, 9.5, 3.5]}
-          intensity={isLampOn ? 0.4 : 2.8}
-          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
-        />
-
-        {/* Right Studio Glint Light (Illuminates the cantilever arm & beaded pull chain) */}
-        <directionalLight
-          position={[4.8, 9.5, 2.5]}
-          intensity={isLampOn ? 0.4 : 2.8}
-          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+          position={[5.5, 9.5, 5.5]}
+          intensity={isLampOn ? 2.2 : 2.8}
+          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
         />
 
         {/* Front Key Light */}
         <directionalLight
           position={[0, 7.5, 7.5]}
-          intensity={isLampOn ? 0.6 : 1.6}
-          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+          intensity={isLampOn ? 1.2 : 1.6}
+          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
         />
+
+        {/* Dedicated Warm Fill Light for House Interior Models */}
+        {isLampOn && (
+          <pointLight
+            position={[0, 2.2, 4.2]}
+            color="#FEF3C7"
+            intensity={10.0}
+            distance={11.0}
+            decay={1.8}
+          />
+        )}
 
         {/* Overhead Hanging Lightbulb Assembly with Ceiling Mount & Physics */}
         <OverheadLamp />

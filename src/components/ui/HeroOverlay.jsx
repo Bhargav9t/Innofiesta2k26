@@ -48,7 +48,7 @@ export default function HeroOverlay() {
         className="max-w-2xl pointer-events-auto"
       >
         {/* Stitched Header Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E2024]/90 border border-dashed border-[#C2410C]/60 text-[#D97706] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14161B]/75 border border-dashed border-[#C2410C]/60 text-[#D97706] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
           <span>{festMeta.dates} • {festMeta.organizer.name}</span>
         </div>
@@ -125,7 +125,7 @@ export default function HeroOverlay() {
             ].map((unit) => (
               <div
                 key={unit.label}
-                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#1E2024]/95 border border-[#C2410C]/40 backdrop-blur-md relative overflow-hidden"
+                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#14161B]/75 border border-[#C2410C]/40 backdrop-blur-md relative overflow-hidden"
               >
                 {/* Horizontal split-flap mechanical crease */}
                 <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0D0E11] z-10 opacity-70" />
@@ -147,7 +147,7 @@ export default function HeroOverlay() {
 
         {/* Quick Highlights Strip */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#121316]/90 border border-[#48A842]/40 backdrop-blur-md">
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14161B]/75 border border-[#48A842]/40 backdrop-blur-md">
             <ShieldCheck className="w-5 h-5 text-[#48A842]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F4F1EA]">100% Non-Elimination</div>
@@ -155,7 +155,7 @@ export default function HeroOverlay() {
             </div>
           </div>
 
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#121316]/90 border border-[#C2410C]/40 backdrop-blur-md">
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14161B]/75 border border-[#C2410C]/40 backdrop-blur-md">
             <Award className="w-5 h-5 text-[#EA580C]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F4F1EA]">{festMeta.stats.awardsCashPool}</div>

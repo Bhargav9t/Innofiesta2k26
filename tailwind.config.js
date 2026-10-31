@@ -38,8 +38,8 @@ export default {
         'glow-moss': '0 0 25px rgba(72, 168, 66, 0.4)',
       },
       fontFamily: {
-        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
-        mono: ['"Courier New"', 'Courier', 'monospace'],
+        serif: ['"Playfair Display"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        mono: ['"JetBrains Mono"', '"Courier New"', 'Courier', 'monospace'],
       },
     },
   },
