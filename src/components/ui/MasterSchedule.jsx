@@ -18,27 +18,31 @@ import {
 const FAQS_DATA = [
   {
     q: 'What is the non-elimination policy at Innofiesta 2026?',
-    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (Innovation Monopoly, The Final Word, and SimCrash) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iteration, and hands-on exposure from start to finish.',
+    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (InnoQuest, The Final Word, and SIM-CRASH) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iterative feedback, and hands-on exposure from start to finish.',
   },
   {
     q: 'When and where is Innofiesta 2026 being held?',
-    a: 'Innofiesta 2026 takes place on 18–19 December 2026 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad. HITAM is recognized as India’s first green campus with LEED/IGBC Gold certification.',
+    a: 'Innofiesta 2026 takes place on 18–19 December 2026 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (India’s first green campus with LEED/IGBC Gold certification). Competition arenas are assigned to AB Ground (InnoQuest 6m×6m canvas), F04/G04 (The Final Word), and F09 (SIM-CRASH).',
   },
   {
     q: 'What are the three flagship competition tracks?',
-    a: '1) Innovation Monopoly: A board-game engineering experience where 6 teams turn UN SDG challenges into prototypes. 2) The Final Word: An individual 3-round speech, solo debate, and improvised rhetoric arena. 3) SimCrash: A software-based hackathon where teams architect and live-test safety state machines under injected disaster crash scenarios.',
+    a: '1) InnoQuest (formerly Innovation Monopoly): A high-energy sprint on a 6m×6m floor canvas at AB Ground where teams roll jumbo foam dice for 10 UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad. 2) The Final Word: An individual 3-round speech, solo debate, and improvised crisis rhetoric arena in F04/G04. 3) SIM-CRASH: An interdisciplinary hackathon in F09 across Mech, EEE, ECE & CSE where teams architect safety state machines and survive real-time disaster injections.',
   },
   {
-    q: 'Do teams need to bring physical hardware for SimCrash?',
-    a: 'No physical hardware is required for SimCrash. The entire track is simulation-based; teams build decision logic and state-machine controllers in virtual environments (such as Wokwi, Tinkercad, Python SimPy, or Proteus). Judges inject live virtual crash scenarios during Round 3.',
+    q: 'Do teams need to bring physical hardware for SIM-CRASH?',
+    a: 'No physical hardware is required for SIM-CRASH. The entire track is simulation-based; teams build decision logic, state machines, and sensor-actuator control loops in virtual environments (such as Wokwi, Tinkercad, Python SimPy, or Proteus). Judges inject live virtual crash scenarios during Round 3.',
   },
   {
     q: 'Who is eligible to participate and how are teams formed?',
-    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. Innovation Monopoly teams consist of 4–5 members, SimCrash teams consist of 3–5 members, and The Final Word is a solo/individual track.',
+    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. InnoQuest teams consist of 3–4 members, SIM-CRASH teams consist of 3–5 members (interdisciplinary teams recommended), and The Final Word is a solo/individual track.',
   },
   {
-    q: 'Are food and accommodation provided for outstation participants?',
-    a: 'Yes, full hospitality, organic meals at the dining greens, and campus accommodation are arranged by IUCEE-EWB HITAM for registered outstation teams throughout both days.',
+    q: 'What are the registration fees and prize pools?',
+    a: 'Registration fees are: ₹800 for External participants (including food and kits), ₹300 (without lunch) or ₹400 (with lunch) for Internal HITAM students, and ₹200 for Organizing Committee members. The festival features an awards pool of up to ₹1,00,000 (1 Lakh poster target / ₹60,000 base cash pool) plus IUCEE incubation and trophies.',
+  },
+  {
+    q: 'When and where are the Culturals held?',
+    a: 'The Flagship Culturals are held exclusively at the end of Day 2 (19 December 2026) from 04:30 PM to 06:30 PM at the HITAM Open Air Theatre, celebrating right after the Grand Award Ceremony.',
   },
 ];
 
@@ -50,7 +54,8 @@ export default function MasterSchedule() {
   const [registered, setRegistered] = useState(false);
   const [teamName, setTeamName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [chosenTrack, setChosenTrack] = useState('innovation-monopoly');
+  const [chosenTrack, setChosenTrack] = useState('innoquest');
+  const [chosenTier, setChosenTier] = useState('external');
   const [credentialId, setCredentialId] = useState('');
 
   const handleRegisterSubmit = (e) => {
@@ -163,15 +168,15 @@ export default function MasterSchedule() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="p-2.5 rounded-lg bg-[#0D0E11]/60 border border-[#EA580C]/30">
                       <strong className="text-[#EA580C] block font-mono text-[11px]">
-                        Innovation Monopoly:
+                        InnoQuest (AB Ground):
                       </strong>
                       <span className="text-[#A1A1AA] text-[11px] leading-tight block mt-0.5">
-                        {item.parallelTracks.innovationMonopoly}
+                        {item.parallelTracks.innoQuest || item.parallelTracks.innovationMonopoly}
                       </span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#0D0E11]/60 border border-[#D97706]/30">
                       <strong className="text-[#D97706] block font-mono text-[11px]">
-                        The Final Word:
+                        The Final Word (F04/G04):
                       </strong>
                       <span className="text-[#A1A1AA] text-[11px] leading-tight block mt-0.5">
                         {item.parallelTracks.finalWord}
@@ -179,7 +184,7 @@ export default function MasterSchedule() {
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#0D0E11]/60 border border-[#48A842]/30">
                       <strong className="text-[#48A842] block font-mono text-[11px]">
-                        SimCrash:
+                        SIM-CRASH (F09):
                       </strong>
                       <span className="text-[#A1A1AA] text-[11px] leading-tight block mt-0.5">
                         {item.parallelTracks.simCrash}
@@ -206,66 +211,72 @@ export default function MasterSchedule() {
             Awards <span className="text-[#EA580C]">& Rewards Pool</span>
           </h2>
           <p className="mt-2 text-sm text-[#A1A1AA]">
-            {festMeta.stats.awardsCashPool}. Recognizing practical impact, rhetorical excellence, and resilient systems design.
+            {festMeta.stats.awardsCashPool} with {festMeta.stats.baseCashPool} cash pool. Recognizing practical impact, rhetorical excellence, and resilient systems design.
           </p>
         </div>
 
         {/* 3 Track Award Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: Innovation Monopoly */}
+          {/* Card 1: InnoQuest */}
           <div className="diorama-card !p-8 !bg-[#14161B]/80 backdrop-blur-md border-2 border-[#EA580C] shadow-[8px_8px_0px_#0D0E11] relative md:-translate-y-3">
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#EA580C] text-[#F4F1EA] font-mono text-[10px] font-bold">
-              FLAGSHIP BOARD
+              AB GROUND 6M×6M CANVAS
             </div>
             <Trophy className="w-12 h-12 text-[#EA580C] mb-4" />
             <h3 className="font-serif font-black text-2xl text-[#F4F1EA]">
-              Innovation Monopoly
+              InnoQuest
             </h3>
             <div className="font-mono text-xs text-[#D97706] mt-1 mb-4">
-              UN SDGs & Practical Prototyping
+              (Formerly Innovation Monopoly) • UN SDGs & Wheel of Chaos
             </div>
             <ul className="space-y-2 text-xs font-mono text-[#F4F1EA]/90 pt-4 border-t border-[#EA580C]/30">
               <li className="flex items-center gap-2">
                 <span className="text-[#48A842]">✓</span> <strong>Overall Winner</strong> & Runner-up
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#EA580C]">★</span> <strong>Best Collaborator Award</strong> (R2 & R3)
+                <span className="text-[#EA580C]">★</span> <strong>Best Collaborator Award</strong> (Bazaar Trades)
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#48A842]">✓</span> Direct IUCEE Global Incubation Grant
+                <span className="text-[#48A842]">✓</span> <strong>Best Ad Skit Pitch</strong> (Round 3 Commercial)
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#48A842]">✓</span> Maker Hardware Prototyping Toolkits
+                <span className="text-[#48A842]">✓</span> Direct IUCEE Global Incubation Grant & Toolkits
               </li>
             </ul>
           </div>
 
           {/* Card 2: The Final Word */}
-          <div className="diorama-card !p-8 !bg-[#14161B]/75 backdrop-blur-md border border-[#D97706]/50 shadow-[6px_6px_0px_#0D0E11]">
+          <div className="diorama-card !p-8 !bg-[#14161B]/75 backdrop-blur-md border border-[#D97706]/50 shadow-[6px_6px_0px_#0D0E11] relative">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#D97706]/20 border border-[#D97706]/50 text-[#D97706] font-mono text-[10px] font-bold">
+              VENUE: F04 / G04
+            </div>
             <Award className="w-10 h-10 text-[#D97706] mb-4" />
             <h3 className="font-serif font-black text-xl text-[#F4F1EA]">
               The Final Word
             </h3>
             <div className="font-mono text-xs text-[#D97706] mt-1 mb-4">
-              Solo Rhetoric, Debate & Improvisation
+              Solo Rhetoric, Debate & Crisis Improvisation
             </div>
             <ul className="space-y-2 text-xs font-mono text-[#A1A1AA] pt-4 border-t border-[#27272A]">
               <li>✓ <strong>Overall Winner & Runner-up</strong></li>
               <li>✓ <strong>Best Speaker</strong> (Round 1 Elocution)</li>
               <li>✓ <strong>Best Debater</strong> (Round 2 Cross-Exam)</li>
-              <li>✓ <strong>Most Creative Response</strong> (Round 3 Improv)</li>
-              <li>✓ Citation of Distinguished Rhetoric</li>
+              <li>✓ <strong>Most Creative Crisis Response</strong> (Round 3 Improv)</li>
+              <li>✓ Citation of Distinguished Rhetoric & Trophies</li>
             </ul>
           </div>
 
-          {/* Card 3: SimCrash */}
-          <div className="diorama-card !p-8 !bg-[#14161B]/75 backdrop-blur-md border border-[#48A842]/50 shadow-[6px_6px_0px_#0D0E11]">
+          {/* Card 3: SIM-CRASH */}
+          <div className="diorama-card !p-8 !bg-[#14161B]/75 backdrop-blur-md border border-[#48A842]/50 shadow-[6px_6px_0px_#0D0E11] relative">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#48A842]/20 border border-[#48A842]/50 text-[#48A842] font-mono text-[10px] font-bold">
+              VENUE: F09
+            </div>
             <Award className="w-10 h-10 text-[#48A842] mb-4" />
             <h3 className="font-serif font-black text-xl text-[#F4F1EA]">
-              SimCrash
+              SIM-CRASH
             </h3>
             <div className="font-mono text-xs text-[#48A842] mt-1 mb-4">
-              Automated Safety & Crash Resilience
+              Interdisciplinary Safety State-Machine Hackathon
             </div>
             <ul className="space-y-2 text-xs font-mono text-[#A1A1AA] pt-4 border-t border-[#27272A]">
               <li>✓ <strong>Overall Winner & Runner-up</strong></li>
@@ -294,11 +305,31 @@ export default function MasterSchedule() {
             Claim Your Spot
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-[#A1A1AA]">
-            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026.
+            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026. Target turnout: {festMeta.turnout.totalTarget} ({festMeta.turnout.external} + {festMeta.turnout.internal}).
           </p>
 
+          {/* Official Fee Structure Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 mb-2">
+            {festMeta.registrationFees.map((tier) => (
+              <div
+                key={tier.category}
+                className="p-3 rounded-xl bg-[#0D0E11]/70 border border-[#27272A] hover:border-[#EA580C]/40 transition-colors"
+              >
+                <div className="font-mono text-lg font-black text-[#EA580C]">
+                  {tier.fee}
+                </div>
+                <div className="text-[11px] font-semibold text-[#F4F1EA] mt-0.5 leading-snug">
+                  {tier.category}
+                </div>
+                <div className="text-[10px] text-[#A1A1AA] mt-1 font-mono">
+                  {tier.note}
+                </div>
+              </div>
+            ))}
+          </div>
+
           {!registered ? (
-            <form onSubmit={handleRegisterSubmit} className="mt-8 space-y-4">
+            <form onSubmit={handleRegisterSubmit} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-mono uppercase text-[#F4F1EA] mb-1.5">
@@ -329,25 +360,43 @@ export default function MasterSchedule() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-mono uppercase text-[#F4F1EA] mb-1.5">
-                  Select Flagship Track
-                </label>
-                <select
-                  value={chosenTrack}
-                  onChange={(e) => setChosenTrack(e.target.value)}
-                  className="w-full px-4 py-3 rounded-lg bg-[#0D0E11]/70 border border-[#27272A] text-[#F4F1EA] text-sm focus:outline-none focus:border-[#EA580C]"
-                >
-                  <option value="innovation-monopoly">
-                    Innovation Monopoly (4–5 Makers • UN SDG Innovation Board)
-                  </option>
-                  <option value="final-word">
-                    The Final Word (Solo • Elocution, Debate & Improvised Final)
-                  </option>
-                  <option value="simcrash">
-                    SimCrash (3–5 Engineers • Automated Safety State-Machine Hackathon)
-                  </option>
-                </select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-mono uppercase text-[#F4F1EA] mb-1.5">
+                    Delegate Fee Tier
+                  </label>
+                  <select
+                    value={chosenTier}
+                    onChange={(e) => setChosenTier(e.target.value)}
+                    className="w-full px-4 py-3 rounded-lg bg-[#0D0E11]/70 border border-[#27272A] text-[#F4F1EA] text-sm focus:outline-none focus:border-[#EA580C]"
+                  >
+                    <option value="external">External Delegate (₹800 — Kits + Dining)</option>
+                    <option value="internal-lunch">Internal HITAM (₹400 — With Lunch)</option>
+                    <option value="internal-nolunch">Internal HITAM (₹300 — Without Lunch)</option>
+                    <option value="oc">Organizing Committee (₹200)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono uppercase text-[#F4F1EA] mb-1.5">
+                    Select Flagship Track
+                  </label>
+                  <select
+                    value={chosenTrack}
+                    onChange={(e) => setChosenTrack(e.target.value)}
+                    className="w-full px-4 py-3 rounded-lg bg-[#0D0E11]/70 border border-[#27272A] text-[#F4F1EA] text-sm focus:outline-none focus:border-[#EA580C]"
+                  >
+                    <option value="innoquest">
+                      InnoQuest (Teams of 3–4 • AB Ground 6m×6m Canvas)
+                    </option>
+                    <option value="final-word">
+                      The Final Word (Solo • F04/G04 Elocution & Debate)
+                    </option>
+                    <option value="simcrash">
+                      SIM-CRASH (Teams of 3–5 • F09 Interdisciplinary Lab)
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <button
@@ -371,11 +420,14 @@ export default function MasterSchedule() {
               <p className="text-sm text-[#A1A1AA] mt-1">
                 Allocated to <strong className="text-[#EA580C]">{teamName}</strong> ({leadEmail})
               </p>
+              <div className="mt-2 text-xs font-mono text-[#D97706]">
+                Track: {chosenTrack.toUpperCase()} • Tier: {chosenTier.toUpperCase()}
+              </div>
               <div className="mt-4 inline-block font-mono text-sm px-4 py-1.5 rounded-lg bg-[#27272A] text-[#D97706] border border-[#C2410C]/40 shadow-[3px_3px_0px_#0D0E11]">
                 OFFICIAL CREDENTIAL: {credentialId}
               </div>
               <p className="text-xs text-[#A1A1AA] mt-3">
-                Confirmation packet sent to your inbox. Your place under the overhead filament is secured for 18–19 December 2026.
+                Confirmation packet sent to your inbox. Your place at HITAM Green Campus is secured for 18–19 December 2026.
               </p>
             </motion.div>
           )}

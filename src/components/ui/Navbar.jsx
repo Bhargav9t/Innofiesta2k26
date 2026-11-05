@@ -16,11 +16,11 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { label: 'Monopoly', href: '#monopoly', chapterIdx: 1 },
-    { label: 'Final Word', href: '#final-word', chapterIdx: 2 },
-    { label: 'SimCrash', href: '#simcrash', chapterIdx: 3 },
+    { label: 'InnoQuest', href: '#innoquest', chapterIdx: 1 },
+    { label: 'The Final Word', href: '#final-word', chapterIdx: 2 },
+    { label: 'SIM-CRASH', href: '#simcrash', chapterIdx: 3 },
     { label: 'Schedule', href: '#schedule', chapterIdx: 4 },
-    { label: 'Prizes', href: '#schedule', chapterIdx: 4 },
+    { label: 'Prizes', href: '#prizes', chapterIdx: 4 },
   ];
 
   if (!isCameraSettled) return null;

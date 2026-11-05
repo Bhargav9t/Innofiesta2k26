@@ -1,14 +1,14 @@
 /**
- * INNOFIESTA 2026 Official Dataset
+ * INNOFIESTA 2026 Official Dataset (Master Event Playbook V2)
  * 
  * Host: IUCEE-EWB HITAM Student Chapter
  * Dates: 18–19 December 2026
  * Tagline: "Where Ideas Get Real."
- * Core Policy: Non-elimination across all three flagship tracks — every registered participant/team competes in all rounds.
+ * Core Policy: 100% Non-elimination across all three flagship tracks — every registered participant/team competes in all rounds.
  */
 
 // -----------------------------------------------------------------------------
-// 1. FESTIVAL METADATA
+// 1. FESTIVAL METADATA & FINANCIAL STRUCTURE
 // -----------------------------------------------------------------------------
 export const festMeta = {
   title: "INNOFIESTA 2026",
@@ -20,7 +20,7 @@ export const festMeta = {
   endDate: "2026-12-19T18:30:00+05:30",
   venue: {
     college: "Hyderabad Institute of Technology and Management (HITAM)",
-    campus: "Green & Sustainable Campus",
+    campus: "Green & Sustainable Campus (India's First LEED/IGBC Gold Certified)",
     location: "Medchal, Hyderabad, Telangana 501401",
     mapLink: "https://maps.google.com/?q=HITAM+Hyderabad",
   },
@@ -29,11 +29,26 @@ export const festMeta = {
     parentChapterUrl: "https://iucee.hitam.org",
     email: "iucee-ewb@hitam.org",
     studentLeads: [
-      { name: "Student Chapter Lead", role: "Convenor", contact: "+91 98765 43210" },
-      { name: "Technical & Hackathon Lead", role: "Track Coordinator", contact: "+91 98765 43211" }
+      { name: "Student Chapter Lead", role: "Convenor", contact: "+91 94401 23456" },
+      { name: "Technical & Hackathon Lead", role: "Track Coordinator", contact: "+91 94401 23457" }
     ],
   },
-  policy: "Non-elimination across all three flagship tracks — every registered participant/team competes in all rounds.",
+  turnout: {
+    external: "100 External Participants",
+    internal: "200+ Internal HITAM Participants",
+    totalTarget: "300+ Total Innovators",
+  },
+  registrationFees: [
+    { category: "Organizing Committee Members", fee: "₹200", note: "Internal Chapter Rate" },
+    { category: "Internal HITAM Participants (Without Lunch)", fee: "₹300", note: "Access to all rounds & kits" },
+    { category: "Internal HITAM Participants (With Lunch)", fee: "₹400", note: "Includes organic dining & snacks" },
+    { category: "External Participants", fee: "₹800", note: "Includes kits, dining & accommodation confirmation in progress" },
+  ],
+  prizePool: {
+    allocatedBaseCashPool: "Up to ₹60,000",
+    posterTargetDisplay: "Up to ₹1,00,000 (1 Lakh)",
+  },
+  policy: "100% Non-elimination across all three flagship tracks — every registered participant and team competes in all 3 rounds.",
   coreValues: [
     "UN Sustainable Development Goals (SDGs)",
     "Hands-on Engineering & Systems Thinking",
@@ -45,99 +60,85 @@ export const festMeta = {
     tracks: 3,
     expectedParticipants: "300+",
     colleges: "25+",
-    awardsCashPool: "₹50,000+ & Incubation Grants",
+    awardsCashPool: "Up to ₹1,00,000 (1 Lakh)",
+    baseCashPool: "₹60,000 Base",
     roundsPerTrack: 3,
-    eliminationRate: "0% (Full Non-Elimination)"
+    eliminationRate: "0% (100% Non-Elimination)"
   }
 };
 
 // -----------------------------------------------------------------------------
-// 2. FLAGSHIP TRACK 1: INNOVATION MONOPOLY
+// 2. FLAGSHIP TRACK 1: INNOQUEST (Formerly Innovation Monopoly)
 // -----------------------------------------------------------------------------
-export const innovationMonopolyData = {
-  id: "innovation-monopoly",
-  name: "Innovation Monopoly",
-  tagline: "Research → Acquire → Collaborate → Build",
-  category: "Innovation & Systems Thinking",
-  theme: "UN SDGs & Circular Engineering",
-  badge: "Flagship Board Experience",
+export const innoQuestData = {
+  id: "innoquest",
+  legacyId: "innovation-monopoly",
+  name: "InnoQuest",
+  formerName: "Innovation Monopoly",
+  tagline: "Strategy, Product Refinement & Ideathon",
+  category: "Strategy & Rapid Ideation",
+  theme: "UN SDGs, Real-World Stakeholders & Wheel of Chaos",
+  badge: "AB Ground 6m×6m Canvas",
+  venue: "AB Ground (6m x 6m Floor Canvas)",
   color: "#EA580C",
   accentColor: "#C2410C",
-  format: "Research → Acquire → Collaborate → Build (Innovation)",
+  format: "Stakeholder Draft → Dual-Constraint Sprint → Live Commercial Ad",
   overview:
-    "A Monopoly-style board game in which engineering teams turn a real-world problem — each mapped to a UN Sustainable Development Goal (SDG) — into a practical solution. Teams roll the dice, move across the board, earn engineering resources by completing challenges, collaborate with other teams, and then build and present their solution. Money, auctions and trading are replaced by problem-solving, collaboration and innovation, in line with IUCEE-EWB principles.",
+    "A high-energy innovation sprint at AB Ground played on a 6m x 6m floor canvas with a central spinning Wheel of Chaos. Teams of 3–4 members navigate a 10-square UN SDG draft canvas, face compounding real-world constraints, and deliver an ad pitch showcase with zero eliminations.",
   objectives: [
-    "Build engineering reasoning, problem-solving and user-centred thinking.",
-    "Encourage purposeful collaboration and multidisciplinary learning between teams.",
-    "Reward testing, improvement and reflection, not just speed or board position.",
-    "Connect resources a team earns directly to the solution it builds and presents.",
-    "Encourage solutions aligned with the UN Sustainable Development Goals (SDGs) and real community impact."
+    "Solve real-world human pain points anchored in 10 United Nations SDGs.",
+    "Rapidly re-engineer architectural blueprints when hit by the physical Wheel of Chaos.",
+    "Form tactical Bazaar collaborations with peer teams under strict time limits.",
+    "Deliver a live 60-90 second creative product commercial skit to convince judges.",
+    "Defend physical Project Passports and technical feasibility during direct jury cross-examination."
   ],
   teamFormat: {
-    totalTeams: 6,
-    teamSize: "4–5 participants per team",
-    policy: "Non-elimination. Each team keeps its original SDG-mapped problem statement throughout.",
-    scoringNote: "No virtual money or purchasing; board position carries 0 points. Evaluation is strictly driven by engineering quality, collaboration, and solution feasibility."
+    teamSize: "Teams of 3–4 (Max 4)",
+    policy: "100% Non-Elimination. All teams compete across Round 1, Round 2, and Round 3.",
+    scoringNote: "Evaluation is strictly driven by stakeholder problem depth, compounding constraint adaptation, live skit creativity, and technical architecture defense."
   },
-  boardResources: [
+  rounds: [
     {
-      name: "Design",
-      description: "Templates, UI/UX sketches, physical form factors, ergonomics, and modular blueprints.",
-      icon: "Compass"
-    },
-    {
-      name: "Technology",
-      description: "Microcontroller / edge sensor selection, circuit schematics, motor specs, and cloud architecture.",
-      icon: "Cpu"
-    },
-    {
-      name: "Prototyping",
-      description: "Crafting cardstock, clay, fasteners, breadboards, 3D printing vouchers, and rapid mock-up components.",
-      icon: "Hammer"
-    },
-    {
-      name: "Testing",
-      description: "Stress scenarios, environmental chamber criteria, sensor calibration targets, and validation benchmarks.",
-      icon: "ShieldAlert"
-    },
-    {
-      name: "Community Insight",
-      description: "Field surveys, stakeholder persona cards, rural constraints, accessibility requirements, and cost ceilings.",
-      icon: "Users"
-    }
-  ],
-  stages: [
-    {
-      stage: "Pre-Board",
-      title: "Research & Discover",
-      duration: "15–20 mins",
-      deliverable: "Research Passport",
+      roundNumber: 1,
+      name: "The Stakeholder Draft & Research Blueprint",
+      timing: "Day 1 Morning",
+      duration: "Morning Session",
+      points: 20,
       description:
-        "Teams deep-dive into their assigned SDG challenge. They prepare a structured Research Passport summarising core field insights, key beneficiary pain points, technical constraints, and measurable SDG alignment."
+        "Team leaders step onto the 6m x 6m floor grid and roll jumbo foam dice to land on 1 of 10 UN SDG Problem Statement squares. Game Masters assign a specific Stakeholder Card detailing a real-world scenario (Stakeholder A or B). Teams return to their table to research and complete Section 1 of their Project Passport: defining core stakeholder pain points, technical solution concept, and verified real-world case study/data proof.",
+      deliverable: "Project Passport Section 1 (Pain Points, Concept, Verified Case Proof)",
+      rubric: [
+        "Stakeholder Pain Point Depth & Needs Assessment (10 Pts)",
+        "Empirical Evidence & Real-World Case Validation (10 Pts)"
+      ]
     },
     {
-      stage: "Round 1",
-      title: "Acquire & Strategise",
-      duration: "25 mins",
-      deliverable: "Resource Portfolio",
+      roundNumber: 2,
+      name: "Dual-Constraint Chaos Sprint",
+      timing: "Day 1 Afternoon (1 Constraint Per Hour)",
+      duration: "Afternoon Session",
+      points: 40,
       description:
-        "Roll dice and navigate the physical diorama board. Landing on board tiles activates engineering micro-challenges (calculating power budgets, sketching sensor interfaces, answering technical trivia) to unlock vital Design, Technology, Prototyping, Testing, and Community Insight resource cards."
+        "Hour 1 (Spin #1): Leaders spin the physical Wheel of Chaos to receive Constraint #1. Teams re-engineer their architecture with mentors. Hour 2 (Spin #2): Leaders spin a second time to receive Constraint #2. Teams must adapt their system to survive BOTH constraints simultaneously while engaging in 90-second Bazaar speed trades and mentor defense checks.",
+      deliverable: "Dual-Constraint Architecture Pivot + 90-Sec Bazaar Trades",
+      rubric: [
+        "Wheel of Chaos Constraint #1 Adaptation Logic & Pivot (20 Pts)",
+        "Wheel of Chaos Constraint #2 Compounding Integration & Bazaar Trade Synergy (20 Pts)"
+      ]
     },
     {
-      stage: "Round 2",
-      title: "Connect & Collaborate",
-      duration: "25–30 mins",
-      deliverable: "Collaboration Pact & Shared Architecture",
+      roundNumber: 3,
+      name: "Live Advertisement & Jury Showcase",
+      timing: "Day 2 Morning",
+      duration: "Morning Session",
+      points: 40,
       description:
-        "Teams land on cross-track junction hubs. Instead of competitive trading, teams negotiate resource pooling and solve joint engineering challenges (e.g. sharing a high-capacity solar inverter between an irrigation team and a cold-storage team). Mentors provide real-time architectural reviews."
-    },
-    {
-      stage: "Round 3",
-      title: "Build & Innovate",
-      duration: "30–35 mins",
-      deliverable: "Functional Mockup Prototype & 5-Min Pitch",
-      description:
-        "Convert collected resources into a tangible physical or digital prototype. The diorama soundstage injects surprise real-world constraints (e.g. supply chain shortage or monsoon rain test). Concludes with a 5-minute pitch to the jury panel."
+        "Part 1 (60-90 Sec Live Commercial/Skit): Teams act out a creative product ad demonstrating their stakeholder problem and how their product solves it despite both Chaos Wheel constraints. Part 2 (4.5 Min Direct Jury Q&A): Judges evaluate the physical Project Passport, verified case study proof, and technical architecture defense.",
+      deliverable: "60-90s Live Ad Commercial / Skit + 4.5m Jury Defense",
+      rubric: [
+        "Live Product Commercial / Skit Creativity, Narrative & Value Prop (20 Pts)",
+        "Direct Jury Q&A, Technical Architecture & Passport Defense (20 Pts)"
+      ]
     }
   ],
   sdgProblemStatements: [
@@ -145,106 +146,263 @@ export const innovationMonopolyData = {
       id: "sdg-2",
       sdgNumber: 2,
       sdgName: "Zero Hunger",
-      title: "Low-Cost Smart Irrigation for Smallholder Farms",
-      targetProblem:
-        "Marginal farmers in semi-arid zones suffer crop loss due to erratic groundwater supply, manual over-irrigation, and expensive proprietary automated valves.",
-      challengePrompt:
-        "Design a solar-assisted soil moisture and drip controller costing under ₹2,000 ($25) that operates without internet connectivity and communicates via audible tones or SMS."
+      title: "Smart Agriculture & Post-Harvest Transit",
+      stakeholderA: {
+        role: "Dryland Farmer",
+        name: "Ramesh",
+        scenario: "Cotton farmer in Telangana facing crop failure from unpredictable rainfall, ground-water depletion, and inaccessible soil testing labs."
+      },
+      stakeholderB: {
+        role: "Perishable Produce Vendor",
+        name: "Sita",
+        scenario: "Micro-vendor losing up to 30% of harvested vegetables to heat rot during a bumpy 40 km un-refrigerated market transit."
+      }
+    },
+    {
+      id: "sdg-3",
+      sdgNumber: 3,
+      sdgName: "Good Health & Well-being",
+      title: "Rural Healthcare & Cold-Chain Diagnostics",
+      stakeholderA: {
+        role: "ASHA Health Worker",
+        name: "Anitha",
+        scenario: "Covers 5 remote villages on foot where vaccines and biological reagents spoil during daily 6-hour rural health center power outages."
+      },
+      stakeholderB: {
+        role: "Elderly Rural Patient",
+        name: "Subbarao",
+        scenario: "Chronic diabetic paying half his monthly income for private transport just to get blood glucose and vital signs checked at a district hospital."
+      }
+    },
+    {
+      id: "sdg-4",
+      sdgNumber: 4,
+      sdgName: "Quality Education",
+      title: "Digital Divide & Tactile STEM Learning",
+      stakeholderA: {
+        role: "Government School Headmaster",
+        name: "Headmaster Suresh",
+        scenario: "Manages 120 rural students with a classroom of donated desktop PCs sitting idle due to un-powered computer labs and zero offline materials."
+      },
+      stakeholderB: {
+        role: "Visually Impaired Student",
+        name: "Kavya",
+        scenario: "A 7th-grade student unable to perform practical STEM experiments or read science diagrams without expensive proprietary braille hardware."
+      }
     },
     {
       id: "sdg-6",
       sdgNumber: 6,
       sdgName: "Clean Water & Sanitation",
-      title: "Affordable Water-Quality Monitoring & Purification for Rural Communities",
-      targetProblem:
-        "Borewells in rural communities frequently suffer undetected fluoride, arsenic, and bacterial contamination, while standard lab tests take weeks to report back.",
-      challengePrompt:
-        "Develop an offline, decentralized test cell that indicates potable versus contaminated status in real-time, coupled with a gravity-fed bio-sand and activated charcoal filtration stage."
-    },
-    {
-      id: "sdg-12",
-      sdgNumber: 12,
-      sdgName: "Responsible Consumption & Production",
-      title: "Reducing Food Wastage in Institutional & College Canteens",
-      targetProblem:
-        "College cafeterias prepare bulk meals resulting in 25–40% unconsumed food daily, lacking predictive student demand data and localized redistribution pipelines.",
-      challengePrompt:
-        "Design a tactile scale station and smart pantry management workflow that logs plate waste patterns, predicts next-day meal production volumes, and coordinates zero-waste biogas composting."
-    },
-    {
-      id: "sdg-3",
-      sdgNumber: 3,
-      sdgName: "Good Health & Well-Being",
-      title: "Low-Cost Remote Health Monitoring for Under-Served Areas",
-      targetProblem:
-        "Primary health centers in tribal and remote villages lack specialized diagnostic doctors for cardiovascular and respiratory vital tracking.",
-      challengePrompt:
-        "Construct a battery-operated, ruggedized triage hub capturing ECG, pulse oximetry, and respiratory telemetry that encodes diagnostic packets for transmission over low-bandwidth 2G cellular or LoRa networks."
+      title: "Community Water Testing & Sanitation Loops",
+      stakeholderA: {
+        role: "Village Panchayat Leader",
+        name: "Laxmi",
+        scenario: "Struggling with fluorosis, arsenic, and biological contamination across 8 public borewells taking 3 weeks for municipal lab test results."
+      },
+      stakeholderB: {
+        role: "School Sanitation Supervisor",
+        name: "Rajesh",
+        scenario: "Managing school restrooms that become unusable within hours of water tank depletion due to leaking valves and zero telemetry."
+      }
     },
     {
       id: "sdg-7",
       sdgNumber: 7,
       sdgName: "Affordable & Clean Energy",
-      title: "Affordable Off-Grid Solar Energy for Homes & Small Businesses",
-      targetProblem:
-        "Informal micro-enterprises (roadside vendors, artisan weavers) face unpredictable rolling blackouts, forcing reliance on toxic kerosene lamps and lead-acid batteries.",
-      challengePrompt:
-        "Engineer a modular pay-as-you-go micro-solar generator featuring smart load shedding, USB-C fast charging, and high-efficiency lithium iron phosphate (LiFePO4) safety management."
+      title: "Off-Grid Power & Micro-Generation",
+      stakeholderA: {
+        role: "Night Street Food Vendor",
+        name: "Prakash",
+        scenario: "Spends 40% of his evening operating profits on petrol for a noisy, toxic portable generator just to light his food cart."
+      },
+      stakeholderB: {
+        role: "Weaving Household Artisan",
+        name: "Meena",
+        scenario: "Loses over half her evening handloom weaving output due to persistent village load-shedding and dim kerosene lamps."
+      }
     },
     {
-      id: "sdg-10",
-      sdgNumber: 10,
-      sdgName: "Reduced Inequalities",
-      title: "Assistive Solutions for People with Disabilities",
-      targetProblem:
-        "Public transport nodes and educational campuses lack tactile or acoustic indoor navigation for visually impaired or mobility-restricted students.",
-      challengePrompt:
-        "Design a wearable or cane-mountable sensory feedback device using ultrasonic haptic arrays and spatial audio beacons that safely guides individuals without smartphones."
+      id: "sdg-8",
+      sdgNumber: 8,
+      sdgName: "Decent Work & Economic Growth",
+      title: "Occupational Safety & Micro-Workshops",
+      stakeholderA: {
+        role: "Textile Workshop Worker",
+        name: "Kavitha",
+        scenario: "Suffers chronic respiratory illness from airborne cotton fibers in a low-ventilation manufacturing shed with zero air filtration."
+      },
+      stakeholderB: {
+        role: "Outdoor Construction Laborer",
+        name: "Ravi",
+        scenario: "Works manual 10-hour shifts during 43°C summer heatwaves with no real-time physiological heatstroke or hydration monitoring."
+      }
+    },
+    {
+      id: "sdg-9",
+      sdgNumber: 9,
+      sdgName: "Industry, Innovation & Infrastructure",
+      title: "Rural Supply Chains & Equipment Protection",
+      stakeholderA: {
+        role: "Dairy Farmer Collective",
+        name: "Venkat",
+        scenario: "Loses 20% of morning milk volume due to curdling during transit to regional processing hubs over unpaved roads."
+      },
+      stakeholderB: {
+        role: "Micro-Workshop Technician",
+        name: "Imran",
+        scenario: "Suffers frequent multi-day equipment downtime when grid voltage spikes burn out single-phase motor windings."
+      }
+    },
+    {
+      id: "sdg-12",
+      sdgNumber: 12,
+      sdgName: "Responsible Consumption & Production",
+      title: "Decentralized Waste & E-Waste Sorting",
+      stakeholderA: {
+        role: "Municipal Sanitation Supervisor",
+        name: "Ravi",
+        scenario: "Manages unsegregated mixed wet/dry waste causing frequent landfill spontaneous combustion fires and toxic smoke."
+      },
+      stakeholderB: {
+        role: "Informal E-Waste Recycler",
+        name: "Anand",
+        scenario: "Manually extracts discarded circuit boards and lithium batteries with acid baths and zero protective, low-cost separation tools."
+      }
+    },
+    {
+      id: "sdg-13",
+      sdgNumber: 13,
+      sdgName: "Climate Action",
+      title: "Disaster Early-Warning & Extreme Weather",
+      stakeholderA: {
+        role: "Coastal Artisan Fisherman",
+        name: "Narayana",
+        scenario: "Ventures out into coastal waters in small wooden craft with zero cyclone alert communication when cellular networks drop out."
+      },
+      stakeholderB: {
+        role: "Urban Basin Flood Resident",
+        name: "Sarita",
+        scenario: "Lives in a low-lying urban catchment basin where municipal flash-flood apps fail to alert residents before storm drains overflow."
+      }
+    },
+    {
+      id: "sdg-15",
+      sdgNumber: 15,
+      sdgName: "Life on Land",
+      title: "Forest Boundary Protection & Human-Wildlife Conflict",
+      stakeholderA: {
+        role: "Forest Perimeter Guard",
+        name: "Guard Rajesh",
+        scenario: "Patrols peripheral reserve boundaries on foot where illegal timber logging and tree felling occur without acoustic alert telemetry."
+      },
+      stakeholderB: {
+        role: "Fringe-Forest Farmer",
+        name: "Balram",
+        scenario: "Suffers complete seasonal crop destruction from nocturnal wild elephant raids when expensive solar-powered boundary fences fail."
+      }
+    }
+  ],
+  wheelOfChaosConstraints: [
+    {
+      number: 1,
+      title: "100% Offline / Zero-Cloud Architecture",
+      desc: "System logic, database queries, and inference must run 100% locally on-device without external APIs or cloud calls."
+    },
+    {
+      number: 2,
+      title: "Zero-Latency / Real-Time Processing (<50ms)",
+      desc: "The software must process inputs and render outputs under 50ms without lagging or crashing under heavy data loads."
+    },
+    {
+      number: 3,
+      title: "Ultra-Low Memory / Low-Compute Footprint (<512MB RAM)",
+      desc: "The solution must run on extreme low-spec hardware (<512MB RAM, minimal CPU utilization) without high-end cloud instances."
+    },
+    {
+      number: 4,
+      title: "Non-Literate / Iconic & Voice UI",
+      desc: "The user interface must contain zero written text—completely navigable through audio prompts, icons, and visual cues."
+    },
+    {
+      number: 5,
+      title: "Privacy-First / Zero PII Storage",
+      desc: "Software cannot persist any Personally Identifiable Information (PII)—all user data must be transient, anonymized, or encrypted end-to-end."
+    },
+    {
+      number: 6,
+      title: "API Disruption / Third-Party Outage",
+      desc: "The primary external API, SDK, or framework fails—the system must automatically trigger a graceful fallback or mock logic."
+    },
+    {
+      number: 7,
+      title: "Low-Bandwidth / Edge-Network Optimization (2G/EDGE)",
+      desc: "System must function seamlessly over high-latency, packet-loss-heavy 2G/EDGE networks (data packets compressed under 5KB)."
+    },
+    {
+      number: 8,
+      title: "Open-Source / Zero-License Dependency",
+      desc: "Solution cannot rely on paid proprietary APIs or software—all dependencies must be 100% open-source or self-hosted."
+    },
+    {
+      number: 9,
+      title: "Universal Accessibility (Screen Reader & High-Contrast)",
+      desc: "UI must comply with strict accessibility standards (100% screen-reader compatible, high-contrast, keyboard-only navigation)."
+    },
+    {
+      number: 10,
+      title: "Fault-Tolerant Data Input (Corrupted Payload Recovery)",
+      desc: "System receives malformed or missing data payloads—software must validate, sanitize, and recover without crashing or throwing unhandled exceptions."
     }
   ],
   judgingRubric: [
     {
-      criterion: "Problem & User Needs + SDG Relevance",
-      points: 15,
-      stageEvaluated: "Research Passport & Round 1",
-      description: "Clarity of target community context, depth of SDG alignment, and empathy with real end-user constraints."
-    },
-    {
-      criterion: "Engineering Reasoning & Feasibility",
-      points: 25,
-      stageEvaluated: "Round 3 Build & Pitch",
-      description: "Appropriateness of technology, power budget calculations, material selection, and cost realism."
-    },
-    {
-      criterion: "Innovation & Solution Quality",
-      points: 20,
-      stageEvaluated: "Round 3 Build",
-      description: "Originality of the conceptual approach, cleverness of physical/digital integration, and user-centric craftsmanship."
-    },
-    {
-      criterion: "Collaboration & Multidisciplinary Learning",
-      points: 20,
-      stageEvaluated: "Round 2 & Round 3",
-      description: "Demonstrated resource exchange, joint problem-solving, and willingness to share technical expertise with other teams."
-    },
-    {
-      criterion: "Testing & Improvement",
+      phase: "Round 1: Stakeholder Draft & Research (20 Pts)",
+      criterion: "Stakeholder Pain Point Depth & Needs Assessment",
       points: 10,
-      stageEvaluated: "Round 3 Testing Spaces",
-      description: "How gracefully the team adapted to surprise constraints, environmental stress tests, and iterative design fixes."
+      description: "Thoroughness of problem formulation, empathy with real user constraints, and clear root-cause identification."
     },
     {
-      criterion: "Communication & Reflection",
+      phase: "Round 1: Stakeholder Draft & Research (20 Pts)",
+      criterion: "Empirical Evidence & Real-World Case Validation",
       points: 10,
-      stageEvaluated: "Final Presentation",
-      description: "Parchment pitch clarity, team storytelling, honesty regarding limitations, and future roadmap vision."
+      description: "Documented real-world case studies, empirical data benchmarks, and quantitative proof in Project Passport."
+    },
+    {
+      phase: "Round 2: Dual-Constraint Chaos Sprint (40 Pts)",
+      criterion: "Wheel of Chaos Constraint #1 Adaptation Logic & Pivot",
+      points: 20,
+      description: "Architectural agility, speed of bottleneck mitigation, and technical feasibility of the first pivot."
+    },
+    {
+      phase: "Round 2: Dual-Constraint Chaos Sprint (40 Pts)",
+      criterion: "Wheel of Chaos Constraint #2 Compounding Integration & Bazaar Trade Synergy",
+      points: 20,
+      description: "Resilience in surviving both constraints simultaneously and resourceful resource-pooling in 90-second Bazaar speed trades."
+    },
+    {
+      phase: "Round 3: Final Showcase & Jury Defense (40 Pts)",
+      criterion: "Live Product Commercial / Skit Creativity, Narrative & Value Prop",
+      points: 20,
+      description: "Entertainment value, narrative engagement, and crystal-clear demonstration of the dual-constraint solution in 60-90 seconds."
+    },
+    {
+      phase: "Round 3: Final Showcase & Jury Defense (40 Pts)",
+      criterion: "Direct Jury Q&A, Technical Architecture & Passport Defense",
+      points: 20,
+      description: "Passport completeness, clarity during 4.5 minutes of sharp cross-examination, and architectural depth."
     }
   ],
   awards: [
     "Overall Winner & Runner-up",
-    "Best Collaborator (strongest purposeful collaboration across Rounds 2 & 3)"
+    "Best Chaos Wheel Adaptation Award",
+    "Best Bazaar Collaborator Award",
+    "Most Creative Commercial Skit"
   ]
 };
+
+// Backwards-compatible alias for existing components
+export const innovationMonopolyData = innoQuestData;
 
 // -----------------------------------------------------------------------------
 // 3. FLAGSHIP TRACK 2: THE FINAL WORD
@@ -253,606 +411,540 @@ export const finalWordData = {
   id: "final-word",
   name: "The Final Word",
   tagline: "Speak. Challenge. Create.",
-  category: "Communication & Rhetoric",
-  theme: "Persuasion, Critical Reasoning & Spontaneity",
-  badge: "Individual Flagship Arena",
+  category: "Public Speaking, Debate & Improvisation",
+  theme: "Persuasion, Critical Reasoning & Crisis Agility",
+  badge: "F04 / G04 Solo Arena",
+  venue: "F04 / G04",
   color: "#D97706",
   accentColor: "#EA580C",
-  format: "Speak → Debate → Create (Communication)",
+  format: "Your Take → The Other Side → The Unwritten",
   overview:
-    "A three-round individual communication event taking participants through a rising arc of difficulty — from a prepared speech, to a live solo debate, to a completely improvised final round.",
+    "A three-round individual communication challenge taking participants through a rising arc of difficulty: prepared elocution, solo defensive debate, and unscripted crisis improvisation. All registered participants compete across all three rounds without elimination.",
   objectives: [
-    "Develop structured rhetorical eloquence and compelling storytelling.",
+    "Develop structured rhetorical eloquence and compelling evidence-backed storytelling.",
     "Foster critical thinking under high-pressure debate cross-examination.",
-    "Master spontaneous narrative creation without prepared digital slides.",
+    "Master spontaneous narrative creation without prepared digital slides or notes.",
     "Champion ethical communication, active listening, and persuasive leadership."
   ],
   teamFormat: {
-    format: "Solo / Individual Competition",
-    policy: "Non-elimination. All speakers participate in Round 1, Round 2, and Round 3. Cumulative scores determine final podium standings."
+    format: "Solo / Individual Entry",
+    policy: "100% Non-elimination. All speakers participate in Round 1, Round 2, and Round 3. Cumulative scores determine final podium standings."
   },
   rounds: [
     {
       roundNumber: 1,
       name: "Your Take",
-      formatType: "Elocution / Prepared Speech",
+      formatType: "Prepared Elocution / Speech",
       points: 30,
       duration: "4–5 minutes per participant",
       description:
-        "A prepared speech delivered on an assigned societal, technological, or ethical topic. Participants are evaluated on thesis clarity, argumentative structure, cadence, vocal delivery, and original perspective."
+        "A prepared speech delivered on an assigned societal, technological, or ethical topic. No visual slides or PowerPoint allowed. Participants are evaluated on content depth, delivery modulation, and originality of perspective.",
+      topics: [
+        {
+          title: "Technology vs. Human Well-being",
+          desc: "Balancing rapid technological progress with job security, mental health, and human connection."
+        },
+        {
+          title: "Climate Action vs. Economic Growth",
+          desc: "Should developing nations prioritize immediate economic expansion or global environmental sustainability?"
+        },
+        {
+          title: "The Future of Higher Education",
+          desc: "Are traditional university degrees becoming obsolete in the modern skill-first global economy?"
+        }
+      ],
+      rubric: [
+        "Content Depth & Logical Structure (10 Pts)",
+        "Delivery, Modulation & Articulation (10 Pts)",
+        "Originality of Perspective (10 Pts)"
+      ]
     },
     {
       roundNumber: 2,
       name: "The Other Side",
-      formatType: "Solo Debate & Cross-Examination",
+      formatType: "Solo Debate & Rebuttal",
       points: 40,
-      duration: "3 min opening + 2 min rebuttal + 2 min judge cross-questioning",
+      duration: "5 mins (2m opening + 2m cross-ex + 1m summary)",
       description:
-        "Individually assigned FOR or AGAINST an assertive motion minutes prior to stage entry. Demands rapid synthesis, steel-manning opposing arguments, counter-rebuttal, and defending assertions under sharp jury cross-questioning."
+        "Individually assigned FOR or AGAINST a controversial motion 15 minutes prior to slot. Demands rapid synthesis, steel-manning opposing arguments, counter-rebuttal, and defending assertions under sharp jury cross-questioning.",
+      motions: [
+        {
+          title: "Social Media & Public Safety",
+          motion: "Digital platforms should be strictly regulated by governments to curb misinformation, even if it limits absolute free speech."
+        },
+        {
+          title: "Universal Basic Income",
+          motion: "Providing a guaranteed state income is necessary in an automated world vs. its strain on national economies and work ethic."
+        },
+        {
+          title: "AI in Public Governance",
+          motion: "Automated decision-making systems should replace human officials in public resource distribution to eliminate corruption."
+        }
+      ],
+      rubric: [
+        "Argument Construction & Evidence (10 Pts)",
+        "Rebuttal Sharpness & Logic (10 Pts)",
+        "Cross-Examination Handling (10 Pts)",
+        "Stage Presence & Composure Under Fire (10 Pts)"
+      ]
     },
     {
       roundNumber: 3,
       name: "The Unwritten",
-      formatType: "Improvised Creative Final",
+      formatType: "Improvised Crisis Response",
       points: 30,
       duration: "5 mins prep + 5 mins live delivery",
       description:
-        "Participants are handed a complex human situation or crisis scenario (not an academic topic). Delivered in any creative format: emergency radio broadcast, narrative monologue, grassroots manifesto, or investigative pitch. Strictly no PowerPoint, written notes, or internet access."
+        "Participants receive a high-stakes emergency scenario. Delivered in any creative format: emergency radio broadcast, narrative monologue, grassroots manifesto, or investigative press pitch. Strictly no PowerPoint, written notes, or internet access.",
+      scenarios: [
+        {
+          title: "Public Infrastructure Emergency",
+          role: "City Emergency Operations Lead",
+          brief: "A major power grid failure has blacked out public transit and hospitals during extreme weather. Deliver a live broadcast to reassure citizens and deploy recovery measures."
+        },
+        {
+          title: "Data Leak & Privacy Dilemma",
+          role: "PR Director of National Healthcare Network",
+          brief: "A security breach compromised millions of patient records. Defend your organization live before an aggressive press panel."
+        }
+      ],
+      rubric: [
+        "Adaptability & Crisis Strategy (10 Pts)",
+        "Presence of Mind & Quick Thinking (10 Pts)",
+        "Rhetorical Impact & Persuasiveness (10 Pts)"
+      ]
     }
   ],
   sampleDebateMotions: [
-    "Hiring people based on gender is justified when historical inequality exists.",
-    "If AI can perform a job better than a human, should society preserve the job?",
-    "Should a university degree matter less than demonstrated skills?",
-    "Has the conversation about gender equality become too focused on women and not enough on men?"
+    "Digital platforms should be strictly regulated by governments to curb misinformation, even if it limits absolute free speech.",
+    "Providing a guaranteed state income is necessary in an automated world vs. its strain on national economies and work ethic.",
+    "Automated decision-making systems should replace human officials in public resource distribution to eliminate corruption.",
+    "Developing nations should prioritize economic growth before binding environmental commitments."
   ],
   judgingCriteria: {
     round1: [
-      "Depth of Research & Thesis Clarity (10 pts)",
-      "Vocal Projection, Pacing & Body Language (10 pts)",
-      "Emotional Resonance & Persuasive Impact (10 pts)"
+      "Content Depth & Logical Structure (10 Pts)",
+      "Delivery, Modulation & Articulation (10 Pts)",
+      "Originality of Perspective (10 Pts)"
     ],
     round2: [
-      "Strength of Initial Argumentation (15 pts)",
-      "Rebuttal Precision & Agility (15 pts)",
-      "Poise & Composure during Cross-Examination (10 pts)"
+      "Argument Construction & Evidence (10 Pts)",
+      "Rebuttal Sharpness & Logic (10 Pts)",
+      "Cross-Examination Handling (10 Pts)",
+      "Stage Presence & Composure Under Fire (10 Pts)"
     ],
     round3: [
-      "Imaginative Interpretation of Scenario (10 pts)",
-      "Structure & Narrative Cohesion without Notes (10 pts)",
-      "Unrehearsed Charisma & Conviction (10 pts)"
+      "Adaptability & Crisis Strategy (10 Pts)",
+      "Presence of Mind & Quick Thinking (10 Pts)",
+      "Rhetorical Impact & Persuasiveness (10 Pts)"
     ]
   },
   awards: [
-    "Best Speaker (Round 1)",
-    "Best Debater (Round 2)",
-    "Most Creative Response (Round 3)",
-    "Overall Winner & Runner-up"
+    "Best Speaker (Round 1 Elocution)",
+    "Best Debater (Round 2 Cross-Exam)",
+    "Most Creative Response (Round 3 Crisis Improv)",
+    "Overall Champion & Runner-up"
   ]
 };
 
 // -----------------------------------------------------------------------------
-// 4. FLAGSHIP TRACK 3: SIMCRASH
+// 4. FLAGSHIP TRACK 3: SIM-CRASH
 // -----------------------------------------------------------------------------
 export const simCrashData = {
   id: "simcrash",
-  name: "SimCrash",
+  name: "SIM-CRASH",
   tagline: "Design. Simulate. Survive.",
-  category: "Software & Systems Safety",
-  theme: "State Machines, Fault-Tolerance & Disaster Prevention",
-  badge: "Automated Safety Hackathon",
+  category: "Interdisciplinary Safety Engineering & Simulation",
+  theme: "Mech, EEE, ECE & CSE Hardware/Logic Systems",
+  badge: "F09 Engineering Bunker",
+  venue: "F09",
   color: "#48A842",
   accentColor: "#EA580C",
-  format: "Problem → Design → Simulate → Test → Demo (Innovation)",
+  format: "System Architecture → Hardware/Logic Integration → Live Crash Tests",
   overview:
-    "A simulation-based engineering hackathon where teams of 3–5 design and code decision logic and state-machine control for critical automated safety systems inside a virtual environment — without requiring physical hardware.",
+    "An interdisciplinary safety engineering and simulation competition hosted in F09 for teams of 3 to 4 members. Designed to integrate Mechanical (Mech), Electrical & Electronics (EEE/ECE), and Computer Science (CSE) streams covering physical mechanisms, power/sensor circuits, and control logic.",
   objectives: [
     "Master state-machine architectural design (FSM/HFSM) for mission-critical automation.",
-    "Prevent systemic race conditions, priority inversion, and deadlock in safety control.",
+    "Bridge Mechanical linkages (Mech), sensor/power electronics (EEE/ECE), and control algorithms (CSE).",
     "Build fail-safe degradation algorithms that keep humans safe during hardware failure.",
-    "Thrive under dynamic, unannounced edge-case crash testing injected by jury engineers."
+    "Thrive under dynamic, unannounced multi-variable crash testing injected by jury engineers."
   ],
   teamFormat: {
-    teamSize: "3–5 participants per team",
-    policy: "Non-elimination across all three rounds. All teams present system architecture, logic builds, and face live crash injection."
+    teamSize: "Teams of 3–4 (Max 4)",
+    streams: "Mechanical, EEE, ECE & CSE Streams",
+    policy: "100% Non-elimination across all three rounds. All teams present system architecture, logic builds, and face live crash injection."
   },
   rounds: [
     {
       roundNumber: 1,
-      name: "System Architecture & Design",
+      name: "System Architecture & Interdisciplinary Design",
       points: 25,
-      duration: "Round 1 Milestone",
-      focus: "Domain Selection, I/O Specification & FSM Topology",
+      duration: "Day 1 Morning",
+      focus: "Domain Selection, State-Machine Topology & I/O Pin Arrays",
       description:
-        "Teams select their mission-critical domain. They comprehensively define digital/analog input sensors, emergency triggers, output safety actuators, and document their hierarchical state-machine transition diagrams."
+        "Teams select their mission-critical domain. They comprehensively define state-machine logic diagrams, distributed input sensor arrays, emergency triggers, and output safety actuation maps across Mech, EEE, and CSE boundaries.",
+      rubric: [
+        "Architectural Clarity & State Completeness (15 Pts)",
+        "Interdisciplinary Pin & Sensor Array Mapping (10 Pts)"
+      ]
     },
     {
       roundNumber: 2,
-      name: "Logic Build & Simulation Setup",
+      name: "Hardware & Logic Integration Setup",
       points: 25,
-      duration: "Round 2 Milestone",
-      focus: "Virtual Simulation Code & Baseline Verification",
+      duration: "Day 1 Afternoon",
+      focus: "Virtual Microcontroller Code & Responsive Control Loops",
       description:
-        "Program decision logic in software simulators (Wokwi, Proteus, Tinkercad, Python SimPy, or Node-RED). Map incoming sensor states to deterministic actuator routines under normal operational loads."
+        "Teams code safety logic on virtual microcontrollers (Wokwi, Tinkercad, Proteus, or Python SimPy). Clean circuit wiring, pin economy, and non-blocking responsive control code mapped to deterministic actuator routines under normal operational loads.",
+      rubric: [
+        "Clean Circuit Wiring & Pin Economy (10 Pts)",
+        "Non-Blocking Responsive Control Code & I/O Loops (15 Pts)"
+      ]
     },
     {
       roundNumber: 3,
       name: "Live Stress-Testing & Crash Scenarios",
       points: 50,
-      duration: "Round 3 Spotlight",
-      focus: "Real-Time Disaster Injection & Fail-Safe Verification",
+      duration: "Day 2 Morning",
+      focus: "Judge-Injected Real-Time Disaster Scenarios & Fail-Safe Recovery",
       description:
-        "Judges inject unexpected multi-variable crash scenarios into running simulations (simultaneous physical hazards, disconnected sensor telemetry, sudden power glitches, erroneous user overrides).",
-      scoreBreakdown: {
-        hazardResilience: 20,
-        conflictingSensorsHandling: 15,
-        failSafeExecution: 15
-      }
+        "Evaluators inject live, unannounced crash scenarios into running simulations (simultaneous physical hazards, disconnected sensor telemetry, sudden power glitches, erroneous user overrides) to stress test deadlock recovery and fail-safe protocols.",
+      rubric: [
+        "System Fault Resilience & Anomaly Detection (20 Pts)",
+        "Handling Concurrent Sensor Failures (15 Pts)",
+        "Fail-Safe & Deadlock Recovery Execution (15 Pts)"
+      ]
     }
   ],
   problemStatements: [
     {
       id: "sim-1",
       number: 1,
-      title: "Smart Emergency Evacuation & Hazard Guidance System",
+      title: "Smart Emergency Evacuation System",
       domain: "High-Occupancy Infrastructure & Fire Safety",
+      disciplines: "ECE/CSE: Multi-zone Heat/Gas Sensing | Mech: Auto Exit Doors | EEE: Emergency Power",
       context:
-        "During multi-floor commercial fires or toxic gas leaks, static emergency exit signs often guide evacuees directly into smoke-filled corridors or bottleneck stairwells.",
-      sensors: [
-        "Distributed Optical Smoke & Ionization Detectors",
-        "MQ-7 Carbon Monoxide & Combustible Gas Sensors",
-        "Bi-directional Infrared Passenger Choke-Point Counters",
-        "Manual Glass-Break Call Points",
-        "Ceiling Thermal Array / Infrared Matrix Thermometers"
-      ],
-      actuators: [
-        "Addressable Dynamic Green/Red LED Floor Path Strips",
-        "Automated Fire Damper & Ventilation Fan Relays",
-        "Zonal Acoustic Siren & Voice-Synthesizer Annunciators",
-        "Electromagnetic Fire Door Hold-Open Magnet Releases"
-      ],
-      stateMachineStates: [
-        "IDLE_STANDBY_MONITORING",
-        "LOCALIZED_SMOKE_ALERT",
-        "DYNAMIC_REROUTE_ACTIVE",
-        "TOTAL_EVACUATION_LOCKDOWN",
-        "POST_HAZARD_PURGE_AND_RESET"
-      ],
+        "During multi-floor commercial fires or toxic gas leaks, static exit signs guide evacuees into smoke corridors. Interdisciplinary system coordinates multi-zone optical/gas sensing (ECE/CSE), automated mechanical exit door actuation (Mech), and emergency battery power routing (EEE).",
+      sensors: ["Optical Smoke Detectors", "MQ-7 Carbon Monoxide", "Infrared Passenger Counters", "Glass-Break Call Points", "Thermal Matrix Thermometers"],
+      actuators: ["Dynamic Green/Red Floor LED Paths", "Automated Fire Damper Relays", "Directional Voice Annunciators", "Fire Door Magnetic Releases"],
+      stateMachineStates: ["IDLE_MONITORING", "SMOKE_ALERT", "DYNAMIC_REROUTE", "EVACUATION_LOCKDOWN", "PURGE_AND_RESET"],
       crashChallenges: [
-        "Primary escape stairwell becomes blocked by thermal flare-up 30 seconds into evacuation.",
-        "Conflicting sensor data: Corridor A smoke detector reports clean air while temperature sensor exceeds 90°C.",
-        "Mains electrical blackout occurs simultaneously with 200 evacuees queuing at a magnetic escape door."
+        "Primary escape stairwell blocked by thermal flare-up 30s into evacuation.",
+        "Conflicting sensors: smoke clean while temperature exceeds 90°C.",
+        "Mains blackout occurs simultaneously with 200 evacuees queuing at door."
       ]
     },
     {
       id: "sim-2",
       number: 2,
-      title: "Intelligent Railway Level-Crossing Safety System",
+      title: "Intelligent Railway Level-Crossing Safety",
       domain: "Transportation & High-Speed Rail Interlocks",
+      disciplines: "ECE: Train Proximity IR | Mech: Dual-Servo Barriers | CSE/EEE: Signal Interlock Logic",
       context:
-        "Unmanned or poorly coordinated level crossings risk catastrophic collisions between high-speed express trains and stalled motor vehicles or pedestrians.",
-      sensors: [
-        "Dual Redundant Inductive Wheel Proximity Sensors (Up/Down tracks at 2 km)",
-        "Crossing Zone LiDAR & Millimeter-Wave Radar Obstacle Array",
-        "Manual Pedestrian Emergency Stop Push-Button",
-        "Boom Barrier Optical Position Beam Breaks & Limit Switches"
-      ],
-      actuators: [
-        "Heavy-Duty Stepper Boom Barrier Lower/Raise Servos",
-        "High-Intensity Flashing Red Dual-Lamp Strobe Matrix",
-        "High-Decibel Directional Acoustic Warning Horns",
-        "Automated Trackside Warning Beacon / Cab Signaling Interlock Transmitter"
-      ],
-      stateMachineStates: [
-        "CROSSING_OPEN_ROAD_CLEAR",
-        "INBOUND_TRAIN_DETECTED_WARNING",
-        "BARRIER_DESCENT_PROGRESS",
-        "CROSSING_SEALED_AND_LOCKED",
-        "OBSTACLE_TRAPPED_EMERGENCY_HALT",
-        "FAILSAFE_FREE_RELEASE"
-      ],
+        "Unmanned level crossings risk catastrophic collisions. Integrates train proximity IR sensing at 2 km (ECE), dual-servo barrier gate mechanics (Mech), and automated signal interlock logic (CSE/EEE).",
+      sensors: ["Dual Wheel Proximity Sensors", "Crossing Zone LiDAR/Radar", "Pedestrian E-Stop Button", "Boom Position Limit Switches"],
+      actuators: ["Stepper Boom Barrier Servos", "Flashing Red Strobe Matrix", "Directional Horns", "Cab Signaling Interlock"],
+      stateMachineStates: ["CROSSING_OPEN", "TRAIN_APPROACHING", "BARRIER_DESCENT", "CROSSING_SEALED", "EMERGENCY_HALT", "FAILSAFE_RELEASE"],
       crashChallenges: [
-        "A truck stalls inside the track zone when boom barriers have already descended to 50%.",
-        "One track sensor fails open-circuit while a high-speed express train is 30 seconds away.",
-        "Sudden AC grid collapse accompanied by a pedestrian trying to force the gate upward."
+        "Vehicle stalls inside track zone when boom barriers descend to 50%.",
+        "Track sensor fails open-circuit with express train 30 seconds away.",
+        "Sudden AC grid collapse accompanied by pedestrian forcing gate upward."
       ]
     },
     {
       id: "sim-3",
       number: 3,
-      title: "Smart Warehouse Accident Prevention System",
+      title: "Smart Warehouse AGV Safety System",
       domain: "Human-Robot Co-existence & AGV Logistics",
+      disciplines: "ECE: Ultrasonic/LiDAR Sensing | Mech: Emergency Braking | CSE/EEE: Motor Speed Logic",
       context:
-        "High-density automated logistics hubs see high-speed Autonomous Guided Vehicles (AGVs) operating in close proximity to human order pickers and multi-ton forklifts.",
-      sensors: [
-        "Ultra-Wideband (UWB) Worker Proximity Lanyard Transponders",
-        "AGV 360-degree Safety Time-of-Flight LiDAR Scanners",
-        "Rack Footing Piezoresistive Strain-Gauge Overload Sensors",
-        "Blind-Corner Overhead Optical Camera Trackers"
-      ],
-      actuators: [
-        "AGV Dynamic Regenerative Braking & Power Kill Solenoid",
-        "Acoustic Chime with Spoken Directional Safety Prompts",
-        "Projected Dynamic Lasers Painting Safety Exclusion Perimeters on Floor",
-        "High-Bay Pallet Shelf Automated Safety Catch Latches"
-      ],
-      stateMachineStates: [
-        "CLEAR_HIGH_EFFICIENCY_RUN",
-        "PROXIMITY_CAUTION_SPEED_REDUCTION",
-        "BLIND_JUNCTION_RIGHT_OF_WAY_ARBITRATION",
-        "EMERGENCY_STOP_BRAKE_ENGAGED",
-        "STRUCTURAL_VIBRATION_INTERLOCK"
-      ],
+        "High-density automated logistics hubs see high-speed AGVs operating alongside human workers. Integrates ultrasonic/LiDAR obstacle sensing (ECE), mechanical emergency braking & arrest linkages (Mech), and motor speed control logic (CSE/EEE).",
+      sensors: ["Worker UWB Lanyard Transponders", "AGV 360-degree LiDAR", "Rack Piezoresistive Strain Gauges", "Blind-Corner Trackers"],
+      actuators: ["Regenerative Brake Solenoid", "Acoustic Chimes with Voice Prompts", "Laser Dynamic Safety Floor Perimeter", "Pallet Shelf Catch Latches"],
+      stateMachineStates: ["HIGH_EFFICIENCY_RUN", "CAUTION_SPEED_REDUCTION", "JUNCTION_ARBITRATION", "EMERGENCY_STOP_BRAKE", "STRUCTURAL_INTERLOCK"],
       crashChallenges: [
-        "Worker drops UWB lanyard; LiDAR is blinded by specular reflection from shrink-wrapped pallets.",
-        "Two high-speed AGVs approach a blind four-way crossing with both communication channels congested.",
-        "A forklift clips a shelf support causing rapid tilt while an AGV travels directly underneath."
+        "Worker drops UWB lanyard; LiDAR blinded by specular reflection.",
+        "Two high-speed AGVs approach blind 4-way crossing with radio channels congested.",
+        "Forklift clips shelf support causing rapid tilt while AGV travels underneath."
       ]
     },
     {
       id: "sim-4",
       number: 4,
-      title: "Smart Public Transport Door Safety Controller",
+      title: "Public Transport Door Safety Controller",
       domain: "Metro Transit & Urban Mobility Systems",
+      disciplines: "Mech: Anti-Pinch Linkages | EEE: Current-Overload | CSE: Door Reversal Loops",
       context:
-        "Metro train passenger crushes and door dragging incidents occur when thin objects, clothing, or limbs get caught without tripping standard mechanical limit switches.",
-      sensors: [
-        "Full-Height Optical Infrared Multi-Beam Light Curtains",
-        "Brushless Door Motor Real-Time Current & Torque Feedback",
-        "Axle Tachometer & Wheel Pulse Vehicle Speed Transducers",
-        "Mechanical Passenger Emergency Egress Pull Handle",
-        "Platform Screen Door Interlock Alignment Sensors"
-      ],
-      actuators: [
-        "Pneumatic / Linear Actuator Bi-Parting Door Drives",
-        "Audible Chime Tone & Multilingual Warning Annunciators",
-        "Train Traction Motor Power Interlock Relays (No move unless all closed)",
-        "Cabin Operator Visual Status Diagnostic Matrix"
-      ],
-      stateMachineStates: [
-        "DOORS_LOCKED_TRACTION_PERMITTED",
-        "TRAIN_STATIONARY_ALIGNMENT_VERIFIED",
-        "DOORS_POWER_OPENING",
-        "DWELL_PASSENGER_EXCHANGE",
-        "DOORS_CLOSING_SAFETY_MONITORING",
-        "ANTI_PINCH_REVERSAL_RETRY",
-        "EMERGENCY_ISOLATION_OVERRIDE"
-      ],
+        "Metro passenger crushes occur when clothing or limbs get caught. Integrates anti-pinch mechanical linkages (Mech), current-overload sensing (EEE), and door reversal loop logic (CSE).",
+      sensors: ["Infrared Multi-Beam Curtains", "Door Motor Current Feedback", "Axle Tachometer Speed Transducers", "Mechanical Egress Pulls"],
+      actuators: ["Pneumatic Bi-Parting Door Drives", "Audible Chime Annunciators", "Train Traction Power Interlock", "Cabin Diagnostic Matrix"],
+      stateMachineStates: ["DOORS_LOCKED_TRACTION_PERMITTED", "STATIONARY_ALIGNMENT", "DOORS_OPENING", "DWELL_PASSENGERS", "DOORS_CLOSING", "ANTI_PINCH_RETRY", "EMERGENCY_ISOLATION"],
       crashChallenges: [
-        "A thin backpack strap is trapped in door seal: optical beams pass through, but motor torque spikes 12%.",
-        "Driver initiates train acceleration command while one intermediate carriage door reports an indeterminate latch sensor state.",
+        "Thin backpack strap trapped in seal: optical beams pass, but motor torque spikes 12%.",
+        "Driver initiates train acceleration command while one intermediate door reports indeterminate latch.",
         "Passenger activates emergency pull lever while train travels inside tunnel at 70 km/h."
       ]
     },
     {
       id: "sim-5",
       number: 5,
-      title: "Intelligent Cold-Storage Monitoring & Protection System",
+      title: "Intelligent Cold-Storage Protection System",
       domain: "Pharma Cryo-Logistics & Perishable Cold Chains",
+      disciplines: "Mech: Thermal Dynamics | EEE: Compressor Power Switching | CSE: Hysteresis Logging",
       context:
-        "Critical vaccines, biological enzymes, and perishables spoil irreversibly if cooling loops glitch or thermal excursions go unaddressed during power switchovers.",
-      sensors: [
-        "Class A Redundant PT100 Platinum RTD Temperature Probes",
-        "Capacitive Relative Humidity & Condensation Transmitters",
-        "Refrigerant Loop High/Low Pressure Transducers",
-        "Emergency Diesel Generator Fuel Gauge & Crank Battery Voltage",
-        "Insulated Vault Door Magnetic Reed Open Switches"
-      ],
-      actuators: [
-        "Dual Lead-Lag Refrigeration Compressor Solenoid Contactors",
-        "Variable Speed De-icing Defrost Heaters & Evaporator Fans",
-        "Automated Transfer Switch (ATS) to Auxiliary Diesel Genset",
-        "Encrypted Cloud & GSM SMS Telemetry Dialer",
-        "Motorized Thermal Air-Curtain Drop Baffles"
-      ],
-      stateMachineStates: [
-        "OPTIMAL_CRYO_EQUILIBRIUM",
-        "CYCLE_DEFROST_MANAGEMENT",
-        "THERMAL_EXCURSION_STAGE_1_WARNING",
-        "COMPRESSOR_FAILOVER_TO_BACKUP",
-        "AUXILIARY_GENSET_TAKEOVER",
-        "TOTAL_SEAL_EMERGENCY_LOCKDOWN"
-      ],
+        "Critical vaccines spoil if cooling loops glitch or thermal excursions occur. Integrates thermal dynamics monitoring (Mech), compressor power switching (EEE), and hysteresis logging logic (CSE).",
+      sensors: ["PT100 RTD Temperature Probes", "Capacitive Relative Humidity", "Refrigerant High/Low Pressure", "Diesel Generator Fuel/Crank", "Vault Door Reed Switches"],
+      actuators: ["Dual Lead-Lag Compressors", "Defrost Heaters & Fans", "Automated Transfer Switch (ATS)", "GSM SMS Dialer", "Motorized Air-Curtain Baffles"],
+      stateMachineStates: ["OPTIMAL_EQUILIBRIUM", "CYCLE_DEFROST", "THERMAL_WARNING", "COMPRESSOR_FAILOVER", "AUX_GENSET_TAKEOVER", "TOTAL_LOCKDOWN"],
       crashChallenges: [
-        "Primary compressor seized while secondary backup compressor experiences high head-pressure alarm.",
-        "Cold room door left open by warehouse loader for >8 minutes during 42°C summer heatwave.",
-        "AC power cut occurs and backup generator fails to crank on attempt 1 due to low starter voltage."
+        "Primary compressor seized while secondary backup compressor experiences high pressure alarm.",
+        "Cold room door left open by loader for >8 minutes during 42°C heatwave.",
+        "AC power cut occurs and backup generator fails to crank on attempt 1."
       ]
     },
     {
       id: "sim-6",
       number: 6,
-      title: "Smart Waste-Segregation & Collection System",
+      title: "Smart Waste-Segregation Station",
       domain: "Autonomous Municipal Processing & Clean Cities",
+      disciplines: "Mech: Diverter Servo Gating | ECE: Inductive/Optical Sensors | CSE: Sorting Algorithms",
       context:
-        "Automated recycling collection stations suffer frequent fires and hydraulic jams when non-conforming items (lithium batteries, pressurized aerosol cans) are fed into compactors.",
-      sensors: [
-        "Inductive Metal Proximity Detector Array",
-        "Capacitive Moisture Content Analyzer",
-        "Edge Vision Camera Running Lightweight Material Inference",
-        "Ultrasonic Compartment Level Sensors (Dry, Wet, Toxic)",
-        "Hydraulic Ram Multi-Point Safety Light Barrier"
-      ],
-      actuators: [
-        "Pneumatic Three-Way Diverter Chute Flaps",
-        "Heavy-Duty Hydraulic Compaction Ram Motor Relay",
-        "Electromagnetic Hopper Access Lockout Mechanism",
-        "High-Frequency Hopper Vibration De-clogger",
-        "Municipal Collection LoRa Telemetry Transmitter"
-      ],
-      stateMachineStates: [
-        "IDLE_WAITING_DEPOSIT",
-        "ITEM_ANALYSIS_AND_INFERENCE",
-        "CHUTE_ALIGNMENT_AND_ROUTING",
-        "FILL_CAPACITY_ASSESSMENT",
-        "HYDRAULIC_COMPACTION_CYCLE",
-        "FOREIGN_HAZARD_EJECTION",
-        "BIN_FULL_SEALED"
-      ],
+        "Recycling collection stations suffer hydraulic jams and fires when lithium batteries or aerosols are fed in. Integrates high-speed diverter servo gating (Mech), inductive/optical material sensing (ECE), and sorting algorithms (CSE).",
+      sensors: ["Inductive Metal Array", "Capacitive Moisture Sensor", "Edge Vision Camera", "Ultrasonic Compartment Levels", "Hydraulic Light Barrier"],
+      actuators: ["Pneumatic Diverter Flaps", "Hydraulic Compaction Motor", "Electromagnetic Lockout", "Hopper Vibration De-clogger", "LoRa Telemetry"],
+      stateMachineStates: ["IDLE_WAITING", "ITEM_INFERENCE", "CHUTE_ROUTING", "CAPACITY_ASSESSMENT", "COMPACTION_CYCLE", "HAZARD_EJECTION", "BIN_FULL"],
       crashChallenges: [
-        "Combustible lithium battery pack tossed into chute triggering sudden temperature & inductive spike.",
-        "Human worker attempts to clear jammed cardboard from compactor hopper while light barrier flickers.",
-        "Wet waste compartment reaches 100% capacity while diverter flap jams at 45-degree angle."
+        "Combustible lithium battery tossed into chute triggering sudden thermal & inductive spike.",
+        "Worker attempts to clear jammed cardboard while safety light barrier flickers.",
+        "Wet compartment reaches 100% capacity while diverter flap jams at 45 degrees."
       ]
     },
     {
       id: "sim-7",
       number: 7,
-      title: "Smart Hospital Patient Monitoring & Emergency Response System",
+      title: "Hospital Patient Safety & Motion Controller",
       domain: "Clinical Healthcare & Intensive Care Safety",
+      disciplines: "Mech: Bed Movement Constraints | ECE: Vital Boundary Telemetry | CSE: Alarm Escalation",
       context:
-        "In critical care wards, alarm fatigue causes fatal response delays when false sensor alerts are indistinguishable from genuine physiological cardiac/respiratory arrests.",
-      sensors: [
-        "Multi-Wavelength Continuous SpO2 Optical Plethysmograph",
-        "3-Lead Diagnostic ECG Rhythm & Impedance Sensor",
-        "Capnographic End-Tidal CO2 Respiration Transducer",
-        "Pneumatic Non-Invasive Blood Pressure (NIBP) Cuff",
-        "Bed-Occupancy Piezoelectric Mat & Nurse Call Cord"
-      ],
-      actuators: [
-        "Tiered Multitone Alert Sounder (Tier 1 Advisory / Tier 2 Serious / Tier 3 Code Blue)",
-        "Central Nurse Station Real-Time Telemetry Dashboard Sync",
-        "Digital Smart Infusion Pump Rate Throttle / Pause Command",
-        "Overhead Patient Room Zonal Strobe Lamp"
-      ],
-      stateMachineStates: [
-        "PHYSIOLOGICAL_BASELINE_STABLE",
-        "ARTIFACT_FILTERING_ANALYSIS",
-        "HEMODYNAMIC_DEVIATION_ADVISORY",
-        "CODE_BLUE_CRITICAL_ARREST",
-        "SENSOR_LEAD_DISCONNECT_FAULT"
-      ],
+        "Alarm fatigue causes fatal delays when false sensor alerts mask physiological cardiac arrests. Integrates mechanical bed movement constraints (Mech), vital sign boundary telemetry (ECE), and tiered alarm escalation matrix (CSE).",
+      sensors: ["Continuous SpO2 Plethysmograph", "3-Lead Diagnostic ECG", "End-Tidal CO2 Transducer", "NIBP Blood Pressure Cuff", "Piezoelectric Bed Mat"],
+      actuators: ["Tiered Multitone Alert Sounder", "Nurse Station Dashboard Sync", "Smart Infusion Pump Throttle", "Room Zonal Strobe"],
+      stateMachineStates: ["BASELINE_STABLE", "ARTIFACT_FILTERING", "HEMODYNAMIC_ADVISORY", "CODE_BLUE_ARREST", "LEAD_DISCONNECT_FAULT"],
       crashChallenges: [
-        "Pulse oximeter sensor cable disconnects: system must distinguish between artifact drop vs actual flatline.",
-        "Patient experiences sudden arrhythmia while automated intravenous drug pump is mid-infusion.",
-        "Hospital network switches crash: system must guarantee local audio-visual alert continuity with zero lag."
+        "Pulse oximeter cable disconnects: system must distinguish between artifact vs true flatline.",
+        "Patient experiences sudden arrhythmia while automated drug pump is mid-infusion.",
+        "Hospital network switches crash: system must guarantee local audio-visual alert continuity."
       ]
     },
     {
       id: "sim-8",
       number: 8,
-      title: "Smart Industrial Machine Protection & Fault Recovery System",
+      title: "Industrial Machine Protection System",
       domain: "High-Speed Manufacturing & Mechatronic Safety",
+      disciplines: "Mech: Vibration Analysis | EEE: High-Voltage Trip Relays | CSE: Fault-Code Logic",
       context:
-        "High-torque industrial computer numerical control (CNC) mills and robotic arms can destroy workpieces and maim operators if spindle bearing failure or perimeter breaches occur.",
-      sensors: [
-        "Tri-Axial High-Bandwidth Piezoelectric Vibration Accelerometers",
-        "Spindle Ceramic Bearing Type-K Thermocouple Probes",
-        "Dual-Channel Guard Perimeter Laser Safety Scanner",
-        "Hardwired Category-4 Emergency Stop (E-Stop) Pushbuttons",
-        "Hydraulic Workpiece Clamp Pressure Transducers"
-      ],
-      actuators: [
-        "Dynamic Regenerative Inverter Spindle Brake Controller",
-        "Hydraulic Fast-Dump Fluid Bleed Safety Valve",
-        "Heavy-Duty Triple-Pole Main Contactor Shunt Trip",
-        "Pneumatic Machine Tool Retract Cylinder",
-        "Tower Light Tri-Color Status Indicator Beacon"
-      ],
-      stateMachineStates: [
-        "SYSTEM_DE-ENERGIZED_SAFE",
-        "PERIMETER_ARMED_READY",
-        "SPINDLE_HIGH_RPM_ENGAGED",
-        "BEARING_VIBRATION_WARNING_THROTTLE",
-        "CONTROLLED_DECELERATION_INTERRUPT",
-        "CAT_4_HARDWARE_ESTOP_TRIPPED"
-      ],
+        "High-torque industrial CNC mills destroy workpieces and maim operators if bearing failure or perimeter breaches occur. Integrates mechanical vibration analysis (Mech), high-voltage trip relays (EEE), and automated fault-code logic (CSE).",
+      sensors: ["Tri-Axial Vibration Accelerometers", "Spindle Bearing Thermocouples", "Perimeter Laser Safety Scanner", "Category-4 E-Stop Buttons", "Hydraulic Clamp Pressure"],
+      actuators: ["Regenerative Spindle Brake", "Hydraulic Fluid Bleed Valve", "Main Contactor Shunt Trip", "Pneumatic Tool Retract Cylinder", "Tri-Color Status Tower Beacon"],
+      stateMachineStates: ["DE-ENERGIZED_SAFE", "PERIMETER_ARMED", "HIGH_RPM_ENGAGED", "BEARING_WARNING", "CONTROLLED_DECELERATION", "CAT4_ESTOP_TRIPPED"],
       crashChallenges: [
-        "Technician reaches into machine envelope while spindle is spinning at 15,000 RPM.",
-        "Hydraulic pressure to workpiece clamp suddenly drops 60% during a heavy milling pass.",
+        "Technician reaches into machine envelope while spindle spins at 15,000 RPM.",
+        "Hydraulic pressure to workpiece clamp suddenly drops 60% during heavy milling pass.",
         "Primary spindle brake controller fails open-circuit when hardware E-Stop is triggered."
       ]
     }
   ],
   awards: [
+    "Overall Winner & Runner-up",
     "Best System Architecture (Round 1)",
     "Best Simulation Build (Round 2)",
-    "Most Resilient System (Round 3 Crash Tests)",
-    "Overall Winner & Runner-up"
+    "Most Resilient System (Round 3 Crash Tests)"
   ]
 };
 
 // -----------------------------------------------------------------------------
-// 5. MASTER TWO-DAY FESTIVAL SCHEDULE
+// 5. MASTER TWO-DAY FESTIVAL SCHEDULE (OFFICIAL PLAYBOOK V2)
 // -----------------------------------------------------------------------------
 export const masterSchedule = {
   day1: {
     date: "18 December 2026",
     dayLabel: "Day 1",
-    theme: "Foundation, Architecture & Collaborative Exchange",
+    theme: "Foundation, Architecture & Collaborative Sprint",
     events: [
       {
-        time: "09:00 AM",
+        time: "09:00 AM – 09:30 AM",
         duration: "30 mins",
-        title: "Registration & Kit Distribution",
-        venue: "HITAM Central Foyer & Soundstage Entrance",
+        title: "Reporting & Registration",
+        venue: "Common Check-in Desk (All 3 Tracks)",
         category: "General",
         description:
-          "Team registration, badge stamping, collection of physical Craft Boxes, Research Passports, and diorama passkeys."
+          "Common check-in desk for all three tracks. Verification of credentials, distribution of Project Passports, soundstage badges, and team materials."
       },
       {
-        time: "09:30 AM",
+        time: "09:30 AM – 10:30 AM",
         duration: "60 mins",
-        title: "Opening Ceremony & Soundstage Inauguration",
-        venue: "Main Auditorium & Overhead Lamp Stage",
+        title: "Welcome & Official Inauguration",
+        venue: "Main Auditorium",
         category: "General",
         description:
-          "Welcome address by IUCEE-EWB leaders, ceremonial lighting of the Overhead Lamp, keynote on UN SDGs, and unveiling of event themes."
+          "Opening welcome address, guest keynotes from IUCEE-EWB leaders, ceremonial lighting of the Overhead Lamp, and short opening student cultural performances."
       },
       {
-        time: "10:30 AM",
+        time: "10:30 AM – 11:15 AM",
         duration: "45 mins",
-        title: "Track Briefings & Rulebook Clarifications",
-        venue: "Respective Track Soundstages",
+        title: "Track Briefings & Venue Orientation",
+        venue: "Venue-Specific (F04/G04, AB Ground, F09)",
         category: "Briefing",
         description:
-          "Detailed walkthrough of the non-elimination structure, board rules for Monopoly, debate protocols for Final Word, and simulator sandboxes for SimCrash."
+          "Venue-specific track orientations: InnoQuest at AB Ground, The Final Word at F04/G04, and SIM-CRASH at F09. Walkthrough of non-elimination rules and rubrics."
       },
       {
-        time: "11:15 AM",
+        time: "11:15 AM – 01:00 PM",
         duration: "105 mins",
         title: "Round 1 — Parallel Flagship Commencements",
-        venue: "Parallel Track Arenas",
+        venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innovationMonopoly: "Pre-Board (Research & Discover) + Round 1 (Acquire & Strategise): Research Passport preparation and initial board navigation.",
-          finalWord: "Round 1 — Your Take: 4–5 minute prepared speeches on assigned socio-technological themes.",
-          simCrash: "Round 1 — System Architecture & Design: Domain selection, I/O mapping, and state-machine diagram drafting."
+          innoQuest: "InnoQuest (AB Ground): Problem Pitch & Existing Project Blueprint. Jumbo foam dice roll for 10 UN SDG squares & Stakeholder assignment.",
+          finalWord: "The Final Word (F04/G04): Your Take — 4–5 min prepared elocution on assigned controversial topics.",
+          simCrash: "SIM-CRASH (F09): System Architecture & State-Machine Design across Mech, EEE, and CSE streams."
         },
         description:
-          "High-energy opening rounds across all three tracks in parallel. Non-elimination ensures every team participates fully."
+          "Opening rounds executed simultaneously across all 3 venues. Non-elimination ensures every team participates fully."
       },
       {
-        time: "01:00 PM",
+        time: "01:00 PM – 02:00 PM",
         duration: "60 mins",
-        title: "Networking Lunch & Refreshments",
+        title: "Lunch Break & Score Compilation",
         venue: "HITAM Organic Dining Greens",
         category: "Break",
         description:
-          "Eco-friendly dining experience, peer interaction, and casual exchanges between cross-disciplinary teams."
+          "Common lunch break for all participants. Zero eliminations — morning scores compiled into running tallies."
       },
       {
-        time: "02:00 PM",
-        duration: "210 mins",
+        time: "02:00 PM – 04:00 PM",
+        duration: "120 mins",
         title: "Round 2 — Connect, Debate & Build",
-        venue: "Parallel Track Arenas",
+        venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innovationMonopoly: "Round 2 — Connect & Collaborate: Cross-team resource exchanges, joint problem solving on board junctions, and mentor clinics.",
-          finalWord: "Round 2 — The Other Side: High-voltage solo debates, cross-examination, and rebuttals on controversial motions.",
-          simCrash: "Round 2 — Logic Build & Simulation Setup: Coding decision logic, state machines, and testing baseline nominal workflows."
+          innoQuest: "InnoQuest (AB Ground): Dual-Constraint Chaos Sprint — Wheel of Chaos spins (Hour 1 & Hour 2) and 90-second Bazaar speed trades.",
+          finalWord: "The Final Word (F04/G04): The Other Side — High-voltage solo debate cross-examinations and rebuttals.",
+          simCrash: "SIM-CRASH (F09): Logic Build & Simulation Configuration — coding virtual microcontrollers & responsive control loops."
         },
         description:
-          "Intensive afternoon session focusing on external collaboration, sharp argumentation, and working simulation setups."
+          "Intensive afternoon session featuring surprise constraints, solo rebuttals, and virtual circuit simulation."
       },
       {
-        time: "05:30 PM",
-        duration: "45 mins",
-        title: "Day 1 Debrief & Checkpoint Review",
-        venue: "Main Soundstage",
-        category: "Review",
+        time: "04:00 PM – 04:30 PM",
+        duration: "30 mins",
+        title: "Evening Refreshments & Day 1 Wrap",
+        venue: "Central Courtyard",
+        category: "Break",
         description:
-          "Day 1 score checkpoints announced, overnight prototype storage unlocked, and mentor evening feedback."
+          "Snacks and tea. Overnight prototype storage unlocked and Day 1 checkpoint debrief."
       }
     ]
   },
   day2: {
     date: "19 December 2026",
     dayLabel: "Day 2",
-    theme: "Stress-Testing, Synthesis & Grand Valedictory",
+    theme: "Stress-Testing, Synthesis & Flagship Culturals",
     events: [
       {
-        time: "09:00 AM",
+        time: "09:00 AM – 12:30 PM",
         duration: "210 mins",
         title: "Round 3 — The Final Arc (Parallel Spotlight)",
-        venue: "Parallel Track Arenas",
+        venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innovationMonopoly: "Round 3 — Build & Innovate: Rapid physical prototyping, surprise constraint adaptation, and final panel pitch.",
-          finalWord: "Round 3 — The Unwritten: Improvised situation handling without notes or slides, tested on raw rhetoric.",
-          simCrash: "Round 3 — Live Stress-Testing: Real-time injection of multi-sensor disasters, power outages, and edge-case crash scenarios."
+          innoQuest: "InnoQuest (AB Ground): Build, Refine & Final Jury Pitch — 60-90s live commercial ad skit + 4.5 min direct jury cross-examination.",
+          finalWord: "The Final Word (F04/G04): The Unwritten — Improvised crisis response without PPTs, written notes, or internet.",
+          simCrash: "SIM-CRASH (F09): Live Stress-Testing & Crash Scenarios — real-time injection of multi-variable hardware/sensor disasters."
         },
         description:
           "The crowning challenge of INNOFIESTA 2026. Teams prove their resilience, eloquence, and systems engineering under rigorous jury scrutiny."
       },
       {
-        time: "12:30 PM",
+        time: "12:30 PM – 01:30 PM",
         duration: "60 mins",
-        title: "Networking Lunch & Jury Deliberation",
+        title: "Common Lunch Break",
         venue: "HITAM Organic Dining Greens",
         category: "Break",
         description:
-          "Final score tabulation across the 100-point rubrics while participants relax and share learnings."
+          "Final score tabulation across the 100-point rubrics while participants relax and network."
       },
       {
-        time: "01:30 PM",
+        time: "01:30 PM – 03:00 PM",
         duration: "90 mins",
-        title: "Interactive Maker Activity & EWB Showcase",
+        title: "Top Team Activity & EWB Showcase",
         venue: "Innovation Amphitheater",
-        category: "Activity",
+        category: "Showcase",
         description:
-          "Hands-on community design showcase, stop-motion animation booth, and interactive student chapter networking circle."
+          "Top team showcases, interactive audience voting sessions, and student chapter community networking."
       },
       {
-        time: "03:00 PM",
+        time: "03:00 PM – 04:30 PM",
         duration: "90 mins",
         title: "Grand Award Ceremony & Valedictory",
         venue: "Main Auditorium",
         category: "Ceremony",
         description:
-          "Presentation of category track awards, Best Collaborator, Most Resilient System, and announcement of the Grand Champions."
+          "Prize distribution, trophies, category awards, and valedictory address celebrating the zero-elimination journey."
       },
       {
         time: "04:30 PM – 06:30 PM",
         duration: "120 mins",
-        title: "Culturals & Festival Celebration",
+        title: "Flagship Culturals (Day 2 Finale)",
         venue: "HITAM Open Air Theatre",
         category: "Celebration",
         description:
-          "Acoustic music, theatrical stop-motion performances, open-mic celebrations, and official festival closing."
+          "Held exclusively at the end of Day 2 following the award ceremony. Flagship Cultural Festival, live band performances, dance troupes, and festival closing."
       }
     ]
   }
 };
 
 // -----------------------------------------------------------------------------
-// 6. CONSOLIDATED TRACK SUMMARIES (FOR BENTO & UI COMPONENTS)
+// 6. CONSOLIDATED TRACK SUMMARIES
 // -----------------------------------------------------------------------------
 export const allFlagshipTracks = [
   {
-    id: innovationMonopolyData.id,
-    title: innovationMonopolyData.name,
-    tagline: innovationMonopolyData.tagline,
+    id: innoQuestData.id,
+    title: innoQuestData.name,
+    tagline: innoQuestData.tagline,
     shortDesc:
-      "A Monopoly-style board game turning UN SDG real-world problems into practical solutions via resource acquisition, cross-team collaboration, and rapid prototyping.",
-    category: "Innovation & SDGs",
+      "A high-energy sprint on a 6m x 6m floor canvas at AB Ground. Roll jumbo dice for UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad.",
+    category: "Strategy & Rapid Ideation",
     isFlagship: true,
-    badge: "IUCEE-EWB Flagship",
-    color: "#EA580C",
+    badge: innoQuestData.badge,
+    venue: innoQuestData.venue,
+    color: innoQuestData.color,
     colSpan: "md:col-span-2 md:row-span-2",
     roundsCount: 3,
-    teamSize: "4–5 Makers",
-    awardsPool: "Winner, Runner-up & Best Collaborator",
-    formatSummary: innovationMonopolyData.format,
-    policy: "Non-Elimination (All teams in all rounds)",
-    details: innovationMonopolyData
+    teamSize: innoQuestData.teamFormat.teamSize,
+    awardsPool: "Up to ₹1,00,000 Total Prize Pool",
+    formatSummary: innoQuestData.format,
+    policy: "100% Non-Elimination",
+    details: innoQuestData
   },
   {
     id: finalWordData.id,
     title: finalWordData.name,
     tagline: finalWordData.tagline,
     shortDesc:
-      "A three-round solo communication journey advancing from prepared speeches, to high-voltage live cross-examinations, to purely improvised narrative crises.",
-    category: "Communication Arena",
+      "A three-round solo communication journey in F04/G04 advancing from prepared speeches, to solo debate cross-examinations, to improvised crisis narratives.",
+    category: "Public Speaking & Debate",
     isFlagship: false,
-    badge: "Solo Rhetoric",
-    color: "#D97706",
+    badge: finalWordData.badge,
+    venue: finalWordData.venue,
+    color: finalWordData.color,
     colSpan: "md:col-span-1 md:row-span-2",
     roundsCount: 3,
     teamSize: "Solo / Individual",
     awardsPool: "Best Speaker, Best Debater, Most Creative & Overall",
     formatSummary: finalWordData.format,
-    policy: "Non-Elimination (All speakers in all rounds)",
+    policy: "100% Non-Elimination",
     details: finalWordData
   },
   {
@@ -860,27 +952,28 @@ export const allFlagshipTracks = [
     title: simCrashData.name,
     tagline: simCrashData.tagline,
     shortDesc:
-      "Design, simulate, and stress-test automated safety logic and state machines for mission-critical systems under dynamic live crash scenarios.",
-    category: "Systems & Safety",
+      "Interdisciplinary safety hackathon in F09 across Mech, EEE, ECE & CSE streams. Construct state machines and survive real-time judge-injected disaster crashes.",
+    category: "Safety Engineering & Simulation",
     isFlagship: false,
-    badge: "Automated Hackathon",
-    color: "#48A842",
+    badge: simCrashData.badge,
+    venue: simCrashData.venue,
+    color: simCrashData.color,
     colSpan: "md:col-span-3 md:row-span-1",
     roundsCount: 3,
-    teamSize: "3–5 Engineers",
-    awardsPool: "Architecture, Build, Most Resilient & Overall",
+    teamSize: simCrashData.teamFormat.teamSize,
+    awardsPool: "Architecture, Simulation Build, Most Resilient & Overall",
     formatSummary: simCrashData.format,
-    policy: "Non-Elimination (All teams in all rounds)",
+    policy: "100% Non-Elimination",
     details: simCrashData
   }
 ];
 
 export default {
   festMeta,
+  innoQuestData,
   innovationMonopolyData,
   finalWordData,
   simCrashData,
   masterSchedule,
   allFlagshipTracks
 };
-

@@ -467,7 +467,7 @@ export default function AnimatedFooter({
 
             <p className="text-sm text-[#A1A1AA] max-w-md leading-relaxed font-sans">
               The premier stop-motion craft & engineering sustainability fest organized by{' '}
-              <strong className="text-[#F4F1EA]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks, zero virtual points, and 100% non-elimination.
+              <strong className="text-[#F4F1EA]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks (AB Ground, F04/G04, F09), zero virtual points, and 100% non-elimination.
             </p>
 
             {/* Official Chapter Link Badge */}
@@ -493,18 +493,18 @@ export default function AnimatedFooter({
             </h4>
             <ul className="space-y-2 text-[#A1A1AA]">
               <li>
-                <a href="#monopoly" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#C2410C]">▸</span> Innovation Monopoly
+                <a href="#innoquest" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#C2410C]">▸</span> InnoQuest (AB Ground)
                 </a>
               </li>
               <li>
                 <a href="#final-word" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D97706]">▸</span> The Final Word
+                  <span className="text-[#D97706]">▸</span> The Final Word (F04/G04)
                 </a>
               </li>
               <li>
                 <a href="#simcrash" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#48A842]">▸</span> Sim-Crash Safety
+                  <span className="text-[#48A842]">▸</span> SIM-CRASH (F09)
                 </a>
               </li>
               <li>

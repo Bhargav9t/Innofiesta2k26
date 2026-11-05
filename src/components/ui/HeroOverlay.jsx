@@ -79,7 +79,7 @@ export default function HeroOverlay() {
 
         <p className="mt-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl font-sans bg-[#0D0E11]/60 p-3 rounded-lg backdrop-blur-sm border border-[#27272A]/40">
           The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
-          Turn UN SDG problems into prototypes in <strong className="text-[#F4F1EA]">Innovation Monopoly</strong>, test rhetoric in <strong className="text-[#F4F1EA]">The Final Word</strong>, and engineer resilient state machines in <strong className="text-[#F4F1EA]">SimCrash</strong>.
+          Turn UN SDG problems into prototypes in <strong className="text-[#F4F1EA]">InnoQuest</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F4F1EA]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F4F1EA]">SIM-CRASH</strong>.
         </p>
 
         {/* CTA Buttons */}
@@ -88,12 +88,12 @@ export default function HeroOverlay() {
             href="#register"
             className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 !shadow-[4px_4px_0px_#0D0E11] active:translate-x-[2px] active:translate-y-[2px] active:!shadow-[2px_2px_0px_#0D0E11]"
           >
-            <span>Register Your Team</span>
+            <span>Register Your Spot</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
           <a
-            href="#monopoly"
+            href="#innoquest"
             className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-[#D97706]" />
