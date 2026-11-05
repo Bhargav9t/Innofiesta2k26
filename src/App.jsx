@@ -22,9 +22,9 @@ function StageExperience() {
       <TactileNoise />
 
       {/* Main Soundstage Container */}
-      <main className="relative min-h-screen bg-[#0D0E11] text-[#A1A1AA] selection:bg-[#C2410C] selection:text-[#F4F1EA]">
+      <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#C82038] selection:text-[#FFF1F2]">
         {/* 2. 3D WebGL Canvas: Overhead Lamp, MonopolyHouseDiorama, and CameraRig */}
-        <ErrorBoundary fallback={<div className="fixed inset-0 bg-[#0D0E11]" />}>
+        <ErrorBoundary fallback={<div className="fixed inset-0 bg-[#0B0C10]" />}>
           <StageCanvas />
         </ErrorBoundary>
 

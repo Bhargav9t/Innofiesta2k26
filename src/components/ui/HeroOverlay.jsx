@@ -48,21 +48,24 @@ export default function HeroOverlay() {
         className="max-w-2xl pointer-events-auto"
       >
         {/* Stitched Header Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14161B]/75 border border-dashed border-[#C2410C]/60 text-[#D97706] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0D0E11] backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14131B]/80 border border-dashed border-[#C82038]/60 text-[#F04820] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
           <span>{festMeta.dates} • {festMeta.organizer.name}</span>
         </div>
 
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black text-[#F4F1EA] tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+        {/* Headline Styled Directly from the INNOFIESTA Logo */}
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black text-[#F8FAFC] tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
           Where Ideas <br />
-          <span className="text-[#EA580C] drop-shadow-[0_0_25px_rgba(234,88,12,0.4)]">
-            Get Real
+          <span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(240,72,32,0.35)]">
+            Get
           </span>{' '}
-          <span className="relative inline-block text-[#F4F1EA]">
+          <span className="text-[#0A9574] drop-shadow-[0_0_20px_rgba(10,149,116,0.4)]">
+            Real
+          </span>
+          <span className="relative inline-block text-[#0A9574]">
             .
             <svg
-              className="absolute -bottom-2 left-0 w-full h-3 text-[#C2410C]"
+              className="absolute -bottom-2 left-0 w-full h-3 text-[#C82038]"
               viewBox="0 0 100 12"
               preserveAspectRatio="none"
             >
@@ -77,16 +80,16 @@ export default function HeroOverlay() {
           </span>
         </h1>
 
-        <p className="mt-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-xl font-sans bg-[#0D0E11]/60 p-3 rounded-lg backdrop-blur-sm border border-[#27272A]/40">
+        <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans bg-[#0B0C10]/70 p-3.5 rounded-xl backdrop-blur-sm border border-[#25202B]/60">
           The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
-          Turn UN SDG problems into prototypes in <strong className="text-[#F4F1EA]">InnoQuest</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F4F1EA]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F4F1EA]">SIM-CRASH</strong>.
+          Turn UN SDG problems into prototypes in <strong className="text-[#F8FAFC]">InnoQuest</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F8FAFC]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F8FAFC]">SIM-CRASH</strong>.
         </p>
 
         {/* CTA Buttons */}
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
             href="#register"
-            className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 !shadow-[4px_4px_0px_#0D0E11] active:translate-x-[2px] active:translate-y-[2px] active:!shadow-[2px_2px_0px_#0D0E11]"
+            className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 !shadow-[4px_4px_0px_#0B0C10] active:translate-x-[2px] active:translate-y-[2px] active:!shadow-[2px_2px_0px_#0B0C10]"
           >
             <span>Register Your Spot</span>
             <ArrowRight className="w-4 h-4" />
@@ -96,7 +99,7 @@ export default function HeroOverlay() {
             href="#innoquest"
             className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
           >
-            <Sparkles className="w-4 h-4 text-[#D97706]" />
+            <Sparkles className="w-4 h-4 text-[#F04820]" />
             <span>Explore 3 Flagship Tracks</span>
           </a>
         </div>
@@ -111,8 +114,8 @@ export default function HeroOverlay() {
       >
         {/* Mechanical Flip-Style Countdown Timer in .diorama-card plaques */}
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#D97706] flex items-center gap-2">
-            <Calendar className="w-3.5 h-3.5 text-[#EA580C]" />
+          <span className="font-mono text-xs uppercase tracking-widest text-[#F04820] flex items-center gap-2 font-semibold">
+            <Calendar className="w-3.5 h-3.5 text-[#F04820]" />
             <span>Countdown to 18 December 2026</span>
           </span>
 
@@ -125,21 +128,21 @@ export default function HeroOverlay() {
             ].map((unit) => (
               <div
                 key={unit.label}
-                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#14161B]/75 border border-[#C2410C]/40 backdrop-blur-md relative overflow-hidden"
+                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#14131B]/80 border border-[#C82038]/40 backdrop-blur-md relative overflow-hidden"
               >
                 {/* Horizontal split-flap mechanical crease */}
-                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0D0E11] z-10 opacity-70" />
+                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0B0C10] z-10 opacity-70" />
 
-                <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#F4F1EA] tracking-tight">
+                <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#F8FAFC] tracking-tight">
                   {unit.val}
                 </div>
-                <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#D97706] font-bold tracking-widest uppercase">
+                <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#F04820] font-bold tracking-widest uppercase">
                   {unit.label}
                 </div>
 
                 {/* Corner rivets */}
-                <div className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-[#D97706]/70" />
-                <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#D97706]/70" />
+                <div className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-[#C82038]" />
+                <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#C82038]" />
               </div>
             ))}
           </div>
@@ -147,27 +150,27 @@ export default function HeroOverlay() {
 
         {/* Quick Highlights Strip */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14161B]/75 border border-[#48A842]/40 backdrop-blur-md">
-            <ShieldCheck className="w-5 h-5 text-[#48A842]" />
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14131B]/80 border border-[#0A9574]/40 backdrop-blur-md">
+            <ShieldCheck className="w-5 h-5 text-[#0A9574]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#F4F1EA]">100% Non-Elimination</div>
-              <div className="font-mono text-[10px] text-[#A1A1AA]">Every team plays all 3 rounds</div>
+              <div className="font-mono text-xs font-bold text-[#F8FAFC]">100% Non-Elimination</div>
+              <div className="font-mono text-[10px] text-[#94A3B8]">Every team plays all 3 rounds</div>
             </div>
           </div>
 
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14161B]/75 border border-[#C2410C]/40 backdrop-blur-md">
-            <Award className="w-5 h-5 text-[#EA580C]" />
+          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14131B]/80 border border-[#C82038]/40 backdrop-blur-md">
+            <Award className="w-5 h-5 text-[#F04820]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#F4F1EA]">{festMeta.stats.awardsCashPool}</div>
-              <div className="font-mono text-[10px] text-[#A1A1AA]">Across 3 Flagship Tracks</div>
+              <div className="font-mono text-xs font-bold text-[#F8FAFC]">{festMeta.stats.awardsCashPool}</div>
+              <div className="font-mono text-[10px] text-[#94A3B8]">Across 3 Flagship Tracks</div>
             </div>
           </div>
         </div>
       </motion.div>
 
       {/* Subtle Scroll Prompter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#A1A1AA] animate-bounce pointer-events-none">
-        <ChevronDown className="w-4 h-4 text-[#EA580C]" />
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] animate-bounce pointer-events-none">
+        <ChevronDown className="w-4 h-4 text-[#F04820]" />
         <span>Scroll to explore Flagship Tracks</span>
       </div>
     </section>

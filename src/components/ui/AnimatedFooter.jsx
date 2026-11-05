@@ -448,26 +448,35 @@ export default function AnimatedFooter({
       </div>
 
       {/* ── Ambient Radial Glow ────────────────────────────────────── */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-[#EA580C]/15 via-transparent to-transparent blur-3xl -z-10" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-[#C82038]/20 via-[#F04820]/10 to-transparent blur-3xl -z-10" />
 
       {/* ── Structured Footer Content ──────────────────────────────── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
         {/* Top Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#27272A]/70">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#25202B]/80">
           {/* Brand & Mission */}
           <div className="md:col-span-2 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2024]/80 border border-[#C2410C]/40 text-[#EA580C] font-mono text-xs uppercase tracking-widest backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-[#EA580C] lamp-filament-flicker" />
-              <span>Where Ideas Get Real</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/90 border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0B0C10]">
+              <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
+              <span>Where Ideas Get <strong className="text-[#0A9574]">Real</strong>.</span>
             </div>
 
-            <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F4F1EA] tracking-tight">
-              INNOFIESTA <span className="text-[#EA580C]">'26</span>
-            </h3>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#14131B] border border-[#C82038]/50 p-1 flex items-center justify-center shadow-[2px_2px_0px_#0B0C10]">
+                <img
+                  src="/images/bulb-icon.png"
+                  alt="Innofiesta Bulb Logo"
+                  className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(240,72,32,0.85)]"
+                />
+              </div>
+              <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F8FAFC] tracking-tight">
+                INNO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">FIESTA</span> <span className="text-[#F04820]">'26</span>
+              </h3>
+            </div>
 
-            <p className="text-sm text-[#A1A1AA] max-w-md leading-relaxed font-sans">
-              The premier stop-motion craft & engineering sustainability fest organized by{' '}
-              <strong className="text-[#F4F1EA]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks (AB Ground, F04/G04, F09), zero virtual points, and 100% non-elimination.
+            <p className="text-sm text-[#94A3B8] max-w-md leading-relaxed font-sans">
+              The premier engineering & sustainability fest organized by{' '}
+              <strong className="text-[#F8FAFC]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks (AB Ground, F04/G04, F09), zero virtual points, and 100% non-elimination.
             </p>
 
             {/* Official Chapter Link Badge */}
@@ -476,40 +485,40 @@ export default function AnimatedFooter({
                 href={festMeta.organizer.parentChapterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14161B]/80 border border-[#C2410C]/40 hover:border-[#EA580C] text-[#F4F1EA] font-mono text-xs shadow-[3px_3px_0px_#0D0E11] transition-all group backdrop-blur-md"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14131B]/85 border border-[#C82038]/40 hover:border-[#F04820] text-[#F8FAFC] font-mono text-xs shadow-[3px_3px_0px_#0B0C10] transition-all group backdrop-blur-md"
               >
-                <ShieldCheck className="w-4 h-4 text-[#48A842]" />
+                <ShieldCheck className="w-4 h-4 text-[#0A9574]" />
                 <span>Visit Official IUCEE HITAM Chapter</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#D97706] group-hover:translate-x-0.5 transition-transform" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#F04820] group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D97706] flex items-center gap-1.5">
-              <Trophy className="w-3.5 h-3.5 text-[#EA580C]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#F04820] flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-[#F04820]" />
               <span>Flagship Tracks</span>
             </h4>
-            <ul className="space-y-2 text-[#A1A1AA]">
+            <ul className="space-y-2 text-[#94A3B8]">
               <li>
-                <a href="#innoquest" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#C2410C]">▸</span> InnoQuest (AB Ground)
+                <a href="#innoquest" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#F04820]">▸</span> InnoQuest (AB Ground)
                 </a>
               </li>
               <li>
-                <a href="#final-word" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D97706]">▸</span> The Final Word (F04/G04)
+                <a href="#final-word" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#C82038]">▸</span> The Final Word (F04/G04)
                 </a>
               </li>
               <li>
-                <a href="#simcrash" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#48A842]">▸</span> SIM-CRASH (F09)
+                <a href="#simcrash" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#0A9574]">▸</span> SIM-CRASH (F09)
                 </a>
               </li>
               <li>
-                <a href="#schedule" className="hover:text-[#EA580C] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#EA580C]">▸</span> Master Timeline
+                <a href="#schedule" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#F04820]">▸</span> Master Timeline
                 </a>
               </li>
             </ul>
@@ -517,21 +526,21 @@ export default function AnimatedFooter({
 
           {/* Venue & Coordinates */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D97706] flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#EA580C]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#F04820] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#F04820]" />
               <span>Campus Venue</span>
             </h4>
-            <div className="text-[#A1A1AA] leading-relaxed">
+            <div className="text-[#94A3B8] leading-relaxed">
               {festMeta.venue.college}
               <br />
               {festMeta.venue.location}
             </div>
-            <div className="text-[11px] text-[#48A842] font-semibold pt-1">
-              ● India's First Green Campus (LEED & IGBC Gold Certified)
+            <div className="text-[11px] text-[#0A9574] font-semibold pt-1">
+              ● India's First Green Campus (LEED & IGBC Gold)
             </div>
-            <div className="flex items-center gap-2 pt-2 text-[#A1A1AA]">
-              <Mail className="w-3.5 h-3.5 text-[#EA580C]" />
-              <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F4F1EA]">
+            <div className="flex items-center gap-2 pt-2 text-[#94A3B8]">
+              <Mail className="w-3.5 h-3.5 text-[#F04820]" />
+              <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F8FAFC]">
                 {festMeta.organizer.email}
               </a>
             </div>
@@ -545,7 +554,7 @@ export default function AnimatedFooter({
               <h2
                 key={`${word}-${wi}`}
                 aria-label={word}
-                className="overflow-hidden font-serif font-black leading-none tracking-tight pb-[0.12em] -mb-[0.12em] text-[#F4F1EA]"
+                className="overflow-hidden font-serif font-black leading-none tracking-tight pb-[0.12em] -mb-[0.12em] text-[#F8FAFC]"
                 style={{ fontSize: 'clamp(2.5rem, 11cqw, 8rem)' }}
               >
                 {Array.from(word).map((ch, ci) => (
@@ -563,24 +572,24 @@ export default function AnimatedFooter({
           </div>
 
           {/* Non-Elimination Seal */}
-          <div className="shrink-0 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#14161B]/80 border border-[#48A842]/40 shadow-[3px_3px_0px_#0D0E11] font-mono text-xs backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#48A842]" />
+          <div className="shrink-0 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#14131B]/85 border border-[#0A9574]/40 shadow-[3px_3px_0px_#0B0C10] font-mono text-xs backdrop-blur-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0A9574]" />
             <div className="flex flex-col">
-              <span className="font-bold text-[#F4F1EA]">100% Non-Elimination</span>
-              <span className="text-[10px] text-[#A1A1AA]">All Teams Play All Rounds</span>
+              <span className="font-bold text-[#F8FAFC]">100% Non-Elimination</span>
+              <span className="text-[10px] text-[#94A3B8]">All Teams Play All Rounds</span>
             </div>
           </div>
         </div>
 
         {/* ── Copyright & Signature Bar ─────────────────────────────── */}
-        <div className="pt-6 border-t border-[#27272A]/50 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]">
+        <div className="pt-6 border-t border-[#25202B]/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]">
           <div>
             © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[#EA580C]">Coraline Stop-Motion Aesthetic</span>
+            <span className="text-[#F04820]">Official Innofiesta Palette</span>
             <span>•</span>
-            <span className="text-[#48A842]">12 FPS Tactile Soundstage</span>
+            <span className="text-[#0A9574]">Where Ideas Get Real</span>
           </div>
         </div>
       </div>

@@ -32,35 +32,37 @@ export default function Navbar() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none"
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 p-2 md:p-2.5 rounded-2xl bg-[#0D0E11]/80 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.05)] pointer-events-auto">
-        {/* Left: Branding Emblem */}
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 p-2 md:p-2.5 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.75),0_0_0_1px_rgba(200,32,56,0.15)] pointer-events-auto">
+        {/* Left: Branding Emblem with Official Bulb Icon */}
         <motion.div
           className="flex items-center gap-3 pl-1.5"
           whileHover={{ scale: 1.02 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         >
-          {/* Rivet Icon with Stop-Motion Filament */}
-          <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-[#14161B] border border-[#C2410C]/40 shadow-[2px_2px_0px_#0D0E11]">
-            <span
-              className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${
-                isLampOn ? 'bg-[#EA580C] lamp-filament-flicker shadow-[0_0_10px_#EA580C]' : 'bg-[#27272A]'
+          {/* Logo Bulb Emblem */}
+          <div className="relative flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-xl bg-[#14131B] border border-[#C82038]/50 shadow-[2px_2px_0px_#0B0C10] p-1 overflow-hidden group">
+            <img
+              src="/images/bulb-icon.png"
+              alt="Innofiesta 2026 Official Bulb Emblem"
+              className={`w-full h-full object-contain transition-all duration-300 ${
+                isLampOn ? 'drop-shadow-[0_0_8px_rgba(240,72,32,0.85)]' : 'opacity-50 grayscale'
               }`}
             />
           </div>
 
           <a href="#" className="flex flex-col group">
-            <span className="font-serif font-black text-base md:text-lg tracking-wider text-[#F4F1EA] group-hover:text-[#EA580C] transition-colors leading-tight">
-              INNOFIESTA <span className="text-[#EA580C]">'26</span>
+            <span className="font-serif font-black text-base md:text-lg tracking-wider text-[#F8FAFC] leading-tight">
+              INNO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">FIESTA</span> <span className="text-[#F04820]">'26</span>
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-[#D97706] font-semibold">
-              IUCEE • EWB HITAM
+            <span className="font-mono text-[9px] uppercase tracking-widest text-[#0A9574] font-bold">
+              HITAM • WHERE IDEAS GET REAL
             </span>
           </a>
         </motion.div>
 
         {/* Center: Desktop Nav Links with Floating Glide Pill */}
         <nav
-          className="hidden md:flex items-center gap-1 bg-[#14161B]/80 p-1 rounded-xl border border-white/5 relative"
+          className="hidden md:flex items-center gap-1 bg-[#12131A]/85 p-1 rounded-xl border border-white/5 relative"
           onMouseLeave={() => setHoveredIdx(null)}
         >
           {navLinks.map((link, idx) => {
@@ -74,17 +76,17 @@ export default function Navbar() {
                 onMouseEnter={() => setHoveredIdx(idx)}
                 className={`relative px-3.5 py-1.5 rounded-lg font-mono text-xs transition-colors duration-200 z-10 ${
                   isActive
-                    ? 'text-[#EA580C] font-bold'
+                    ? 'text-[#F04820] font-bold'
                     : isHovered
-                    ? 'text-[#F4F1EA]'
-                    : 'text-[#A1A1AA]'
+                    ? 'text-[#F8FAFC]'
+                    : 'text-[#94A3B8]'
                 }`}
               >
                 {/* Floating Animated Pill on Hover */}
                 {isHovered && (
                   <motion.div
                     layoutId="navbar-hover-pill"
-                    className="absolute inset-0 rounded-lg bg-[#27272A]/80 border border-[#C2410C]/40 -z-10 shadow-[0_2px_10px_rgba(234,88,12,0.15)]"
+                    className="absolute inset-0 rounded-lg bg-[#25202B]/90 border border-[#C82038]/40 -z-10 shadow-[0_2px_12px_rgba(240,72,32,0.2)]"
                     transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                   />
                 )}
@@ -93,7 +95,7 @@ export default function Navbar() {
                 {isActive && !isHovered && (
                   <motion.div
                     layoutId="navbar-active-dot"
-                    className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-[#EA580C]"
+                    className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239]"
                     transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                   />
                 )}
@@ -112,10 +114,10 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             title="Visit IUCEE HITAM Main Chapter"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14161B]/80 border border-[#C2410C]/35 font-mono text-xs text-[#F4F1EA] hover:border-[#EA580C] hover:text-[#EA580C] shadow-[2px_2px_0px_#0D0E11] transition-all group"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14131B]/80 border border-[#C82038]/35 font-mono text-xs text-[#F8FAFC] hover:border-[#F04820] hover:text-[#F04820] shadow-[2px_2px_0px_#0B0C10] transition-all group"
           >
             <span>Main Chapter</span>
-            <ExternalLink className="w-3 h-3 text-[#D97706] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ExternalLink className="w-3 h-3 text-[#F04820] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
 
           {/* Miniature Interactive Pull-Cord Switch with Spring Physics */}
@@ -123,7 +125,7 @@ export default function Navbar() {
             onClick={handleCordToggle}
             whileTap={{ scale: 0.94 }}
             title={isLampOn ? 'Turn Off Overhead Studio Lamp' : 'Turn On Overhead Studio Lamp'}
-            className="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#1A1C23] border border-[#C2410C]/40 text-[#F4F1EA] hover:border-[#EA580C] hover:bg-[#20232C] shadow-[3px_3px_0px_#0D0E11] transition-all cursor-pointer"
+            className="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#16131D] border border-[#C82038]/40 text-[#F8FAFC] hover:border-[#F04820] hover:bg-[#1E1726] shadow-[3px_3px_0px_#0B0C10] transition-all cursor-pointer"
           >
             {/* Spring Pull Chain */}
             <motion.div
@@ -131,16 +133,16 @@ export default function Navbar() {
               transition={{ type: 'spring', stiffness: 600, damping: 14 }}
               className="flex flex-col items-center"
             >
-              <div className="w-[2px] h-3 bg-[#D97706]" />
-              <div className="w-2 h-2 rounded-full bg-[#EA580C] shadow-[0_0_8px_rgba(234,88,12,0.8)]" />
+              <div className="w-[2px] h-3 bg-[#C82038]" />
+              <div className="w-2 h-2 rounded-full bg-[#F04820] shadow-[0_0_8px_rgba(240,72,32,0.85)]" />
             </motion.div>
 
             <Lightbulb
               className={`w-3.5 h-3.5 transition-colors ${
-                isLampOn ? 'text-[#EA580C] fill-[#EA580C] filter drop-shadow(0 0 6px #EA580C)' : 'text-[#71717A]'
+                isLampOn ? 'text-[#F04820] fill-[#F04820] filter drop-shadow(0 0 6px #F04820)' : 'text-[#71717A]'
               }`}
             />
-            <span className="hidden xs:inline font-mono text-[11px] font-semibold text-[#A1A1AA]">
+            <span className="hidden xs:inline font-mono text-[11px] font-semibold text-[#94A3B8]">
               {isLampOn ? 'Lamp On' : 'Lamp Off'}
             </span>
           </motion.button>
@@ -148,7 +150,7 @@ export default function Navbar() {
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-[#14161B] border border-white/10 text-[#F4F1EA] hover:bg-[#1E2028] transition-colors"
+            className="md:hidden p-2 rounded-xl bg-[#14131B] border border-white/10 text-[#F8FAFC] hover:bg-[#1E1726] transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -164,7 +166,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -15, scale: 0.98 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="md:hidden mt-2 p-4 rounded-2xl bg-[#0D0E11]/95 backdrop-blur-2xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.8)] pointer-events-auto flex flex-col gap-2"
+            className="md:hidden mt-2 p-4 rounded-2xl bg-[#0B0C10]/95 backdrop-blur-2xl border border-[#C82038]/30 shadow-[0_16px_40px_rgba(0,0,0,0.85)] pointer-events-auto flex flex-col gap-2"
           >
             {navLinks.map((link, i) => (
               <motion.a
@@ -174,17 +176,17 @@ export default function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between font-mono text-sm text-[#F4F1EA] hover:text-[#EA580C] py-2 px-3 rounded-lg hover:bg-white/5 transition-all"
+                className="flex items-center justify-between font-mono text-sm text-[#F8FAFC] hover:text-[#F04820] py-2 px-3 rounded-lg hover:bg-white/5 transition-all"
               >
                 <span>{link.label}</span>
-                <Sparkles className="w-3 h-3 text-[#D97706]/60" />
+                <Sparkles className="w-3 h-3 text-[#F04820]/70" />
               </motion.a>
             ))}
             <a
               href="https://iucee.hitam.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 pt-3 border-t border-white/10 inline-flex items-center justify-between font-mono text-xs text-[#D97706] px-3"
+              className="mt-2 pt-3 border-t border-white/10 inline-flex items-center justify-between font-mono text-xs text-[#0A9574] px-3 hover:text-[#F04820] transition-colors"
             >
               <span>Visit IUCEE HITAM Main Chapter</span>
               <ExternalLink className="w-3.5 h-3.5" />

@@ -80,8 +80,8 @@ export const innoQuestData = {
   theme: "UN SDGs, Real-World Stakeholders & Wheel of Chaos",
   badge: "AB Ground 6m×6m Canvas",
   venue: "AB Ground (6m x 6m Floor Canvas)",
-  color: "#EA580C",
-  accentColor: "#C2410C",
+  color: "#F04820",
+  accentColor: "#C82038",
   format: "Stakeholder Draft → Dual-Constraint Sprint → Live Commercial Ad",
   overview:
     "A high-energy innovation sprint at AB Ground played on a 6m x 6m floor canvas with a central spinning Wheel of Chaos. Teams of 3–4 members navigate a 10-square UN SDG draft canvas, face compounding real-world constraints, and deliver an ad pitch showcase with zero eliminations.",
@@ -415,8 +415,8 @@ export const finalWordData = {
   theme: "Persuasion, Critical Reasoning & Crisis Agility",
   badge: "F04 / G04 Solo Arena",
   venue: "F04 / G04",
-  color: "#D97706",
-  accentColor: "#EA580C",
+  color: "#9F1239",
+  accentColor: "#C82038",
   format: "Your Take → The Other Side → The Unwritten",
   overview:
     "A three-round individual communication challenge taking participants through a rising arc of difficulty: prepared elocution, solo defensive debate, and unscripted crisis improvisation. All registered participants compete across all three rounds without elimination.",
@@ -558,8 +558,8 @@ export const simCrashData = {
   theme: "Mech, EEE, ECE & CSE Hardware/Logic Systems",
   badge: "F09 Engineering Bunker",
   venue: "F09",
-  color: "#48A842",
-  accentColor: "#EA580C",
+  color: "#0A9574",
+  accentColor: "#F04820",
   format: "System Architecture → Hardware/Logic Integration → Live Crash Tests",
   overview:
     "An interdisciplinary safety engineering and simulation competition hosted in F09 for teams of 3 to 4 members. Designed to integrate Mechanical (Mech), Electrical & Electronics (EEE/ECE), and Computer Science (CSE) streams covering physical mechanisms, power/sensor circuits, and control logic.",
