@@ -5,7 +5,6 @@ import {
   Clock,
   Trophy,
   Award,
-  CheckCircle,
   Ticket,
   Layers,
 } from 'lucide-react';
@@ -14,6 +13,7 @@ import {
   festMeta,
 } from '../../data/innofiestaData';
 import FaqAccordion from './faq-accordion';
+import RegistrationCheckout from './RegistrationCheckout';
 
 const FAQS_DATA = [
   {
@@ -48,21 +48,6 @@ const FAQS_DATA = [
 
 export default function MasterSchedule() {
   const [activeDay, setActiveDay] = useState(1);
-
-  // Quick Register Form State
-  const [registered, setRegistered] = useState(false);
-  const [teamName, setTeamName] = useState('');
-  const [leadEmail, setLeadEmail] = useState('');
-  const [chosenTrack, setChosenTrack] = useState('rolex');
-  const [chosenTier, setChosenTier] = useState('external');
-  const [credentialId, setCredentialId] = useState('');
-
-  const handleRegisterSubmit = (e) => {
-    e.preventDefault();
-    if (!teamName.trim() || !leadEmail.trim()) return;
-    setCredentialId(`IF26-PASS-${Math.floor(1000 + Math.random() * 9000)}`);
-    setRegistered(true);
-  };
 
   const scheduleData = activeDay === 1 ? masterSchedule.day1 : masterSchedule.day2;
 
@@ -289,147 +274,25 @@ export default function MasterSchedule() {
       </section>
 
       {/* ------------------------------------------------------------- */}
-      {/* 3. REGISTRATION PASS FORM (Claymorphic)                       */}
+      {/* 3. REGISTRATION PASS FORM & DYNAMIC CHECKOUT (Claymorphic)     */}
       {/* ------------------------------------------------------------- */}
-      <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto border-t border-[#C82038]/20">
+      <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-5xl mx-auto border-t border-[#C82038]/20">
         <div className="clay-card !p-8 sm:!p-10 !rounded-3xl border border-[#C82038]/50">
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#F04820]" />
             <span className="font-mono text-xs uppercase tracking-widest text-[#F04820]">
-              Participant Credentials // Innofiesta 2026
+              Official Delegate Registration // Innofiesta 2026
             </span>
           </div>
 
-          <h2 className="text-3xl font-serif font-black text-[#F8FAFC]">
+          <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#F8FAFC]">
             Claim Your Spot
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
-            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026. Target turnout: {festMeta.turnout.totalTarget} ({festMeta.turnout.external} + {festMeta.turnout.internal}).
+          <p className="mt-1 text-xs sm:text-sm text-[#94A3B8] mb-8">
+            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026. Non-elimination format, verified campus residency options, and instant soundstage credentials.
           </p>
 
-          {/* Official Fee Structure Grid in Clay Insets */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 mb-2">
-            {festMeta.registrationFees.map((tier) => (
-              <div
-                key={tier.category}
-                className="clay-inset p-3.5 !rounded-xl border border-white/5 hover:border-[#F04820]/40 transition-colors"
-              >
-                <div className="font-mono text-lg font-black text-[#F04820]">
-                  {tier.fee}
-                </div>
-                <div className="text-[11px] font-semibold text-[#F8FAFC] mt-0.5 leading-snug">
-                  {tier.category}
-                </div>
-                <div className="text-[10px] text-[#94A3B8] mt-1 font-mono">
-                  {tier.note}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {!registered ? (
-            <form onSubmit={handleRegisterSubmit} className="mt-6 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-mono uppercase text-[#F8FAFC] mb-1.5">
-                    Team Name / Speaker Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={teamName}
-                    onChange={(e) => setTeamName(e.target.value)}
-                    placeholder="e.g. EcoEngineers / John Doe"
-                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase text-[#F8FAFC] mb-1.5">
-                    Lead Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={leadEmail}
-                    onChange={(e) => setLeadEmail(e.target.value)}
-                    placeholder="lead@university.edu"
-                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-mono uppercase text-[#F8FAFC] mb-1.5">
-                    Delegate Fee Tier
-                  </label>
-                  <select
-                    value={chosenTier}
-                    onChange={(e) => setChosenTier(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
-                  >
-                    <option value="external">External Delegate (₹800 — Kits + Dining)</option>
-                    <option value="internal-lunch">Internal HITAM (₹400 — With Lunch)</option>
-                    <option value="internal-nolunch">Internal HITAM (₹300 — Without Lunch)</option>
-                    <option value="oc">Organizing Committee (₹200)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase text-[#F8FAFC] mb-1.5">
-                    Select Flagship Track
-                  </label>
-                  <select
-                    value={chosenTrack}
-                    onChange={(e) => setChosenTrack(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
-                  >
-                    <option value="rolex">
-                      Rolex (Teams of 3–4 • AB Ground 6m×6m Canvas)
-                    </option>
-                    <option value="final-word">
-                      The Final Word (Solo • F04/G04 Elocution & Debate)
-                    </option>
-                    <option value="simcrash">
-                      SIM-CRASH (Teams of 3–4 • F09 Interdisciplinary Lab)
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full craft-button mt-4 !py-3.5 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2"
-              >
-                <Ticket className="w-4 h-4" />
-                <span>Stamp Soundstage Pass</span>
-              </button>
-            </form>
-          ) : (
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="mt-8 p-6 clay-card !rounded-2xl border-2 border-dashed border-[#0A9574] text-center"
-            >
-              <CheckCircle className="w-12 h-12 text-[#0A9574] mx-auto mb-3" />
-              <h3 className="font-serif font-black text-2xl text-[#F8FAFC]">
-                Pass Stamped & Reserved!
-              </h3>
-              <p className="text-sm text-[#94A3B8] mt-1">
-                Allocated to <strong className="text-[#F04820]">{teamName}</strong> ({leadEmail})
-              </p>
-              <div className="mt-2 text-xs font-mono text-[#F04820]">
-                Track: {chosenTrack.toUpperCase()} • Tier: {chosenTier.toUpperCase()}
-              </div>
-              <div className="mt-4 inline-block font-mono text-sm px-4 py-2 rounded-xl clay-inset text-[#F04820] border border-[#C82038]/40">
-                OFFICIAL CREDENTIAL: {credentialId}
-              </div>
-              <p className="text-xs text-[#94A3B8] mt-3">
-                Confirmation packet sent to your inbox. Your place at HITAM Green Campus is secured for 18–19 December 2026.
-              </p>
-            </motion.div>
-          )}
+          <RegistrationCheckout />
         </div>
       </section>
 
