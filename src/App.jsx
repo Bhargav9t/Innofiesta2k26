@@ -45,8 +45,14 @@ function SiteExperience() {
         <InteractiveHangingLamp onPullProgress={setPullProgress} />
       </ErrorBoundary>
 
-      {/* 3. Clean Web UI Content Layer */}
-      <div className="relative z-10 w-full">
+      {/* 3. Clean Web UI Content Layer (Revealed when lamp is illuminated!) */}
+      <div
+        className={`relative z-10 w-full transition-all duration-1000 ease-out ${
+          isLampOn
+            ? 'opacity-100 pointer-events-auto translate-y-0 scale-100'
+            : 'opacity-0 pointer-events-none translate-y-12 scale-[0.98]'
+        }`}
+      >
         <ErrorBoundary>
           <Navbar />
         </ErrorBoundary>

@@ -230,7 +230,9 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
   return (
     <div
       ref={containerRef}
-      className="absolute top-0 left-0 right-0 z-30 flex flex-col items-center pointer-events-none select-none overflow-visible"
+      className={`top-0 left-0 right-0 flex flex-col items-center pointer-events-none select-none overflow-visible transition-all duration-700 ${
+        isLampOn ? 'absolute z-30' : 'fixed inset-0 z-40'
+      }`}
       aria-label="Overhead Lamp with Draggable String"
     >
       {/* Ceiling canopy mount */}
@@ -243,7 +245,13 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
         style={{ transformOrigin: '50% 0px' }}
       >
         {/* Heavy Black Braided Power Cable (from ceiling to socket) */}
-        <div className="w-1.5 h-10 sm:h-14 md:h-16 bg-gradient-to-r from-[#12131A] via-[#2A2D3C] to-[#12131A] shadow-inner" />
+        <div
+          className={`w-1.5 bg-gradient-to-r from-[#12131A] via-[#2A2D3C] to-[#12131A] shadow-inner transition-all duration-700 ease-out ${
+            isLampOn
+              ? 'h-10 sm:h-14 md:h-16'
+              : 'h-[16vh] sm:h-[20vh] md:h-[22vh]'
+          }`}
+        />
 
         {/* Industrial Lamp Shade & Hardware Canvas */}
         <div className="relative flex items-center justify-center -mt-1">
@@ -497,6 +505,47 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
             </div>
           </div>
         </div>
+
+        {/* Intro Mode Prompter & Title Card (Displayed during Intro before illumination) */}
+        {!isLampOn && (
+          <div
+            className="mt-6 sm:mt-8 flex flex-col items-center gap-3.5 text-center px-4 pointer-events-auto cursor-pointer group max-w-lg transition-all duration-700"
+            onClick={handleDirectClick}
+          >
+            {/* College & Fest Badging */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/95 border border-[#C82038]/50 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#F04820] animate-ping" />
+              <span className="font-mono text-[10px] sm:text-xs text-[#0A9574] tracking-widest uppercase font-semibold">
+                HITAM • IUCEE-EWB
+              </span>
+            </div>
+
+            {/* Title Wordmark */}
+            <h1 className="font-serif font-black text-3xl sm:text-5xl md:text-6xl text-[#F8FAFC] tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+              INNO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">FIESTA</span> <span className="text-[#0A9574]">2026</span>
+            </h1>
+
+            {/* Tagline */}
+            <p className="font-mono text-xs sm:text-sm text-[#94A3B8] tracking-widest uppercase">
+              Where Ideas Get Real.
+            </p>
+
+            {/* Glowing Interactive Pull Action Callout */}
+            <div className="mt-2 inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[0_0_30px_rgba(240,72,32,0.5)] group-hover:shadow-[0_0_45px_rgba(240,72,32,0.85)] group-hover:scale-105 active:scale-95 transition-all">
+              <span className="animate-bounce text-sm">↓</span>
+              <span>
+                {dragProgress > 0.35
+                  ? 'RELEASE STRING TO IGNITE!'
+                  : 'PULL CORD OR CLICK TO ENTER'}
+              </span>
+              <span className="animate-bounce text-sm">↓</span>
+            </div>
+
+            <p className="font-mono text-[10px] text-[#94A3B8]/70 tracking-wider">
+              [ Drag the brass string down or click anywhere to illuminate ]
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

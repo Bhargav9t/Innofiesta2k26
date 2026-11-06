@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 export const StageContext = createContext(null);
 
 export function StageProvider({ children }) {
-  const [isLampOn, setIsLampOnState] = useState(true);
+  const [isLampOn, setIsLampOnState] = useState(false);
   const [isCameraSettled, setIsCameraSettled] = useState(true);
   const [activeSection, setActiveSection] = useState(0);
 
