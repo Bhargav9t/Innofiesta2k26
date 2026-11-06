@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Calendar,
   Clock,
   Trophy,
   Award,
-  ChevronDown,
   CheckCircle,
   Ticket,
   Layers,
@@ -14,6 +13,7 @@ import {
   masterSchedule,
   festMeta,
 } from '../../data/innofiestaData';
+import FaqAccordion from './faq-accordion';
 
 const FAQS_DATA = [
   {
@@ -48,7 +48,6 @@ const FAQS_DATA = [
 
 export default function MasterSchedule() {
   const [activeDay, setActiveDay] = useState(1);
-  const [openFaq, setOpenFaq] = useState(null);
 
   // Quick Register Form State
   const [registered, setRegistered] = useState(false);
@@ -435,55 +434,18 @@ export default function MasterSchedule() {
       </section>
 
       {/* ------------------------------------------------------------- */}
-      {/* 4. FAQS ACCORDION SECTION                                     */}
+      {/* 4. FAQS ACCORDION SECTION (VengeanceUI Animated Accordion)     */}
       {/* ------------------------------------------------------------- */}
       <section id="faqs" className="py-24 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto border-t border-[#C82038]/20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif font-black text-[#F8FAFC]">
-            Frequently Asked <span className="bg-gradient-to-r from-[#F04820] to-[#C82038] bg-clip-text text-transparent">Questions</span>
-          </h2>
-          <p className="mt-2 text-xs sm:text-sm text-[#94A3B8]">
-            Everything you need to know about the soundstage guidelines.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {FAQS_DATA.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div
-                key={index}
-                className="diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-white/10 cursor-pointer"
-                onClick={() => setOpenFaq(isOpen ? null : index)}
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <h4 className="font-serif font-bold text-base sm:text-lg text-[#F8FAFC]">
-                    {faq.q}
-                  </h4>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#F04820] transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </div>
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="mt-3 text-xs sm:text-sm text-[#94A3B8] leading-relaxed border-t border-white/10 pt-3">
-                        {faq.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
+        <FaqAccordion
+          items={FAQS_DATA}
+          title={
+            <>
+              Frequently Asked <span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">Questions</span>
+            </>
+          }
+          subtitle="Everything you need to know about the non-elimination format, arenas, eligibility, and fees."
+        />
       </section>
     </div>
   );

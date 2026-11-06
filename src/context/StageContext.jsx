@@ -5,7 +5,7 @@ export const StageContext = createContext(null);
 
 export function StageProvider({ children }) {
   const [isLampOn, setIsLampOnState] = useState(true);
-  const [isCameraSettled] = useState(true);
+  const [isCameraSettled, setIsCameraSettled] = useState(true);
   const [activeSection, setActiveSection] = useState(0);
 
   const setIsLampOn = useCallback((valOrFn) => {
