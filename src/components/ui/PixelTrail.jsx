@@ -262,31 +262,6 @@ export default function PixelTrail({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const engineRef = useRef(null);
-  const [isEnabled, setIsEnabled] = React.useState(() => {
-    if (typeof window === 'undefined') return true;
-    const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const isReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isSmallScreen = window.innerWidth < 768;
-    return !(isCoarse || isReduced || isSmallScreen);
-  });
-
-  // Listen for screen resize or pointer media query updates
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    const mqCoarse = window.matchMedia('(pointer: coarse)');
-    const update = () => {
-      const isCoarse = mqCoarse.matches;
-      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isSmallScreen = window.innerWidth < 768;
-      setIsEnabled(!(isCoarse || isReduced || isSmallScreen));
-    };
-    mqCoarse.addEventListener?.('change', update);
-    window.addEventListener('resize', update);
-    return () => {
-      mqCoarse.removeEventListener?.('change', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
 
   const currentSettings = {
     gridSize: Math.max(1, gridSize),
@@ -315,7 +290,6 @@ export default function PixelTrail({
   });
 
   useEffect(() => {
-    if (!isEnabled) return undefined;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return undefined;
@@ -684,9 +658,18 @@ export default function PixelTrail({
       cancelAnimationFrame(state.raf);
     };
 
+    const onScroll = () => {
+      const pointer = state.pointer;
+      if (!pointer.inside) return;
+      const s = settingsRef.current;
+      addTouch(pointer.x, pointer.y, pointer.vx * s.flow * 0.3, (pointer.vy || 0.1) * s.flow * 0.3);
+      wake();
+    };
+
     canvas.addEventListener('webglcontextlost', onLost);
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     window.addEventListener('blur', onLeave);
 
@@ -713,6 +696,7 @@ export default function PixelTrail({
       canvas.removeEventListener('webglcontextlost', onLost);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
       engineRef.current = null;
@@ -723,7 +707,7 @@ export default function PixelTrail({
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program);
     };
-  }, [isEnabled]);
+  }, []);
 
   useEffect(() => {
     if (!imageSrc) {
@@ -749,10 +733,6 @@ export default function PixelTrail({
   useEffect(() => {
     engineRef.current?.redraw();
   });
-
-  if (!isEnabled) {
-    return null;
-  }
 
   return (
     <div
