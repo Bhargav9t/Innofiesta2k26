@@ -110,3 +110,4 @@ CREATE POLICY "Allow public view of payment receipts"
     FOR SELECT
     TO anon, authenticated
     USING (bucket_id = 'payment-receipts');
+

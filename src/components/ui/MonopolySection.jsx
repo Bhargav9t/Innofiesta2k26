@@ -400,7 +400,7 @@ export default function MonopolySection() {
               </div>
 
               <a
-                href="#register"
+                href="/register"
                 className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
               >
                 <span>Register for Rolex</span>

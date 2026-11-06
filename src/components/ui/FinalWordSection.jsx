@@ -308,7 +308,7 @@ export default function FinalWordSection() {
                 Solo track • No prior debate credentials required • Open to all college years
               </div>
               <a
-                href="#register"
+                href="/register"
                 className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
               >
                 <span>Register as Solo Orator</span>

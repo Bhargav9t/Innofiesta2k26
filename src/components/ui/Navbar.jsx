@@ -87,7 +87,7 @@ export default function Navbar() {
 
           {/* Quick Register CTA Button */}
           <a
-            href="#register"
+            href="/register"
             className="craft-button !py-1.5 !px-3.5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5 shadow-[2px_2px_0px_#0B0C10]"
           >
             <span>Register</span>

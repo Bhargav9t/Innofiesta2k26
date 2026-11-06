@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import AnimatedRays from './components/ui/animated-rays';
@@ -11,6 +12,7 @@ import FinalWordSection from './components/ui/FinalWordSection';
 import SimCrashSection from './components/ui/SimCrashSection';
 import MasterSchedule from './components/ui/MasterSchedule';
 import AnimatedFooter from './components/ui/AnimatedFooter';
+import RegisterPage from './pages/RegisterPage';
 
 function SiteExperience() {
   const { isLampOn } = useStage();
@@ -102,8 +104,14 @@ function SiteExperience() {
 
 export default function App() {
   return (
-    <StageProvider>
-      <SiteExperience />
-    </StageProvider>
+    <BrowserRouter>
+      <StageProvider>
+        <Routes>
+          <Route path="/" element={<SiteExperience />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="*" element={<SiteExperience />} />
+        </Routes>
+      </StageProvider>
+    </BrowserRouter>
   );
 }

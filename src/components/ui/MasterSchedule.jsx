@@ -7,13 +7,13 @@ import {
   Award,
   Ticket,
   Layers,
+  ArrowRight,
 } from 'lucide-react';
 import {
   masterSchedule,
   festMeta,
 } from '../../data/innofiestaData';
 import FaqAccordion from './faq-accordion';
-import RegistrationCheckout from './RegistrationCheckout';
 
 const FAQS_DATA = [
   {
@@ -274,25 +274,64 @@ export default function MasterSchedule() {
       </section>
 
       {/* ------------------------------------------------------------- */}
-      {/* 3. REGISTRATION PASS FORM & DYNAMIC CHECKOUT (Claymorphic)     */}
+      {/* 3. REGISTRATION PORTAL GATEWAY (Formal & Accredited)          */}
       {/* ------------------------------------------------------------- */}
       <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-5xl mx-auto border-t border-[#C82038]/20">
-        <div className="clay-card !p-8 sm:!p-10 !rounded-3xl border border-[#C82038]/50">
+        <div className="clay-card !p-8 sm:!p-10 !rounded-3xl border border-[#C82038]/50 relative overflow-hidden">
+          {/* Institutional Header Banner */}
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#F04820]" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#F04820]">
-              Official Delegate Registration // Innofiesta 2026
+            <span className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold">
+              Official Delegate Registration Portal // Innofiesta 2026
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#F8FAFC]">
             Claim Your Spot
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#94A3B8] mb-8">
-            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026. Non-elimination format, verified campus residency options, and instant soundstage credentials.
+          <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-2xl leading-relaxed mb-6">
+            Official bonafide registration is hosted on our dedicated accreditation portal. Separate formal dossiers are recorded for each individual teammate with roll number verification, campus residency allocation, and institutional admit passes.
           </p>
 
-          <RegistrationCheckout />
+          {/* Quick Pricing Tier Badges in Clay Insets */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8">
+            {festMeta.registrationFees.map((tier) => (
+              <div
+                key={tier.category}
+                className="clay-inset p-3.5 !rounded-xl border border-white/5"
+              >
+                <div className="font-mono text-lg font-black text-[#F04820]">
+                  {tier.fee}
+                </div>
+                <div className="text-[11px] font-semibold text-[#F8FAFC] mt-0.5 leading-snug">
+                  {tier.category}
+                </div>
+                <div className="text-[10px] text-[#94A3B8] mt-1 font-mono">
+                  {tier.note}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Direct CTA to Official Portal */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#0B0D14] border border-[#0A9574]/40">
+            <div>
+              <div className="font-mono text-xs text-[#0A9574] font-bold uppercase tracking-wider">
+                Official Institutional Letterhead & Multi-Teammate Dossiers
+              </div>
+              <div className="text-xs text-[#94A3B8] mt-0.5">
+                Separate roll numbers, individual department passes, and bank remittance UTR audit.
+              </div>
+            </div>
+
+            <a
+              href="/register"
+              className="craft-button !py-3.5 !px-8 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_4px_20px_rgba(240,72,32,0.4)]"
+            >
+              <span>Open Official Registration Portal</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 

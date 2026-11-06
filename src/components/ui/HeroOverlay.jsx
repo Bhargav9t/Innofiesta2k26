@@ -115,7 +115,7 @@ export default function HeroOverlay() {
           {/* Claymorphic CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#register"
+              href="/register"
               className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2"
             >
               <span>Register Your Spot</span>
