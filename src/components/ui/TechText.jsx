@@ -41,6 +41,9 @@ const TechText = ({
   letterSpacing = -0.05,
   color = 'currentColor',
   accentColor = 'currentColor',
+  wordColors = null,
+  accentColors = null,
+  charColors = null,
   align = 'center',
   reach = 200,
   softness = 0.7,
@@ -77,6 +80,9 @@ const TechText = ({
       letterSpacing,
       color,
       accentColor,
+      wordColors,
+      accentColors,
+      charColors,
       align,
       reach,
       softness,
@@ -199,6 +205,8 @@ const TechText = ({
     const ensureLayout = (s, ink) => {
       const key = [
         s.text,
+        JSON.stringify(s.wordColors || {}),
+        JSON.stringify(s.accentColors || {}),
         family(s),
         s.fontWeight,
         s.fontSize,
@@ -274,6 +282,15 @@ const TechText = ({
       const previous = glyphs;
       glyphs = [];
       let prefix = '';
+
+      const getWordForIdx = (str, idx) => {
+        let start = idx;
+        while (start > 0 && str[start - 1] !== ' ') start--;
+        let end = idx;
+        while (end < str.length && str[end] !== ' ') end++;
+        return str.slice(start, end);
+      };
+
       chars.forEach((char, i) => {
         prefix += char;
         const own = probe.measureText(char);
@@ -289,9 +306,17 @@ const TechText = ({
             y2: baseline + own.actualBoundingBoxDescent
           }
         };
+
+        const currentWord = getWordForIdx(s.text, i);
+        const cleanWord = currentWord.replace(/[.,!?;:]/g, '');
+        const glyphInk = s.wordColors?.[currentWord] || s.wordColors?.[cleanWord] || s.charColors?.[i] || ink;
+        const glyphAccent = s.accentColors?.[currentWord] || s.accentColors?.[cleanWord] || accent;
+
         const kept = previous[glyphs.length];
         glyphs.push({
           ...base,
+          ink: glyphInk,
+          accent: glyphAccent,
           offset: kept?.char === char ? kept.offset : { x: 0, y: 0 },
           velocity: { x: 0, y: 0 },
           outline: 0,
@@ -299,8 +324,8 @@ const TechText = ({
           cells: null,
           assembled: 0,
           index: i,
-          fill: sprite(s, next, base, false, ink),
-          dashes: sprite(s, next, base, true, ink)
+          fill: sprite(s, next, base, false, glyphInk),
+          dashes: sprite(s, next, base, true, glyphInk)
         });
       });
       dragging = -1;
@@ -447,14 +472,15 @@ const TechText = ({
     const drawFrame = (s, accent) => {
       const glyph = glyphs[frame.index];
       if (!glyph || frame.alpha < 0.01) return;
+      const effectiveAccent = glyph.accent || accent;
       const a = frame.alpha;
       const x1 = crisp(frame.x1);
       const y1 = crisp(frame.y1);
       const x2 = crisp(frame.x2);
       const y2 = crisp(frame.y2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = accent;
-      ctx.strokeStyle = accent;
+      ctx.fillStyle = effectiveAccent;
+      ctx.strokeStyle = effectiveAccent;
       ctx.lineWidth = 1;
 
       const moved = Math.hypot(glyph.offset.x, glyph.offset.y);
@@ -492,13 +518,13 @@ const TechText = ({
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      if (s.specks > 0) drawSpecks(s, a, accent);
+      if (s.specks > 0) drawSpecks(s, a, effectiveAccent);
 
       if (!s.labels) return;
       ctx.font = LABEL_FONT;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillStyle = accent;
+      ctx.fillStyle = effectiveAccent;
       ctx.globalAlpha = 0.62 * a;
       const label =
         moved > 1
@@ -991,3 +1017,4 @@ const TechText = ({
 };
 
 export default TechText;
+

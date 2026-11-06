@@ -52,10 +52,10 @@ export default function HeroOverlay() {
         {/* Accessible Semantic Heading for Screen Readers & SEO */}
         <h1 className="sr-only">Where Ideas Get Real. - INNOFIESTA 2026</h1>
 
-        {/* TechText from React Bits: Interactive Wordmark with vector dashed reveal, specks & spring physics */}
+        {/* TechText from React Bits: Interactive Wordmark with Official Logo Colors */}
         <div className="w-full max-w-4xl h-[100px] sm:h-[130px] md:h-[160px] lg:h-[180px] relative -ml-1.5 my-2">
           <TechText
-            text="Where Ideas Get Real"
+            text="Where Ideas Get Real."
             fontFamily="'Playfair Display', Georgia, serif"
             fontWeight={900}
             fontSize={140}
@@ -63,6 +63,22 @@ export default function HeroOverlay() {
             align="left"
             color="#F8FAFC"
             accentColor="#F04820"
+            wordColors={{
+              Where: '#F8FAFC',
+              Ideas: '#F8FAFC',
+              Get: '#F04820',
+              Real: '#0A9574',
+              'Real.': '#0A9574',
+              '.': '#0A9574'
+            }}
+            accentColors={{
+              Where: '#F04820',
+              Ideas: '#F04820',
+              Get: '#C82038',
+              Real: '#0A9574',
+              'Real.': '#0A9574',
+              '.': '#0A9574'
+            }}
             reveal="letter"
             dashLength={4}
             dashGap={2}

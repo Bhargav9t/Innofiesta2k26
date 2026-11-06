@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ShieldCheck, ExternalLink, MapPin, Mail, Trophy } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
 import { cn } from '../../lib/utils';
+import TextPressure from './TextPressure';
 
 const DEFAULT_ASCII_CHARS = '........:::=+xX#0369';
 const HIGHLIGHT_LIFETIME = 320;
@@ -547,36 +548,44 @@ export default function AnimatedFooter({
           </div>
         </div>
 
-        {/* ── Giant Reveal Headings along bottom ───────────────────── */}
-        <div className="pt-16 pb-8 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-6 overflow-hidden">
-          <div className="flex flex-wrap items-baseline gap-3 md:gap-6">
-            {headingLines.map((word, wi) => (
-              <h2
-                key={`${word}-${wi}`}
-                aria-label={word}
-                className="overflow-hidden font-serif font-black leading-none tracking-tight pb-[0.12em] -mb-[0.12em] text-[#F8FAFC]"
-                style={{ fontSize: 'clamp(2.5rem, 11cqw, 8rem)' }}
-              >
-                {Array.from(word).map((ch, ci) => (
-                  <span
-                    key={ci}
-                    data-af-char
-                    aria-hidden="true"
-                    className="inline-block transform-gpu"
-                  >
-                    {ch === ' ' ? '\u00A0' : ch}
-                  </span>
-                ))}
-              </h2>
-            ))}
+        {/* ── Interactive TextPressure from React Bits: INNOFIESTA 2026 ── */}
+        <div className="pt-12 pb-6 flex flex-col items-center justify-center w-full overflow-hidden">
+          <div className="w-full h-[80px] sm:h-[130px] md:h-[180px] lg:h-[220px] relative select-none">
+            <TextPressure
+              text="INNOFIESTA 2026"
+              flex={true}
+              alpha={false}
+              stroke={true}
+              width={true}
+              weight={true}
+              italic={true}
+              radius={0.35}
+              smoothing={0.4}
+              idle="wave"
+              idleSpeed={1.2}
+              clickRipple={true}
+              textColor="#F8FAFC"
+              pressureColor="#F04820"
+              strokeColor="#C82038"
+              strokeWidth={2}
+              minFontSize={32}
+            />
           </div>
 
-          {/* Non-Elimination Seal */}
-          <div className="shrink-0 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#14131B]/85 border border-[#0A9574]/40 shadow-[3px_3px_0px_#0B0C10] font-mono text-xs backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0A9574]" />
-            <div className="flex flex-col">
-              <span className="font-bold text-[#F8FAFC]">100% Non-Elimination</span>
-              <span className="text-[10px] text-[#94A3B8]">All Teams Play All Rounds</span>
+          {/* Interactive Hint & Non-Elimination Seal Bar */}
+          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-3 border-t border-white/5 font-mono text-xs text-[#94A3B8]">
+            <span className="text-[10px] text-[#94A3B8]/75 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F04820] animate-pulse" />
+              Hover & click the title to trigger kinetic variable font pressure waves
+            </span>
+
+            {/* Non-Elimination Seal */}
+            <div className="shrink-0 flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[#14131B]/85 border border-[#0A9574]/40 shadow-[2px_2px_0px_#0B0C10] font-mono text-xs backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#0A9574]" />
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-[#F8FAFC]">100% Non-Elimination</span>
+                <span className="text-[10px] text-[#94A3B8]">● All Teams Play All Rounds</span>
+              </div>
             </div>
           </div>
         </div>
