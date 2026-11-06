@@ -26,6 +26,16 @@ h1, h2, h3, .font-serif {
   --logo-crimson: #C82038;
   --logo-magenta: #9F1239;
   --logo-teal: #0A9574;
+
+  /* Vengeance UI Animated Rays Tokens */
+  --stripe-color: #000000;
+  --rainbow-blue: 217 91% 60%;
+  --rainbow-pink: 330 81% 60%;
+  --rainbow-cyan: 180 77% 50%;
+}
+
+.dark {
+  --stripe-color: #000000;
 }
 
 /* Base Body Setup */
@@ -217,6 +227,36 @@ body {
 
 .stop-motion-float {
   animation: stepFloat 3s steps(6) infinite;
+}
+
+/* ============================================================
+   VENGEANCE UI ANIMATED RAYS & AURORA ANIMATIONS
+   ============================================================ */
+@keyframes aurora-smooth-bg {
+  from {
+    background-position: 50% 50%, 50% 50%;
+  }
+  to {
+    background-position: 350% 50%, 350% 50%;
+  }
+}
+
+@keyframes aurora-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animate-aurora-bg {
+  animation: aurora-smooth-bg 45s linear infinite;
+}
+
+.animate-aurora-blink {
+  animation: aurora-blink 2s ease-in-out infinite;
 }
 
 /* ============================================================

@@ -34,7 +34,7 @@ export default function HeroOverlay() {
   }, []);
 
   return (
-    <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-32 pb-20 max-w-7xl mx-auto">
+    <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-36 sm:pt-40 md:pt-44 lg:pt-48 pb-20 max-w-7xl mx-auto">
       {/* Top Left: Stitched Badge & Main Headline */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}

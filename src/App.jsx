@@ -1,6 +1,8 @@
-import React from 'react';
-import { StageProvider } from './context/StageContext';
+import React, { useState } from 'react';
+import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import AnimatedRays from './components/ui/animated-rays';
+import InteractiveHangingLamp from './components/ui/InteractiveHangingLamp';
 import Navbar from './components/ui/Navbar';
 import HeroOverlay from './components/ui/HeroOverlay';
 import MonopolySection from './components/ui/MonopolySection';
@@ -10,16 +12,40 @@ import MasterSchedule from './components/ui/MasterSchedule';
 import AnimatedFooter from './components/ui/AnimatedFooter';
 
 function SiteExperience() {
+  const { isLampOn } = useStage();
+  const [pullProgress, setPullProgress] = useState(0);
+
+  // When dragging the string down, rays become visible and scale up in intensity!
+  // When lamp is ON, full intensity is maintained!
+  const isRaysActive = isLampOn || pullProgress > 0.04;
+  const currentIntensity = isLampOn ? 1 : Math.max(0.25, pullProgress);
+
   return (
     <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#C82038] selection:text-[#FFF1F2] overflow-x-hidden">
-      {/* Subtle Ambient Background Gradients */}
+      {/* 1. Vengeance UI Animated Rays Background (Radiates from the overhead lamp) */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <AnimatedRays
+          active={isRaysActive}
+          intensity={currentIntensity}
+          maskOrigin="50% 0%"
+          variant="brand"
+          className="w-full h-full"
+        />
+      </div>
+
+      {/* Subtle Ambient Background Gradients */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
         <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#F04820]/10 blur-[120px]" />
         <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#C82038]/10 blur-[140px]" />
         <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#0A9574]/8 blur-[130px]" />
       </div>
 
-      {/* Clean Web UI Content Layer */}
+      {/* 2. Interactive Overhead Hanging Lamp with Draggable Pull String */}
+      <ErrorBoundary>
+        <InteractiveHangingLamp onPullProgress={setPullProgress} />
+      </ErrorBoundary>
+
+      {/* 3. Clean Web UI Content Layer */}
       <div className="relative z-10 w-full">
         <ErrorBoundary>
           <Navbar />
