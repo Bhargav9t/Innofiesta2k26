@@ -199,11 +199,11 @@ export default function MasterSchedule() {
           </p>
         </div>
 
-        {/* 3 Track Award Cards in Tactile Claymorphism */}
+        {/* 3 Track Award Cards in Dark Brutalism */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Rolex */}
-          <div className="clay-card !p-8 !rounded-2xl border-2 border-[#F04820]/60 relative md:-translate-y-3">
-            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold shadow-[0_2px_8px_rgba(240,72,32,0.4)]">
+          <div className="clay-card !p-8 border-2 border-[#F04820] relative md:-translate-y-3 shadow-[6px_6px_0px_#F04820]">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               AB GROUND 6M×6M CANVAS
             </div>
             <Trophy className="w-12 h-12 text-[#F04820] mb-4" />
@@ -230,8 +230,8 @@ export default function MasterSchedule() {
           </div>
 
           {/* Card 2: The Final Word */}
-          <div className="clay-card !p-8 !rounded-2xl border border-[#9F1239]/50 relative">
-            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#9F1239]/20 border border-[#9F1239]/50 text-[#C82038] font-mono text-[10px] font-bold">
+          <div className="clay-card !p-8 border-2 border-[#9F1239] relative shadow-[4px_4px_0px_#000000]">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#9F1239]/20 border border-[#9F1239] text-[#C82038] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               VENUE: F04 / G04
             </div>
             <Award className="w-10 h-10 text-[#C82038] mb-4" />
@@ -241,7 +241,7 @@ export default function MasterSchedule() {
             <div className="font-mono text-xs text-[#C82038] mt-1 mb-4">
               Solo Rhetoric, Debate & Crisis Improvisation
             </div>
-            <ul className="space-y-2 text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#25202B]">
+            <ul className="space-y-2 text-xs font-mono text-[#94A3B8] pt-4 border-t border-white/10">
               <li>✓ <strong>Overall Winner & Runner-up</strong></li>
               <li>✓ <strong>Best Speaker</strong> (Round 1 Elocution)</li>
               <li>✓ <strong>Best Debater</strong> (Round 2 Cross-Exam)</li>
@@ -251,8 +251,8 @@ export default function MasterSchedule() {
           </div>
 
           {/* Card 3: SIM-CRASH */}
-          <div className="clay-card-teal !p-8 !rounded-2xl border border-[#0A9574]/50 relative">
-            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#0A9574]/20 border border-[#0A9574]/50 text-[#0A9574] font-mono text-[10px] font-bold">
+          <div className="clay-card-teal !p-8 border-2 border-[#0A9574] relative shadow-[4px_4px_0px_#000000]">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#0A9574]/20 border border-[#0A9574] text-[#0A9574] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               VENUE: F09
             </div>
             <Award className="w-10 h-10 text-[#0A9574] mb-4" />
@@ -262,7 +262,7 @@ export default function MasterSchedule() {
             <div className="font-mono text-xs text-[#0A9574] mt-1 mb-4">
               Interdisciplinary Safety State-Machine Hackathon
             </div>
-            <ul className="space-y-2 text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#25202B]">
+            <ul className="space-y-2 text-xs font-mono text-[#94A3B8] pt-4 border-t border-white/10">
               <li>✓ <strong>Overall Winner & Runner-up</strong></li>
               <li>✓ <strong>Best System Architecture</strong> (Round 1)</li>
               <li>✓ <strong>Best Simulation Build</strong> (Round 2)</li>
@@ -277,7 +277,7 @@ export default function MasterSchedule() {
       {/* 3. REGISTRATION PORTAL GATEWAY (Formal & Accredited)          */}
       {/* ------------------------------------------------------------- */}
       <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-5xl mx-auto border-t border-[#C82038]/20">
-        <div className="clay-card !p-8 sm:!p-10 !rounded-3xl border border-[#C82038]/50 relative overflow-hidden">
+        <div className="clay-card !p-8 sm:!p-10 border-2 border-[#C82038] relative overflow-hidden shadow-[6px_6px_0px_#000000]">
           {/* Institutional Header Banner */}
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#F04820]" />

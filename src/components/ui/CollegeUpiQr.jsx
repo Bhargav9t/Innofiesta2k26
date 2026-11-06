@@ -19,7 +19,7 @@ export default function CollegeUpiQr({
   };
 
   return (
-    <div className="clay-card !p-5 sm:!p-6 !rounded-2xl border border-[#F04820]/30 w-full flex flex-col items-center text-center">
+    <div className="clay-card !p-5 sm:!p-6 w-full flex flex-col items-center text-center">
       {/* College & Fest Header Banner */}
       <div className="flex items-center gap-2 mb-2 font-mono text-[11px] text-[#0A9574] uppercase tracking-wider font-semibold">
         <ShieldCheck className="w-4 h-4 text-[#0A9574]" />
@@ -29,12 +29,12 @@ export default function CollegeUpiQr({
       <h4 className="font-serif font-black text-lg sm:text-xl text-[#F8FAFC]">
         Scan to Pay with Any UPI App
       </h4>
-      <p className="text-xs text-[#94A3B8] max-w-sm mt-0.5 mb-4">
+      <p className="text-xs text-[#94A3B8] max-w-sm mt-0.5 mb-4 font-mono">
         {collegeName} (IUCEE-EWB Chapter). All payments are audited via 12-digit bank UTR numbers.
       </p>
 
       {/* Prominent Amount Display Plaque */}
-      <div className="clay-inset px-6 py-2.5 !rounded-xl border border-white/10 mb-5 flex items-baseline gap-2">
+      <div className="clay-inset px-6 py-2.5 mb-5 flex items-baseline gap-2">
         <span className="font-mono text-xs uppercase tracking-widest text-[#94A3B8]">
           Exact Payable Amount:
         </span>
@@ -44,7 +44,7 @@ export default function CollegeUpiQr({
       </div>
 
       {/* QR Code Presentation Frame (High contrast White Plaque for reliable scanner optics) */}
-      <div className="relative p-4 rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.6)] border-4 border-[#25202B] max-w-[260px] w-full aspect-square flex flex-col items-center justify-center group">
+      <div className="relative p-4 rounded-md bg-white border-4 border-black max-w-[260px] w-full aspect-square flex flex-col items-center justify-center group shadow-[4px_4px_0px_#000000]">
         {/* SVG QR Code Illustration with HITAM Brand Center Shield */}
         <svg
           viewBox="0 0 200 200"
@@ -142,16 +142,16 @@ export default function CollegeUpiQr({
         </svg>
 
         {/* Floating Scan Label */}
-        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0B0C10] text-[#0A9574] border border-[#0A9574]/40 font-mono text-[9px] uppercase tracking-wider font-bold whitespace-nowrap">
+        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded bg-[#0B0C10] text-[#0A9574] border border-[#0A9574] font-mono text-[9px] uppercase tracking-wider font-bold whitespace-nowrap shadow-[2px_2px_0px_#000000]">
           UPI ID: {upiId}
         </div>
       </div>
 
-      {/* Mobile UPI Direct Tap-to-Pay Button (Phones cannot scan the QR on their own screen) */}
+      {/* Mobile UPI Direct Tap-to-Pay Button */}
       <div className="w-full mt-4 sm:hidden">
         <a
           href={upiUri}
-          className="w-full py-3.5 px-4 rounded-xl font-bold bg-gradient-to-r from-[#F04820] to-[#C82038] text-white flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(240,72,32,0.4)] active:scale-[0.98] transition-transform text-sm font-sans"
+          className="w-full py-3.5 px-4 rounded font-bold bg-[#F04820] text-white flex items-center justify-center gap-2 border-2 border-white shadow-[4px_4px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000000] transition-all text-sm font-mono uppercase tracking-wider"
         >
           <Smartphone className="w-4 h-4 text-white" />
           <span>Tap to Pay ₹{amount} with UPI App</span>

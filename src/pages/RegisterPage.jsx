@@ -414,12 +414,12 @@ export default function RegisterPage() {
               return (
                 <div key={step.label} className="flex items-center gap-2">
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${
+                    className={`w-7 h-7 rounded flex items-center justify-center font-bold text-xs border ${
                       isDone
-                        ? 'bg-[#0A9574] text-white'
+                        ? 'bg-[#0A9574] text-white border-[#0A9574] shadow-[2px_2px_0px_#000000]'
                         : isActive
-                        ? 'bg-[#F04820] text-white shadow-[0_0_12px_rgba(240,72,32,0.6)]'
-                        : 'bg-[#14131B] text-[#94A3B8] border border-white/10'
+                        ? 'bg-[#F04820] text-white border-white shadow-[2px_2px_0px_#000000]'
+                        : 'bg-[#14131B] text-[#94A3B8] border-white/20'
                     }`}
                   >
                     {isDone ? '✓' : step.num}
@@ -493,10 +493,10 @@ export default function RegisterPage() {
                         setTrack(trk.id);
                         setRegMode(trk.mode);
                       }}
-                      className={`clay-inset p-4 !rounded-xl cursor-pointer border transition-all flex flex-col justify-between ${
+                      className={`clay-inset p-4 cursor-pointer border-2 transition-all flex flex-col justify-between ${
                         isSelected
-                          ? '!border-[#0A9574] bg-[#0E1714] shadow-[0_0_16px_rgba(10,149,116,0.2)]'
-                          : 'border-white/10 hover:border-white/20'
+                          ? '!border-[#0A9574] bg-[#0E1714] shadow-[3px_3px_0px_#0A9574]'
+                          : 'border-white/10 hover:border-white/30 shadow-[2px_2px_0px_#000000]'
                       }`}
                     >
                       <div>
@@ -587,9 +587,9 @@ export default function RegisterPage() {
                           setTeamSize(size);
                           if (activeTeammateTab >= size) setActiveTeammateTab(0);
                         }}
-                        className={`px-4 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-4 py-1.5 rounded font-mono text-xs font-bold transition-all cursor-pointer border ${
                           teamSize === size
-                            ? 'bg-[#F04820] text-white shadow-[0_0_12px_rgba(240,72,32,0.4)]'
+                            ? 'bg-[#F04820] text-white border-white shadow-[2px_2px_0px_#000000]'
                             : 'clay-inset text-[#94A3B8] hover:text-[#F8FAFC]'
                         }`}
                       >
@@ -602,7 +602,7 @@ export default function RegisterPage() {
             </div>
 
             {/* Section 2: SEPARATE INDIVIDUAL REGISTRATION FOR EACH TEAMMATE */}
-            <div className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-6">
+            <div className="clay-card !p-6 sm:!p-8 border border-white/10 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
                   <div className="font-mono text-xs uppercase tracking-wider text-[#0A9574] font-bold">
@@ -613,13 +613,13 @@ export default function RegisterPage() {
                       ? 'Solo Orator Formal Credentials'
                       : 'Separate Credentials Recorded for Each Teammate'}
                   </h3>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#94A3B8] mt-0.5 font-mono">
                     Every member must be registered with their bonafide college roll number, department, and contact details.
                   </p>
                 </div>
 
                 {regMode === 'TEAM' && (
-                  <span className="font-mono text-xs text-[#0A9574] px-3 py-1 rounded-full bg-[#0A9574]/20 border border-[#0A9574]/40 font-bold self-start sm:self-auto">
+                  <span className="font-mono text-xs text-[#0A9574] px-3 py-1 rounded bg-[#0A9574]/20 border border-[#0A9574] font-bold self-start sm:self-auto shadow-[2px_2px_0px_#000000]">
                     {teamSize} Distinct Passes Issued
                   </span>
                 )}
@@ -627,7 +627,7 @@ export default function RegisterPage() {
 
               {/* Dossier Tabs (One tab per Teammate - Horizontally scrollable on mobile) */}
               {regMode === 'TEAM' && (
-                <div className="flex items-center gap-2 p-1.5 rounded-2xl clay-inset overflow-x-auto scrollbar-none flex-nowrap sm:flex-wrap">
+                <div className="flex items-center gap-2 p-1.5 rounded clay-inset overflow-x-auto scrollbar-none flex-nowrap sm:flex-wrap">
                   {teammates.slice(0, teamSize).map((member, idx) => {
                     const isActive = activeTeammateTab === idx;
                     const isFilled = member.fullName.trim() && member.rollNumber.trim();
@@ -636,10 +636,10 @@ export default function RegisterPage() {
                         key={idx}
                         type="button"
                         onClick={() => setActiveTeammateTab(idx)}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs whitespace-nowrap transition-all cursor-pointer ${
+                        className={`flex items-center gap-2 px-4 py-2 rounded font-mono text-xs whitespace-nowrap transition-all cursor-pointer border ${
                           isActive
-                            ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-white font-bold shadow-[0_2px_10px_rgba(240,72,32,0.4)]'
-                            : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                            ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                            : 'border-transparent text-[#94A3B8] hover:text-[#F8FAFC]'
                         }`}
                       >
                         <span>
@@ -796,10 +796,10 @@ export default function RegisterPage() {
                             key={cat.id}
                             type="button"
                             onClick={() => updateCurrent('participantType', cat.id)}
-                            className={`p-2.5 rounded-xl clay-inset text-left border transition-all cursor-pointer ${
+                            className={`p-2.5 rounded clay-inset text-left border-2 transition-all cursor-pointer ${
                               currentMember.participantType === cat.id
-                                ? '!border-[#F04820] bg-[#1E1726]'
-                                : 'border-white/5 hover:border-white/20'
+                                ? '!border-[#F04820] bg-[#1E1726] shadow-[2px_2px_0px_#F04820]'
+                                : 'border-white/10 hover:border-white/25 shadow-[2px_2px_0px_#000000]'
                             }`}
                           >
                             <span className="font-mono font-bold text-xs text-[#F04820] block">
@@ -815,25 +815,25 @@ export default function RegisterPage() {
 
                     {/* Individual Accommodation (If External) */}
                     {currentMember.participantType === 'EXTERNAL' && (
-                      <div className="p-4 rounded-xl bg-[#0B0D14] border border-white/10 space-y-3">
+                      <div className="p-4 rounded bg-[#0B0D14] border-2 border-white/15 space-y-3 shadow-[2px_2px_0px_#000000]">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
                             <span className="font-serif font-bold text-xs sm:text-sm text-[#F8FAFC]">
                               Does this teammate require campus accommodation?
                             </span>
-                            <span className="text-[11px] text-[#94A3B8] block">
+                            <span className="text-[11px] text-[#94A3B8] block font-mono">
                               Outstation delegates can independently choose their residency needs.
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-1.5 clay-inset p-1 rounded-lg w-fit">
+                          <div className="flex items-center gap-1.5 clay-inset p-1 rounded w-fit">
                             <button
                               type="button"
                               onClick={() => updateCurrent('needsAccommodation', false)}
-                              className={`px-3 py-1 rounded font-mono text-xs cursor-pointer ${
+                              className={`px-3 py-1 rounded font-mono text-xs cursor-pointer border ${
                                 !currentMember.needsAccommodation
-                                  ? 'bg-[#F04820] text-white font-bold'
-                                  : 'text-[#94A3B8]'
+                                  ? 'bg-[#F04820] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                                  : 'text-[#94A3B8] border-transparent'
                               }`}
                             >
                               No Stay
@@ -841,10 +841,10 @@ export default function RegisterPage() {
                             <button
                               type="button"
                               onClick={() => updateCurrent('needsAccommodation', true)}
-                              className={`px-3 py-1 rounded font-mono text-xs cursor-pointer ${
+                              className={`px-3 py-1 rounded font-mono text-xs cursor-pointer border ${
                                 currentMember.needsAccommodation
-                                  ? 'bg-[#0A9574] text-white font-bold'
-                                  : 'text-[#94A3B8]'
+                                  ? 'bg-[#0A9574] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                                  : 'text-[#94A3B8] border-transparent'
                               }`}
                             >
                               Reserve Stay
@@ -853,13 +853,13 @@ export default function RegisterPage() {
                         </div>
 
                         {currentMember.needsAccommodation && (
-                          <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/5">
+                          <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-white/10">
                             <div
                               onClick={() => updateCurrent('accommodationCategory', 'HOSTEL')}
-                              className={`clay-inset p-3 !rounded-xl cursor-pointer border ${
+                              className={`clay-inset p-3 rounded cursor-pointer border-2 transition-all ${
                                 currentMember.accommodationCategory === 'HOSTEL'
-                                  ? '!border-[#0A9574] bg-[#0E1714]'
-                                  : 'border-white/5'
+                                  ? '!border-[#0A9574] bg-[#0E1714] shadow-[3px_3px_0px_#0A9574]'
+                                  : 'border-white/10 shadow-[2px_2px_0px_#000000]'
                               }`}
                             >
                               <div className="flex items-center justify-between text-xs font-bold text-[#F8FAFC]">
@@ -871,10 +871,10 @@ export default function RegisterPage() {
 
                             <div
                               onClick={() => updateCurrent('accommodationCategory', 'HOTEL')}
-                              className={`clay-inset p-3 !rounded-xl cursor-pointer border ${
+                              className={`clay-inset p-3 rounded cursor-pointer border-2 transition-all ${
                                 currentMember.accommodationCategory === 'HOTEL'
-                                  ? '!border-[#F04820] bg-[#1E1726]'
-                                  : 'border-white/5'
+                                  ? '!border-[#F04820] bg-[#1E1726] shadow-[3px_3px_0px_#F04820]'
+                                  : 'border-white/10 shadow-[2px_2px_0px_#000000]'
                               }`}
                             >
                               <div className="flex items-center justify-between text-xs font-bold text-[#F8FAFC]">
@@ -935,7 +935,7 @@ export default function RegisterPage() {
         {/* ------------------------------------------------------------- */}
         {currentStep === 2 && (
           <div className="space-y-6">
-            <div className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-[#F04820]/40">
+            <div className="clay-card !p-6 sm:!p-8 border-2 border-[#F04820]">
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                 <div>
                   <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold">
@@ -944,11 +944,11 @@ export default function RegisterPage() {
                   <h3 className="font-serif font-black text-2xl text-[#F8FAFC] mt-0.5">
                     Consolidated Team Credentials Breakdown
                   </h3>
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#94A3B8] font-mono">
                     Institution: <strong className="text-[#F8FAFC]">{institution}</strong> • Track: <strong className="text-[#0A9574]">{track}</strong> {teamName ? `• Team: ${teamName}` : ''}
                   </p>
                 </div>
-                <div className="font-mono text-xs px-3 py-1 rounded-full bg-[#0A9574]/20 border border-[#0A9574]/40 text-[#0A9574] font-bold">
+                <div className="font-mono text-xs px-3 py-1 rounded bg-[#0A9574]/20 border border-[#0A9574] text-[#0A9574] font-bold shadow-[2px_2px_0px_#000000]">
                   {activeMembers.length} Credential Passes
                 </div>
               </div>
@@ -958,13 +958,13 @@ export default function RegisterPage() {
                 {activeMembers.map((member, idx) => {
                   const fin = membersFinancials[idx];
                   return (
-                    <div key={idx} className="clay-inset p-3.5 !rounded-xl space-y-2 border border-white/5">
-                      <div className="flex items-start justify-between gap-2 border-b border-white/5 pb-2">
+                    <div key={idx} className="clay-inset p-3.5 space-y-2 border-2 border-white/10 shadow-[2px_2px_0px_#000000]">
+                      <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-2">
                         <div>
                           <strong className="text-[#F8FAFC] text-sm block">{member.fullName}</strong>
                           <span className="text-[10px] text-[#94A3B8] font-mono">{member.role}</span>
                         </div>
-                        <span className="font-mono text-xs text-[#F04820] font-bold px-2 py-0.5 rounded bg-[#F04820]/15 whitespace-nowrap">
+                        <span className="font-mono text-xs text-[#F04820] font-bold px-2 py-0.5 rounded bg-[#F04820]/15 border border-[#F04820]/40 whitespace-nowrap">
                           {member.rollNumber}
                         </span>
                       </div>
@@ -987,7 +987,7 @@ export default function RegisterPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1 border-t border-white/5">
+                      <div className="flex items-center justify-between pt-1 border-t border-white/10">
                         <span className="font-mono text-xs text-[#94A3B8]">Dossier Subtotal:</span>
                         <span className="font-mono font-black text-base text-[#F8FAFC]">₹{fin.total}</span>
                       </div>
@@ -996,7 +996,7 @@ export default function RegisterPage() {
                 })}
 
                 {/* Mobile Grand Total Summary Banner */}
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#1C1824] to-[#12131C] border border-[#F04820]/40 flex items-center justify-between">
+                <div className="p-3.5 rounded bg-[#0B0D14] border-2 border-[#F04820] shadow-[3px_3px_0px_#000000] flex items-center justify-between">
                   <span className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
                     Consolidated Total
                   </span>
@@ -1248,8 +1248,8 @@ export default function RegisterPage() {
         {currentStep === 4 && stampedResult && (
           <div className="space-y-8">
             {/* Confirmation Banner */}
-            <div className="clay-card !p-8 !rounded-3xl border-2 border-[#0A9574] text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#0A9574]/20 border-2 border-[#0A9574] flex items-center justify-center text-[#0A9574] mx-auto shadow-[0_0_24px_rgba(10,149,116,0.4)]">
+            <div className="clay-card !p-8 border-2 border-[#0A9574] text-center space-y-4 shadow-[6px_6px_0px_#0A9574]">
+              <div className="w-16 h-16 rounded bg-[#0A9574]/20 border-2 border-[#0A9574] flex items-center justify-center text-[#0A9574] mx-auto shadow-[3px_3px_0px_#000000]">
                 <CheckCircle className="w-9 h-9" />
               </div>
 
@@ -1260,14 +1260,14 @@ export default function RegisterPage() {
                 <h2 className="text-2xl sm:text-3xl font-serif font-black text-[#F8FAFC] mt-1">
                   Soundstage Passes Issued & Stamped!
                 </h2>
-                <p className="text-xs sm:text-sm text-[#94A3B8] max-w-xl mx-auto mt-1.5">
+                <p className="text-xs sm:text-sm text-[#94A3B8] max-w-xl mx-auto mt-1.5 font-mono">
                   Registration recorded for <strong className="text-[#F8FAFC]">{stampedResult.master.teamName || stampedResult.master.fullName}</strong> from{' '}
                   <strong className="text-[#F8FAFC]">{stampedResult.master.institution}</strong>.
                 </p>
               </div>
 
               {/* Master Team Credential Bar */}
-              <div className="inline-block p-4 rounded-2xl clay-inset border border-[#C82038]/40 shadow-inner">
+              <div className="inline-block p-4 rounded clay-inset border-2 border-[#C82038] shadow-[3px_3px_0px_#000000]">
                 <div className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-widest">
                   MASTER TEAM REGISTRATION CREDENTIAL:
                 </div>
@@ -1280,7 +1280,7 @@ export default function RegisterPage() {
               </div>
 
               {/* Email Dispatch Notice */}
-              <div className="p-3.5 rounded-xl bg-[#0A9574]/15 border border-[#0A9574]/40 max-w-xl mx-auto text-xs text-[#F8FAFC] font-sans">
+              <div className="p-3.5 rounded bg-[#0A9574]/15 border-2 border-[#0A9574] max-w-xl mx-auto text-xs text-[#F8FAFC] font-mono shadow-[2px_2px_0px_#000000]">
                 <strong>Individual Emails Dispatched:</strong> Official confirmation tickets with entrance barcodes have been dispatched separately to each registered teammate's email address.
               </div>
 
@@ -1289,7 +1289,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:border-[#F04820] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded clay-inset text-xs font-mono text-[#F8FAFC] border-2 border-white/20 hover:border-[#F04820] transition-colors cursor-pointer shadow-[3px_3px_0px_#000000]"
                 >
                   <Printer className="w-4 h-4 text-[#F04820]" />
                   <span>Print All Team Passes (PDF)</span>
@@ -1308,7 +1308,7 @@ export default function RegisterPage() {
                 {stampedResult.members.map((member, mIdx) => (
                   <div
                     key={mIdx}
-                    className="clay-card !p-5 !rounded-2xl border border-white/15 relative overflow-hidden bg-gradient-to-br from-[#14131B] to-[#0B0D14]"
+                    className="clay-card !p-5 border-2 border-white/20 relative overflow-hidden bg-[#12131C] shadow-[4px_4px_0px_#000000]"
                   >
                     {/* Watermark Crest */}
                     <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">

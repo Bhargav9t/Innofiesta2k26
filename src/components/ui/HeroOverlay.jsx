@@ -106,8 +106,8 @@ export default function HeroOverlay() {
             />
           </div>
 
-          {/* Claymorphic Hero Synopsis Card */}
-          <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans clay-card !p-4 sm:!p-5 !rounded-2xl">
+          {/* Brutalist Hero Synopsis Card */}
+          <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans clay-card !p-4 sm:!p-5">
             The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
             Turn UN SDG problems into prototypes in <strong className="text-[#F8FAFC]">Rolex</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F8FAFC]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F8FAFC]">SIM-CRASH</strong>.
           </p>
@@ -219,7 +219,7 @@ export default function HeroOverlay() {
             ].map((unit) => (
               <div
                 key={unit.label}
-                className="clay-card !p-2.5 sm:!p-3.5 text-center !rounded-2xl relative overflow-hidden group"
+                className="clay-card !p-2.5 sm:!p-3.5 text-center relative overflow-hidden group"
               >
                 {/* Horizontal split-flap mechanical crease */}
                 <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-black/40 z-10" />
@@ -235,9 +235,9 @@ export default function HeroOverlay() {
           </div>
         </div>
 
-        {/* Quick Highlights Strip in Claymorphic Cards */}
+        {/* Quick Highlights Strip in Brutalist Cards */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="clay-card-teal !py-3 !px-4 flex items-center gap-3 !rounded-2xl">
+          <div className="clay-card-teal !py-3 !px-4 flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#0A9574]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">100% Non-Elimination</div>
@@ -245,7 +245,7 @@ export default function HeroOverlay() {
             </div>
           </div>
 
-          <div className="clay-card !py-3 !px-4 flex items-center gap-3 !rounded-2xl">
+          <div className="clay-card !py-3 !px-4 flex items-center gap-3">
             <Award className="w-5 h-5 text-[#F04820]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">{festMeta.stats.awardsCashPool}</div>
