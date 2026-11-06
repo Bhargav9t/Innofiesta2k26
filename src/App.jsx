@@ -4,7 +4,7 @@ import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import AnimatedRays from './components/ui/animated-rays';
 import InteractiveHangingLamp from './components/ui/InteractiveHangingLamp';
-import PixelTrail from './components/ui/PixelTrail';
+import Crosshair from './components/ui/Crosshair';
 import Navbar from './components/ui/Navbar';
 import HeroOverlay from './components/ui/HeroOverlay';
 import MonopolySection from './components/ui/MonopolySection';
@@ -41,26 +41,6 @@ function SiteExperience() {
         <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#F04820]/10 blur-[120px]" />
         <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#C82038]/10 blur-[140px]" />
         <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#0A9574]/8 blur-[130px]" />
-      </div>
-
-      {/* 2. Interactive PixelTrail (Ultra-performant, Lightweight Ember & Aurora Cursor Trail) */}
-      <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
-        <PixelTrail
-          gridSize={85}
-          trailSize={0.015}
-          maxAge={180}
-          interpolate={3}
-          color="#F04820"
-          trailColor="#0A9574"
-          gooeyFilter={false}
-          dpr={1}
-          shape="square"
-          decay="fade"
-          sparkle={0.1}
-          shine={0.4}
-          glow={0.25}
-          clickBurst={true}
-        />
       </div>
 
       {/* 2. Interactive Overhead Hanging Lamp with Draggable Pull String */}
@@ -105,6 +85,14 @@ function SiteExperience() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Crosshair
+        color="#ffffff"
+        targetEffect="lock"
+        thickness={1}
+        opacity={0.85}
+        smoothing={0.35}
+        showCoordinates
+      />
       <StageProvider>
         <Routes>
           <Route path="/" element={<SiteExperience />} />

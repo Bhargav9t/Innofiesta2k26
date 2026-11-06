@@ -293,26 +293,6 @@ export default function MasterSchedule() {
             Official bonafide registration is hosted on our dedicated accreditation portal. Separate formal dossiers are recorded for each individual teammate with roll number verification, campus residency allocation, and institutional admit passes.
           </p>
 
-          {/* Quick Pricing Tier Badges in Clay Insets */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8">
-            {festMeta.registrationFees.map((tier) => (
-              <div
-                key={tier.category}
-                className="clay-inset p-3.5 !rounded-xl border border-white/5"
-              >
-                <div className="font-mono text-lg font-black text-[#F04820]">
-                  {tier.fee}
-                </div>
-                <div className="text-[11px] font-semibold text-[#F8FAFC] mt-0.5 leading-snug">
-                  {tier.category}
-                </div>
-                <div className="text-[10px] text-[#94A3B8] mt-1 font-mono">
-                  {tier.note}
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Direct CTA to Official Portal */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#0B0D14] border border-[#0A9574]/40">
             <div>
