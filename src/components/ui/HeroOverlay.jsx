@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
+import TechText from './TechText';
 
 // Target Fest Date: 18 December 2026
 const TARGET_DATE = new Date(festMeta.startDate).getTime();
@@ -48,32 +49,33 @@ export default function HeroOverlay() {
           <span>{festMeta.dates} • {festMeta.organizer.name}</span>
         </div>
 
-        {/* Headline Styled Directly from the INNOFIESTA Logo */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black text-[#F8FAFC] tracking-tight leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-          Where Ideas <br />
-          <span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(240,72,32,0.35)]">
-            Get
-          </span>{' '}
-          <span className="text-[#0A9574] drop-shadow-[0_0_20px_rgba(10,149,116,0.4)]">
-            Real
-          </span>
-          <span className="relative inline-block text-[#0A9574]">
-            .
-            <svg
-              className="absolute -bottom-2 left-0 w-full h-3 text-[#C82038]"
-              viewBox="0 0 100 12"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,8 Q50,0 100,8"
-                stroke="currentColor"
-                strokeWidth="3.5"
-                fill="none"
-                strokeDasharray="4 3"
-              />
-            </svg>
-          </span>
-        </h1>
+        {/* Accessible Semantic Heading for Screen Readers & SEO */}
+        <h1 className="sr-only">Where Ideas Get Real. - INNOFIESTA 2026</h1>
+
+        {/* TechText from React Bits: Interactive Wordmark with vector dashed reveal, specks & spring physics */}
+        <div className="w-full max-w-4xl h-[100px] sm:h-[130px] md:h-[160px] lg:h-[180px] relative -ml-1.5 my-2">
+          <TechText
+            text="Where Ideas Get Real"
+            fontFamily="'Playfair Display', Georgia, serif"
+            fontWeight={900}
+            fontSize={140}
+            letterSpacing={-0.03}
+            align="left"
+            color="#F8FAFC"
+            accentColor="#F04820"
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            specks={15}
+            intro="none"
+            introDuration={2}
+            clickKick
+            draggable
+            selection
+            labels
+            guides={false}
+          />
+        </div>
 
         <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans bg-[#0B0C10]/70 p-3.5 rounded-xl backdrop-blur-sm border border-[#25202B]/60">
           The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
