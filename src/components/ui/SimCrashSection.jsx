@@ -68,7 +68,7 @@ export default function SimCrashSection() {
               Team Size
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
-              3–5 Systems Engineers
+              Teams of 3–4 • Non-Elimination
             </div>
           </div>
         </div>
@@ -333,7 +333,7 @@ export default function SimCrashSection() {
                   03 // Team Structure
                 </div>
                 <p className="text-xs text-[#94A3B8] leading-relaxed">
-                  Teams of 3–5 undergraduate or postgraduate engineers across Mech, EEE, ECE, and CSE streams.
+                  Teams of 3–4 participants (maximum 4 per team) across Mech, EEE, ECE, and CSE streams. 100% non-elimination.
                 </p>
               </div>
             </div>

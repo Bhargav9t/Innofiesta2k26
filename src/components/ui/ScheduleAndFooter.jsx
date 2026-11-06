@@ -24,7 +24,7 @@ import {
 const FAQS_DATA = [
   {
     q: 'What is the non-elimination policy at Innofiesta 2026?',
-    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (Innovation Monopoly, The Final Word, and SimCrash) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iteration, and hands-on exposure from start to finish.',
+    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (Rolex, The Final Word, and SIM-CRASH) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iteration, and hands-on exposure from start to finish.',
   },
   {
     q: 'When and where is Innofiesta 2026 being held?',
@@ -32,15 +32,15 @@ const FAQS_DATA = [
   },
   {
     q: 'What are the three flagship competition tracks?',
-    a: '1) Innovation Monopoly: A board-game engineering experience where 6 teams turn UN SDG challenges into prototypes. 2) The Final Word: An individual 3-round speech, solo debate, and improvised rhetoric arena. 3) SimCrash: A software-based hackathon where teams architect and live-test safety state machines under injected disaster crash scenarios.',
+    a: '1) Rolex (formerly Innovation Monopoly): A high-energy sprint on a 6m×6m floor canvas at AB Ground where teams roll jumbo foam dice for 10 UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad. 2) The Final Word: An individual 3-round speech, solo debate, and improvised rhetoric arena. 3) SIM-CRASH: A software-based hackathon where teams architect and live-test safety state machines under injected disaster crash scenarios.',
   },
   {
     q: 'Do teams need to bring physical hardware for SimCrash?',
-    a: 'No physical hardware is required for SimCrash. The entire track is simulation-based; teams build decision logic and state-machine controllers in virtual environments (such as Wokwi, Tinkercad, Python SimPy, or Proteus). Judges inject live virtual crash scenarios during Round 3.',
+    a: 'No physical hardware is required for SIM-CRASH. The entire track is simulation-based; teams build decision logic and state-machine controllers in virtual environments (such as Wokwi, Tinkercad, Python SimPy, or Proteus). Judges inject live virtual crash scenarios during Round 3.',
   },
   {
     q: 'Who is eligible to participate and how are teams formed?',
-    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. Innovation Monopoly teams consist of 4–5 members, SimCrash teams consist of 3–5 members, and The Final Word is a solo/individual track.',
+    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. Rolex teams consist of 3–4 members, SIM-CRASH teams consist of 3–4 members, and The Final Word is a solo/individual track.',
   },
   {
     q: 'Are food and accommodation provided for outstation participants?',
@@ -57,7 +57,7 @@ export default function ScheduleAndFooter() {
   const [registered, setRegistered] = useState(false);
   const [teamName, setTeamName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [chosenTrack, setChosenTrack] = useState('innovation-monopoly');
+  const [chosenTrack, setChosenTrack] = useState('rolex');
   const [credentialId, setCredentialId] = useState('');
 
   const handleRegisterSubmit = (e) => {
@@ -172,10 +172,10 @@ export default function ScheduleAndFooter() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="p-2.5 rounded bg-[#121316] border border-[#EA580C]/30">
                       <strong className="text-[#EA580C] block font-mono text-[11px]">
-                        Monopoly:
+                        Rolex (AB Ground):
                       </strong>
                       <span className="text-[#A1A1AA] text-[11px] leading-tight block mt-0.5">
-                        {item.parallelTracks.innovationMonopoly}
+                        {item.parallelTracks.rolex || item.parallelTracks.innoQuest || item.parallelTracks.innovationMonopoly}
                       </span>
                     </div>
                     <div className="p-2.5 rounded bg-[#121316] border border-[#D97706]/30">
@@ -224,14 +224,14 @@ export default function ScheduleAndFooter() {
           {/* Card 1: Innovation Monopoly */}
           <div className="diorama-card !p-8 !bg-[#27272A] border-2 border-[#EA580C] shadow-[8px_8px_0px_#0D0E11] relative md:-translate-y-3">
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#EA580C] text-[#F4F1EA] font-mono text-[10px] font-bold">
-              FLAGSHIP BOARD
+              AB GROUND 6M×6M CANVAS
             </div>
             <Trophy className="w-12 h-12 text-[#EA580C] mb-4" />
             <h3 className="font-serif font-black text-2xl text-[#F4F1EA]">
-              Innovation Monopoly
+              Rolex
             </h3>
             <div className="font-mono text-xs text-[#D97706] mt-1 mb-4">
-              UN SDGs & Practical Prototyping
+              (Formerly Innovation Monopoly) • UN SDGs & Wheel of Chaos
             </div>
             <ul className="space-y-2 text-xs font-mono text-[#F4F1EA]/90 pt-4 border-t border-[#EA580C]/30">
               <li className="flex items-center gap-2">
@@ -347,8 +347,8 @@ export default function ScheduleAndFooter() {
                   onChange={(e) => setChosenTrack(e.target.value)}
                   className="w-full px-4 py-3 rounded-lg bg-[#121316] border border-[#27272A] text-[#F4F1EA] text-sm focus:outline-none focus:border-[#EA580C]"
                 >
-                  <option value="innovation-monopoly">
-                    Innovation Monopoly (4–5 Makers • UN SDG Innovation Board)
+                  <option value="rolex">
+                    Rolex (3–4 Makers • AB Ground 6m×6m Canvas)
                   </option>
                   <option value="final-word">
                     The Final Word (Solo • Elocution, Debate & Improvised Final)

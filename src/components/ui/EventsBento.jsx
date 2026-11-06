@@ -12,6 +12,7 @@ import {
 import { useStage } from '../../context/StageContext';
 import {
   allFlagshipTracks,
+  rolexData,
   innovationMonopolyData,
   finalWordData,
   simCrashData,
@@ -230,7 +231,7 @@ export default function EventsBento() {
                 {[
                   { id: 'overview', label: 'Overview & Objectives' },
                   { id: 'rounds', label: 'Rounds & Structure' },
-                  activeModalTrack.id === 'innovation-monopoly'
+                  (activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly')
                     ? { id: 'problems', label: 'UN SDG Challenges' }
                     : activeModalTrack.id === 'simcrash'
                     ? { id: 'problems', label: '8 Safety Domains' }
@@ -278,21 +279,14 @@ export default function EventsBento() {
                   </div>
 
                   {/* Monopoly Specific: Resources */}
-                  {activeModalTrack.id === 'innovation-monopoly' && (
+                  {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
                     <div className="mt-4 pt-4 border-t border-[#27272A]">
                       <h4 className="font-mono text-xs uppercase text-[#48A842] font-semibold mb-2.5">
-                        // Board Resources (No Virtual Currency)
+                        // Board Setup & Cohort Format
                       </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {innovationMonopolyData.boardResources.map((res) => (
-                          <div
-                            key={res.name}
-                            className="p-2.5 rounded bg-[#121316] border border-[#27272A] text-xs"
-                          >
-                            <strong className="text-[#EA580C] block font-mono">{res.name}</strong>
-                            <span className="text-[#A1A1AA] text-[11px]">{res.description}</span>
-                          </div>
-                        ))}
+                      <div className="p-2.5 rounded bg-[#121316] border border-[#27272A] text-xs">
+                        <strong className="text-[#EA580C] block font-mono">6m × 6m Arena Canvas</strong>
+                        <span className="text-[#A1A1AA] text-[11px]">Non-elimination innovation sprint with central Wheel of Chaos and live commercial showcase.</span>
                       </div>
                     </div>
                   )}
@@ -302,24 +296,24 @@ export default function EventsBento() {
               {/* TAB 2: ROUNDS & STAGES */}
               {activeTab === 'rounds' && (
                 <div className="space-y-4">
-                  {/* Innovation Monopoly Stages */}
-                  {activeModalTrack.id === 'innovation-monopoly' && (
+                  {/* Innovation Monopoly / Rolex Stages */}
+                  {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
                     <div className="space-y-3">
-                      {innovationMonopolyData.stages.map((stg) => (
+                      {(innovationMonopolyData.rounds || []).map((rnd) => (
                         <div
-                          key={stg.stage}
+                          key={rnd.roundNumber}
                           className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
                         >
                           <div className="flex items-center justify-between font-mono text-xs">
                             <span className="text-[#EA580C] font-bold">
-                              {stg.stage} // {stg.title}
+                              Round {rnd.roundNumber} // {rnd.name}
                             </span>
-                            <span className="text-[#D97706]">{stg.duration}</span>
+                            <span className="text-[#D97706]">{rnd.points} PTS</span>
                           </div>
                           <div className="font-mono text-[10px] text-[#48A842]">
-                            Deliverable: {stg.deliverable}
+                            Deliverable: {rnd.deliverable}
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">{stg.description}</p>
+                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
                         </div>
                       ))}
                     </div>
@@ -380,10 +374,10 @@ export default function EventsBento() {
               {/* TAB 3: PROBLEMS / MOTIONS */}
               {activeTab === 'problems' && (
                 <div className="space-y-4">
-                  {/* Monopoly SDG Problem Statements */}
-                  {activeModalTrack.id === 'innovation-monopoly' && (
+                  {/* Monopoly / Rolex SDG Problem Statements */}
+                  {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
                     <div className="space-y-3">
-                      {innovationMonopolyData.sdgProblemStatements.map((sdg) => (
+                      {(rolexData.sdgProblemStatements || []).map((sdg) => (
                         <div
                           key={sdg.id}
                           className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
@@ -392,13 +386,13 @@ export default function EventsBento() {
                             <span className="px-2 py-0.5 rounded bg-[#C2410C]/30 text-[#EA580C] font-bold">
                               SDG {sdg.sdgNumber}
                             </span>
-                            <span className="text-[#F4F1EA] font-semibold">{sdg.title}</span>
+                            <span className="text-[#F4F1EA] font-semibold">{sdg.sdgName}: {sdg.title}</span>
                           </div>
                           <p className="text-xs text-[#A1A1AA]">
-                            <strong className="text-[#D97706]">Target Problem:</strong> {sdg.targetProblem}
+                            <strong className="text-[#D97706]">Stakeholder A:</strong> {sdg.stakeholderA.role} — {sdg.stakeholderA.name} ({sdg.stakeholderA.scenario})
                           </p>
                           <p className="text-xs text-[#A1A1AA]">
-                            <strong className="text-[#48A842]">Challenge Prompt:</strong> {sdg.challengePrompt}
+                            <strong className="text-[#48A842]">Stakeholder B:</strong> {sdg.stakeholderB.role} — {sdg.stakeholderB.name} ({sdg.stakeholderB.scenario})
                           </p>
                         </div>
                       ))}
@@ -480,21 +474,21 @@ export default function EventsBento() {
               {/* TAB 4: RUBRIC & AWARDS */}
               {activeTab === 'awards' && (
                 <div className="space-y-4">
-                  {/* Rubric Breakdown for Monopoly */}
-                  {activeModalTrack.id === 'innovation-monopoly' && (
+                  {/* Rubric Breakdown for Rolex / Monopoly */}
+                  {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
                     <div>
                       <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
                         // 100-Point Evaluation Rubric
                       </h4>
                       <div className="space-y-2">
-                        {innovationMonopolyData.judgingRubric.map((rubric) => (
+                        {(rolexData.judgingRubric || []).map((rubric, rIdx) => (
                           <div
-                            key={rubric.criterion}
+                            key={rIdx}
                             className="p-2.5 rounded bg-[#121316] border border-[#27272A] flex items-center justify-between gap-3 text-xs"
                           >
                             <div>
                               <strong className="text-[#F4F1EA] block">{rubric.criterion}</strong>
-                              <span className="text-[#A1A1AA] text-[10px]">{rubric.stageEvaluated}</span>
+                              <span className="text-[#A1A1AA] text-[10px]">{rubric.phase}</span>
                             </div>
                             <span className="font-mono font-bold text-[#EA580C] text-sm shrink-0">
                               {rubric.points} pts

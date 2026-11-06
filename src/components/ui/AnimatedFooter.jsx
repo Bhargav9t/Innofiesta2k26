@@ -502,8 +502,8 @@ export default function AnimatedFooter({
             </h4>
             <ul className="space-y-2 text-[#94A3B8]">
               <li>
-                <a href="#innoquest" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#F04820]">▸</span> InnoQuest (AB Ground)
+                <a href="#rolex" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#F04820]">▸</span> Rolex (AB Ground)
                 </a>
               </li>
               <li>

@@ -16,9 +16,9 @@ const CHAPTERS = [
   {
     id: 1,
     number: '02',
-    name: 'InnoQuest Canvas',
+    name: 'Rolex Canvas',
     subtitle: 'AB Ground 6m×6m Canvas & SDGs',
-    sectionId: 'innoquest',
+    sectionId: 'rolex',
     room: 'AB Ground Arena',
     color: '#C82038',
   },

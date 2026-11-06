@@ -82,7 +82,7 @@ export default function HeroOverlay() {
 
         <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans bg-[#0B0C10]/70 p-3.5 rounded-xl backdrop-blur-sm border border-[#25202B]/60">
           The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
-          Turn UN SDG problems into prototypes in <strong className="text-[#F8FAFC]">InnoQuest</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F8FAFC]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F8FAFC]">SIM-CRASH</strong>.
+          Turn UN SDG problems into prototypes in <strong className="text-[#F8FAFC]">Rolex</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F8FAFC]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F8FAFC]">SIM-CRASH</strong>.
         </p>
 
         {/* CTA Buttons */}
@@ -96,7 +96,7 @@ export default function HeroOverlay() {
           </a>
 
           <a
-            href="#innoquest"
+            href="#rolex"
             className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-[#F04820]" />

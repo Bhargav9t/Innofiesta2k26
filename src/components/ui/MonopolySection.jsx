@@ -10,16 +10,16 @@ import {
   Layers,
   Flame,
 } from 'lucide-react';
-import { innoQuestData } from '../../data/innofiestaData';
+import { rolexData } from '../../data/innofiestaData';
 
 export default function MonopolySection() {
   const [activeTab, setActiveTab] = useState('rounds'); // 'rounds' | 'sdgs' | 'chaos' | 'rubric'
-  const [selectedSdg, setSelectedSdg] = useState(innoQuestData.sdgProblemStatements[0].id);
+  const [selectedSdg, setSelectedSdg] = useState(rolexData.sdgProblemStatements[0].id);
   const [activeStakeholderTab, setActiveStakeholderTab] = useState('A'); // 'A' | 'B'
   const [selectedConstraintIdx, setSelectedConstraintIdx] = useState(0);
 
-  const activeSdgData = innoQuestData.sdgProblemStatements.find((s) => s.id === selectedSdg);
-  const activeConstraint = innoQuestData.wheelOfChaosConstraints[selectedConstraintIdx];
+  const activeSdgData = rolexData.sdgProblemStatements.find((s) => s.id === selectedSdg);
+  const activeConstraint = rolexData.wheelOfChaosConstraints[selectedConstraintIdx];
 
   const tabs = [
     { id: 'rounds', label: '3-Round Sprint Arc', icon: <Layers className="w-3.5 h-3.5" /> },
@@ -30,7 +30,8 @@ export default function MonopolySection() {
 
   return (
     <section id="monopoly" className="relative min-h-screen py-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto z-20 pointer-events-auto flex flex-col justify-center">
-      {/* Invisible anchor target for #innoquest */}
+      {/* Invisible anchor targets for #rolex, #innoquest, #monopoly */}
+      <div id="rolex" className="absolute -top-24 left-0" />
       <div id="innoquest" className="absolute -top-24 left-0" />
 
       {/* ------------------------------------------------------------- */}
@@ -43,13 +44,13 @@ export default function MonopolySection() {
             <span>Act I & II // AB Ground 6m×6m Canvas</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F8FAFC] leading-tight">
-            Inno<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">Quest</span>
+            RO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">LEX</span>
             <span className="ml-3 text-sm sm:text-base font-mono font-normal text-[#94A3B8] block sm:inline">
-              (formerly Innovation Monopoly)
+              (Roll. Learn. Explore. — formerly Innovation Monopoly)
             </span>
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-2xl font-sans">
-            Strategy, Product Refinement & Ideathon. Teams of 3–4 roll jumbo foam dice on a 6m×6m UN SDG canvas, adapt to the central spinning Wheel of Chaos, and deliver an ad pitch showcase with zero eliminations.
+            Draft. Spin. Pitch. Teams of 3–4 roll jumbo foam dice on a 6m×6m UN SDG canvas, adapt to the central spinning Wheel of Chaos, and deliver an ad pitch showcase with zero eliminations.
           </p>
         </div>
 
@@ -93,7 +94,7 @@ export default function MonopolySection() {
             >
               {isActive && (
                 <motion.div
-                  layoutId="innoquest-active-tab"
+                  layoutId="rolex-active-tab"
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F04820] to-[#C82038] -z-10 shadow-[0_2px_12px_rgba(240,72,32,0.3)]"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                 />
@@ -120,7 +121,7 @@ export default function MonopolySection() {
             className="space-y-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {innoQuestData.rounds.map((rnd) => (
+              {rolexData.rounds.map((rnd) => (
                 <div
                   key={rnd.roundNumber}
                   className="diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-white/10 hover:border-[#F04820] shadow-[4px_4px_0px_#0B0C10] flex flex-col justify-between"
@@ -188,7 +189,7 @@ export default function MonopolySection() {
           >
             {/* 10 SDG Buttons Scroller */}
             <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
-              {innoQuestData.sdgProblemStatements.map((sdg) => {
+              {rolexData.sdgProblemStatements.map((sdg) => {
                 const isSelected = selectedSdg === sdg.id;
                 return (
                   <button
@@ -295,7 +296,7 @@ export default function MonopolySection() {
           >
             {/* 10 Constraint Pills */}
             <div className="flex flex-wrap gap-2">
-              {innoQuestData.wheelOfChaosConstraints.map((c, idx) => (
+              {rolexData.wheelOfChaosConstraints.map((c, idx) => (
                 <button
                   key={c.number}
                   onClick={() => setSelectedConstraintIdx(idx)}
@@ -357,7 +358,7 @@ export default function MonopolySection() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
               <div>
                 <h4 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
-                  InnoQuest 100-Point Evaluation Rubric
+                  Rolex 100-Point Evaluation Rubric
                 </h4>
                 <span className="font-mono text-xs text-[#94A3B8]">
                   Structured transparent scoring: Round 1 (20 Pts) + Round 2 (40 Pts) + Round 3 (40 Pts)
@@ -369,7 +370,7 @@ export default function MonopolySection() {
             </div>
 
             <div className="space-y-3">
-              {innoQuestData.judgingRubric.map((rubric, idx) => (
+              {rolexData.judgingRubric.map((rubric, idx) => (
                 <div
                   key={idx}
                   className="p-3.5 rounded-xl bg-[#0B0C10]/70 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
@@ -395,14 +396,14 @@ export default function MonopolySection() {
             <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2 font-mono text-xs text-[#F04820]">
                 <Award className="w-4 h-4 text-[#F04820]" />
-                <span>Honors: Overall Winner & Runner-up, Best Chaos Wheel Adaptation, Best Bazaar Collaborator</span>
+                <span>Honors: Overall Winner & Runners-up, Best Chaos Wheel Adaptation, Best Collaborators, Most Creative Commercial Skit</span>
               </div>
 
               <a
                 href="#register"
                 className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
               >
-                <span>Register for InnoQuest</span>
+                <span>Register for Rolex</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </a>
             </div>

@@ -68,29 +68,31 @@ export const festMeta = {
 };
 
 // -----------------------------------------------------------------------------
-// 2. FLAGSHIP TRACK 1: INNOQUEST (Formerly Innovation Monopoly)
+// 2. FLAGSHIP TRACK 1: ROLEX - Roll. Learn. Explore. (Formerly Innovation Monopoly)
 // -----------------------------------------------------------------------------
-export const innoQuestData = {
-  id: "innoquest",
-  legacyId: "innovation-monopoly",
-  name: "InnoQuest",
+export const rolexData = {
+  id: "rolex",
+  legacyId: "innoquest",
+  name: "Rolex",
+  fullName: "ROLEX - Roll. Learn. Explore.",
   formerName: "Innovation Monopoly",
-  tagline: "Strategy, Product Refinement & Ideathon",
+  tagline: "Draft. Spin. Pitch.",
   category: "Strategy & Rapid Ideation",
   theme: "UN SDGs, Real-World Stakeholders & Wheel of Chaos",
   badge: "AB Ground 6m×6m Canvas",
   venue: "AB Ground (6m x 6m Floor Canvas)",
   color: "#F04820",
   accentColor: "#C82038",
-  format: "Stakeholder Draft → Dual-Constraint Sprint → Live Commercial Ad",
+  format: "Draft → Sprint → Pitch (Innovation)",
   overview:
-    "A high-energy innovation sprint at AB Ground played on a 6m x 6m floor canvas with a central spinning Wheel of Chaos. Teams of 3–4 members navigate a 10-square UN SDG draft canvas, face compounding real-world constraints, and deliver an ad pitch showcase with zero eliminations.",
+    "Rolex (formerly Innovation Monopoly) is a high-energy innovation sprint held at AB Ground, played on a 6m x 6m floor canvas with a central spinning Wheel of Chaos. Teams of 3 to 4 participants navigate a life-sized floor canvas, draft an assigned UN Sustainable Development Goal (SDG) and stakeholder profile, re-engineer their architecture across two live spins of the Wheel of Chaos, and showcase their solution through a live commercial skit and direct jury Q&A.",
   objectives: [
-    "Solve real-world human pain points anchored in 10 United Nations SDGs.",
-    "Rapidly re-engineer architectural blueprints when hit by the physical Wheel of Chaos.",
-    "Form tactical Bazaar collaborations with peer teams under strict time limits.",
-    "Deliver a live 60-90 second creative product commercial skit to convince judges.",
-    "Defend physical Project Passports and technical feasibility during direct jury cross-examination."
+    "Research a real community problem and verify it with a real-world case study before designing.",
+    "Understand a stakeholder's pain point and translate it into a technical solution concept.",
+    "Re-engineer a solution when constraints arrive one after another — and survive both together.",
+    "Collaborate through quick resource trades (90-second Bazaar speed trades) and defend decisions before mentors and a jury.",
+    "Pitch a product persuasively and concisely in a live 60–90 second commercial.",
+    "Connect engineering solutions to UN Sustainable Development Goals and real community impact."
   ],
   teamFormat: {
     teamSize: "Teams of 3–4 (Max 4)",
@@ -100,12 +102,12 @@ export const innoQuestData = {
   rounds: [
     {
       roundNumber: 1,
-      name: "The Stakeholder Draft & Research Blueprint",
-      timing: "Day 1 Morning",
-      duration: "Morning Session",
+      name: "Stakeholder Draft & Research Blueprint",
+      timing: "Day 1 Morning (11:15 AM – 1:00 PM)",
+      duration: "105 mins",
       points: 20,
       description:
-        "Team leaders step onto the 6m x 6m floor grid and roll jumbo foam dice to land on 1 of 10 UN SDG Problem Statement squares. Game Masters assign a specific Stakeholder Card detailing a real-world scenario (Stakeholder A or B). Teams return to their table to research and complete Section 1 of their Project Passport: defining core stakeholder pain points, technical solution concept, and verified real-world case study/data proof.",
+        "Draft: Team leaders step onto the 6m x 6m floor grid and roll jumbo foam dice to land on 1 of 10 UN SDG Problem Statement squares. Stakeholder assignment: Game Masters assign a specific Stakeholder Card detailing a real-world scenario (Stakeholder A or B). Team deliverable: Teams return to their table to research and complete Section 1 of their Project Passport (Problem Pitch / Existing Project Blueprint) — defining core stakeholder pain points, technical solution concept, and verified real-world case study / data proof.",
       deliverable: "Project Passport Section 1 (Pain Points, Concept, Verified Case Proof)",
       rubric: [
         "Stakeholder Pain Point Depth & Needs Assessment (10 Pts)",
@@ -115,29 +117,29 @@ export const innoQuestData = {
     {
       roundNumber: 2,
       name: "Dual-Constraint Chaos Sprint",
-      timing: "Day 1 Afternoon (1 Constraint Per Hour)",
-      duration: "Afternoon Session",
+      timing: "Day 1 Afternoon (2:00 PM – 4:00 PM — 1 constraint per hour)",
+      duration: "120 mins",
       points: 40,
       description:
         "Hour 1 (Spin #1): Leaders spin the physical Wheel of Chaos to receive Constraint #1. Teams re-engineer their architecture with mentors. Hour 2 (Spin #2): Leaders spin a second time to receive Constraint #2. Teams must adapt their system to survive BOTH constraints simultaneously while engaging in 90-second Bazaar speed trades and mentor defense checks.",
       deliverable: "Dual-Constraint Architecture Pivot + 90-Sec Bazaar Trades",
       rubric: [
-        "Wheel of Chaos Constraint #1 Adaptation Logic & Pivot (20 Pts)",
-        "Wheel of Chaos Constraint #2 Compounding Integration & Bazaar Trade Synergy (20 Pts)"
+        "Constraint #1 Adaptation Logic (20 Pts): Architecture pivot feasibility (10) & Bottleneck mitigation (10)",
+        "Constraint #2 Compounding Adaptation (20 Pts): Dual-constraint integration resilience (20)"
       ]
     },
     {
       roundNumber: 3,
       name: "Live Advertisement & Jury Showcase",
-      timing: "Day 2 Morning",
-      duration: "Morning Session",
+      timing: "Day 2 Morning (9:00 AM – 12:30 PM)",
+      duration: "210 mins",
       points: 40,
       description:
-        "Part 1 (60-90 Sec Live Commercial/Skit): Teams act out a creative product ad demonstrating their stakeholder problem and how their product solves it despite both Chaos Wheel constraints. Part 2 (4.5 Min Direct Jury Q&A): Judges evaluate the physical Project Passport, verified case study proof, and technical architecture defense.",
-      deliverable: "60-90s Live Ad Commercial / Skit + 4.5m Jury Defense",
+        "Part 1 — Live commercial / skit (60–90 sec): Teams act out a creative product ad demonstrating their stakeholder's problem and how their product solves it despite both Wheel of Chaos constraints. Part 2 — Direct jury Q&A (4.5 min): Judges evaluate the physical Project Passport, verified case study proof, and technical architecture defense.",
+      deliverable: "60–90s Live Ad Commercial / Skit + 4.5m Direct Jury Q&A",
       rubric: [
-        "Live Product Commercial / Skit Creativity, Narrative & Value Prop (20 Pts)",
-        "Direct Jury Q&A, Technical Architecture & Passport Defense (20 Pts)"
+        "Live Commercial / Ad Skit Creativity & Impact (20 Pts): Narrative clarity & entertainment (10) + Value proposition communication (10)",
+        "Direct Jury Q&A, Technical Architecture & Passport Defense (20 Pts): Passport completeness & depth (10) + Technical defense under jury cross-examination (10)"
       ]
     }
   ],
@@ -370,39 +372,43 @@ export const innoQuestData = {
     },
     {
       phase: "Round 2: Dual-Constraint Chaos Sprint (40 Pts)",
-      criterion: "Wheel of Chaos Constraint #1 Adaptation Logic & Pivot",
+      criterion: "Constraint #1 Adaptation Logic",
       points: 20,
-      description: "Architectural agility, speed of bottleneck mitigation, and technical feasibility of the first pivot."
+      description: "Feasibility of architecture pivot (10 Pts) and mitigation of primary bottleneck (10 Pts)."
     },
     {
       phase: "Round 2: Dual-Constraint Chaos Sprint (40 Pts)",
-      criterion: "Wheel of Chaos Constraint #2 Compounding Integration & Bazaar Trade Synergy",
+      criterion: "Constraint #2 Compounding Adaptation",
       points: 20,
-      description: "Resilience in surviving both constraints simultaneously and resourceful resource-pooling in 90-second Bazaar speed trades."
+      description: "Dual-constraint integration resilience (20 Pts) and resourceful Bazaar speed trade collaboration."
     },
     {
       phase: "Round 3: Final Showcase & Jury Defense (40 Pts)",
-      criterion: "Live Product Commercial / Skit Creativity, Narrative & Value Prop",
+      criterion: "Live Commercial / Ad Skit Creativity & Impact",
       points: 20,
-      description: "Entertainment value, narrative engagement, and crystal-clear demonstration of the dual-constraint solution in 60-90 seconds."
+      description: "Narrative clarity, entertainment value (10 Pts), and value proposition communication (10 Pts) in 60–90 seconds."
     },
     {
       phase: "Round 3: Final Showcase & Jury Defense (40 Pts)",
       criterion: "Direct Jury Q&A, Technical Architecture & Passport Defense",
       points: 20,
-      description: "Passport completeness, clarity during 4.5 minutes of sharp cross-examination, and architectural depth."
+      description: "Passport completeness & depth (10 Pts), and technical defense under jury cross-examination (10 Pts)."
     }
   ],
   awards: [
-    "Overall Winner & Runner-up",
+    "Overall Winner, First and Second Runners-up (Aggregate score across all three rounds)",
+    "Best Collaborators (Bazaar Speed Trades)",
     "Best Chaos Wheel Adaptation Award",
-    "Best Bazaar Collaborator Award",
     "Most Creative Commercial Skit"
-  ]
+  ],
+  // Legacy aliases for backward compatibility
+  boardResources: [],
+  stages: []
 };
 
-// Backwards-compatible alias for existing components
-export const innovationMonopolyData = innoQuestData;
+// Backwards-compatible aliases for existing components
+export const innoQuestData = rolexData;
+export const innovationMonopolyData = rolexData;
 
 // -----------------------------------------------------------------------------
 // 3. FLAGSHIP TRACK 2: THE FINAL WORD
@@ -755,7 +761,7 @@ export const simCrashData = {
     }
   ],
   awards: [
-    "Overall Winner & Runner-up",
+    "Overall Winner, First and Second Runners-up (Aggregate score across all three rounds)",
     "Best System Architecture (Round 1)",
     "Best Simulation Build (Round 2)",
     "Most Resilient System (Round 3 Crash Tests)"
@@ -778,7 +784,7 @@ export const masterSchedule = {
         venue: "Common Check-in Desk (All 3 Tracks)",
         category: "General",
         description:
-          "Common check-in desk for all three tracks. Verification of credentials, distribution of Project Passports, soundstage badges, and team materials."
+          "Common check-in desk for all three tracks — The Final Word, Rolex and SIM-CRASH. Verification of credentials, distribution of Project Passports, soundstage badges, and team materials."
       },
       {
         time: "09:30 AM – 10:30 AM",
@@ -787,7 +793,7 @@ export const masterSchedule = {
         venue: "Main Auditorium",
         category: "General",
         description:
-          "Opening welcome address, guest keynotes from IUCEE-EWB leaders, ceremonial lighting of the Overhead Lamp, and short opening student cultural performances."
+          "Opening ceremony with all InnoFiesta participants — welcome address, guest keynotes from IUCEE-EWB leaders, ceremonial lighting of the Overhead Lamp, and short opening student cultural performances."
       },
       {
         time: "10:30 AM – 11:15 AM",
@@ -796,7 +802,7 @@ export const masterSchedule = {
         venue: "Venue-Specific (F04/G04, AB Ground, F09)",
         category: "Briefing",
         description:
-          "Venue-specific track orientations: InnoQuest at AB Ground, The Final Word at F04/G04, and SIM-CRASH at F09. Walkthrough of non-elimination rules and rubrics."
+          "Venue-specific track orientations: The Final Word at F04/G04, Rolex at AB Ground, and SIM-CRASH at F09. Walkthrough of non-elimination rules and rubrics."
       },
       {
         time: "11:15 AM – 01:00 PM",
@@ -805,9 +811,11 @@ export const masterSchedule = {
         venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innoQuest: "InnoQuest (AB Ground): Problem Pitch & Existing Project Blueprint. Jumbo foam dice roll for 10 UN SDG squares & Stakeholder assignment.",
-          finalWord: "The Final Word (F04/G04): Your Take — 4–5 min prepared elocution on assigned controversial topics.",
-          simCrash: "SIM-CRASH (F09): System Architecture & State-Machine Design across Mech, EEE, and CSE streams."
+          rolex: "Rolex (AB Ground) — Stakeholder Draft & Research Blueprint (Problem Pitch / Existing Project Blueprint). Jumbo foam dice roll for 10 UN SDG squares & Stakeholder assignment.",
+          innoQuest: "Rolex (AB Ground) — Stakeholder Draft & Research Blueprint (Problem Pitch / Existing Project Blueprint). Jumbo foam dice roll for 10 UN SDG squares & Stakeholder assignment.",
+          innovationMonopoly: "Rolex (AB Ground) — Stakeholder Draft & Research Blueprint (Problem Pitch / Existing Project Blueprint). Jumbo foam dice roll for 10 UN SDG squares & Stakeholder assignment.",
+          finalWord: "The Final Word (F04 / G04) — Your Take (prepared speeches, 4–5 min each; judges score live).",
+          simCrash: "SIM-CRASH (F09) — System Architecture & State-Machine Design across Mech, EEE, ECE, and CSE streams."
         },
         description:
           "Opening rounds executed simultaneously across all 3 venues. Non-elimination ensures every team participates fully."
@@ -819,7 +827,7 @@ export const masterSchedule = {
         venue: "HITAM Organic Dining Greens",
         category: "Break",
         description:
-          "Common lunch break for all participants. Zero eliminations — morning scores compiled into running tallies."
+          "Common lunch break for all participants. Zero eliminations — Round 1 scores compiled into running tallies."
       },
       {
         time: "02:00 PM – 04:00 PM",
@@ -828,9 +836,11 @@ export const masterSchedule = {
         venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innoQuest: "InnoQuest (AB Ground): Dual-Constraint Chaos Sprint — Wheel of Chaos spins (Hour 1 & Hour 2) and 90-second Bazaar speed trades.",
-          finalWord: "The Final Word (F04/G04): The Other Side — High-voltage solo debate cross-examinations and rebuttals.",
-          simCrash: "SIM-CRASH (F09): Logic Build & Simulation Configuration — coding virtual microcontrollers & responsive control loops."
+          rolex: "Rolex (AB Ground) — Dual-Constraint Chaos Sprint: Wheel of Chaos spin #1 in Hour 1, spin #2 in Hour 2, resource match & 90-second Bazaar speed trades.",
+          innoQuest: "Rolex (AB Ground) — Dual-Constraint Chaos Sprint: Wheel of Chaos spin #1 in Hour 1, spin #2 in Hour 2, resource match & 90-second Bazaar speed trades.",
+          innovationMonopoly: "Rolex (AB Ground) — Dual-Constraint Chaos Sprint: Wheel of Chaos spin #1 in Hour 1, spin #2 in Hour 2, resource match & 90-second Bazaar speed trades.",
+          finalWord: "The Final Word (F04 / G04) — The Other Side: Individual debate slots (5 min) — opening statement → judges' cross-examination → summary.",
+          simCrash: "SIM-CRASH (F09) — Hardware & Logic Integration Setup: Virtual microcontroller coding, pin routing & responsive control loops in simulator."
         },
         description:
           "Intensive afternoon session featuring surprise constraints, solo rebuttals, and virtual circuit simulation."
@@ -842,7 +852,7 @@ export const masterSchedule = {
         venue: "Central Courtyard",
         category: "Break",
         description:
-          "Snacks and tea. Overnight prototype storage unlocked and Day 1 checkpoint debrief."
+          "Evening snack break. Overnight prototype storage unlocked and Day 1 checkpoint debrief."
       }
     ]
   },
@@ -858,9 +868,11 @@ export const masterSchedule = {
         venue: "Parallel Arenas (F04/G04, AB Ground, F09)",
         category: "Competition",
         parallelTracks: {
-          innoQuest: "InnoQuest (AB Ground): Build, Refine & Final Jury Pitch — 60-90s live commercial ad skit + 4.5 min direct jury cross-examination.",
-          finalWord: "The Final Word (F04/G04): The Unwritten — Improvised crisis response without PPTs, written notes, or internet.",
-          simCrash: "SIM-CRASH (F09): Live Stress-Testing & Crash Scenarios — real-time injection of multi-variable hardware/sensor disasters."
+          rolex: "Rolex (AB Ground) — Live Advertisement, Final Refinement & Jury Showcase: 60–90 sec live commercial / skit followed by 4.5 min direct jury Q&A.",
+          innoQuest: "Rolex (AB Ground) — Live Advertisement, Final Refinement & Jury Showcase: 60–90 sec live commercial / skit followed by 4.5 min direct jury Q&A.",
+          innovationMonopoly: "Rolex (AB Ground) — Live Advertisement, Final Refinement & Jury Showcase: 60–90 sec live commercial / skit followed by 4.5 min direct jury Q&A.",
+          finalWord: "The Final Word (F04 / G04) — The Unwritten: 5 min prep + 5 min improvised crisis delivery per participant.",
+          simCrash: "SIM-CRASH (F09) — Live Stress-Testing & Crash Scenarios: Evaluators inject live crash scenarios; deadlock recovery proof. Goodies distribution."
         },
         description:
           "The crowning challenge of INNOFIESTA 2026. Teams prove their resilience, eloquence, and systems engineering under rigorous jury scrutiny."
@@ -872,7 +884,7 @@ export const masterSchedule = {
         venue: "HITAM Organic Dining Greens",
         category: "Break",
         description:
-          "Final score tabulation across the 100-point rubrics while participants relax and network."
+          "Common lunch break for all participants while final scores are compiled across the 100-point rubrics."
       },
       {
         time: "01:30 PM – 03:00 PM",
@@ -881,7 +893,7 @@ export const masterSchedule = {
         venue: "Innovation Amphitheater",
         category: "Showcase",
         description:
-          "Top team showcases, interactive audience voting sessions, and student chapter community networking."
+          "Top team showcases and interactive audience sessions; cross-track community networking."
       },
       {
         time: "03:00 PM – 04:30 PM",
@@ -890,7 +902,7 @@ export const masterSchedule = {
         venue: "Main Auditorium",
         category: "Ceremony",
         description:
-          "Prize distribution, trophies, category awards, and valedictory address celebrating the zero-elimination journey."
+          "Winners announced across all three flagship events; prize distribution, trophies, certificates, and valedictory address celebrating the zero-elimination journey."
       },
       {
         time: "04:30 PM – 06:30 PM",
@@ -899,7 +911,7 @@ export const masterSchedule = {
         venue: "HITAM Open Air Theatre",
         category: "Celebration",
         description:
-          "Held exclusively at the end of Day 2 following the award ceremony. Flagship Cultural Festival, live band performances, dance troupes, and festival closing."
+          "Held exclusively at the end of Day 2 following the award ceremony. Flagship Cultural Festival & Student Showcase for all participants and guests."
       }
     ]
   }
@@ -910,23 +922,23 @@ export const masterSchedule = {
 // -----------------------------------------------------------------------------
 export const allFlagshipTracks = [
   {
-    id: innoQuestData.id,
-    title: innoQuestData.name,
-    tagline: innoQuestData.tagline,
+    id: rolexData.id,
+    title: rolexData.name,
+    tagline: rolexData.tagline,
     shortDesc:
       "A high-energy sprint on a 6m x 6m floor canvas at AB Ground. Roll jumbo dice for UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad.",
     category: "Strategy & Rapid Ideation",
     isFlagship: true,
-    badge: innoQuestData.badge,
-    venue: innoQuestData.venue,
-    color: innoQuestData.color,
+    badge: rolexData.badge,
+    venue: rolexData.venue,
+    color: rolexData.color,
     colSpan: "md:col-span-2 md:row-span-2",
     roundsCount: 3,
-    teamSize: innoQuestData.teamFormat.teamSize,
+    teamSize: rolexData.teamFormat.teamSize,
     awardsPool: "Up to ₹1,00,000 Total Prize Pool",
-    formatSummary: innoQuestData.format,
+    formatSummary: rolexData.format,
     policy: "100% Non-Elimination",
-    details: innoQuestData
+    details: rolexData
   },
   {
     id: finalWordData.id,
@@ -970,6 +982,7 @@ export const allFlagshipTracks = [
 
 export default {
   festMeta,
+  rolexData,
   innoQuestData,
   innovationMonopolyData,
   finalWordData,

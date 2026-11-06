@@ -18,15 +18,15 @@ import {
 const FAQS_DATA = [
   {
     q: 'What is the non-elimination policy at Innofiesta 2026?',
-    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (InnoQuest, The Final Word, and SIM-CRASH) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iterative feedback, and hands-on exposure from start to finish.',
+    a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (Rolex, The Final Word, and SIM-CRASH) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iterative feedback, and hands-on exposure from start to finish.',
   },
   {
     q: 'When and where is Innofiesta 2026 being held?',
-    a: 'Innofiesta 2026 takes place on 18–19 December 2026 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (India’s first green campus with LEED/IGBC Gold certification). Competition arenas are assigned to AB Ground (InnoQuest 6m×6m canvas), F04/G04 (The Final Word), and F09 (SIM-CRASH).',
+    a: 'Innofiesta 2026 takes place on 18–19 December 2026 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (India’s first green campus with LEED/IGBC Gold certification). Competition arenas are assigned to AB Ground (Rolex 6m×6m canvas), F04/G04 (The Final Word), and F09 (SIM-CRASH).',
   },
   {
     q: 'What are the three flagship competition tracks?',
-    a: '1) InnoQuest (formerly Innovation Monopoly): A high-energy sprint on a 6m×6m floor canvas at AB Ground where teams roll jumbo foam dice for 10 UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad. 2) The Final Word: An individual 3-round speech, solo debate, and improvised crisis rhetoric arena in F04/G04. 3) SIM-CRASH: An interdisciplinary hackathon in F09 across Mech, EEE, ECE & CSE where teams architect safety state machines and survive real-time disaster injections.',
+    a: '1) Rolex (formerly Innovation Monopoly): A high-energy sprint on a 6m×6m floor canvas at AB Ground where teams roll jumbo foam dice for 10 UN SDGs, adapt to the spinning Wheel of Chaos, and pitch a live commercial ad. 2) The Final Word: An individual 3-round speech, solo debate, and improvised crisis rhetoric arena in F04/G04. 3) SIM-CRASH: An interdisciplinary hackathon in F09 across Mech, EEE, ECE & CSE where teams architect safety state machines and survive real-time disaster injections.',
   },
   {
     q: 'Do teams need to bring physical hardware for SIM-CRASH?',
@@ -34,7 +34,7 @@ const FAQS_DATA = [
   },
   {
     q: 'Who is eligible to participate and how are teams formed?',
-    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. InnoQuest teams consist of 3–4 members, SIM-CRASH teams consist of 3–5 members (interdisciplinary teams recommended), and The Final Word is a solo/individual track.',
+    a: 'Undergraduate and postgraduate students across all disciplines and universities are welcome. Rolex teams consist of 3–4 members, SIM-CRASH teams consist of 3–4 members (interdisciplinary teams across Mech, EEE, ECE & CSE recommended), and The Final Word is a solo/individual track.',
   },
   {
     q: 'What are the registration fees and prize pools?',
@@ -54,7 +54,7 @@ export default function MasterSchedule() {
   const [registered, setRegistered] = useState(false);
   const [teamName, setTeamName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [chosenTrack, setChosenTrack] = useState('innoquest');
+  const [chosenTrack, setChosenTrack] = useState('rolex');
   const [chosenTier, setChosenTier] = useState('external');
   const [credentialId, setCredentialId] = useState('');
 
@@ -168,10 +168,10 @@ export default function MasterSchedule() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="p-2.5 rounded-lg bg-[#0B0C10]/70 border border-[#F04820]/35">
                       <strong className="text-[#F04820] block font-mono text-[11px]">
-                        InnoQuest (AB Ground):
+                        Rolex (AB Ground):
                       </strong>
                       <span className="text-[#94A3B8] text-[11px] leading-tight block mt-0.5">
-                        {item.parallelTracks.innoQuest || item.parallelTracks.innovationMonopoly}
+                        {item.parallelTracks.rolex || item.parallelTracks.innoQuest || item.parallelTracks.innovationMonopoly}
                       </span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#0B0C10]/70 border border-[#C82038]/35">
@@ -217,30 +217,30 @@ export default function MasterSchedule() {
 
         {/* 3 Track Award Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: InnoQuest */}
+          {/* Card 1: Rolex */}
           <div className="diorama-card !p-8 !bg-[#14131B]/85 backdrop-blur-md border-2 border-[#F04820] shadow-[8px_8px_0px_#0B0C10] relative md:-translate-y-3">
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold">
               AB GROUND 6M×6M CANVAS
             </div>
             <Trophy className="w-12 h-12 text-[#F04820] mb-4" />
             <h3 className="font-serif font-black text-2xl text-[#F8FAFC]">
-              InnoQuest
+              Rolex
             </h3>
             <div className="font-mono text-xs text-[#F04820] mt-1 mb-4">
               (Formerly Innovation Monopoly) • UN SDGs & Wheel of Chaos
             </div>
             <ul className="space-y-2 text-xs font-mono text-[#F8FAFC]/90 pt-4 border-t border-[#F04820]/30">
               <li className="flex items-center gap-2">
-                <span className="text-[#0A9574]">✓</span> <strong>Overall Winner</strong> & Runner-up
+                <span className="text-[#0A9574]">✓</span> <strong>Overall Winner</strong>, First & Second Runners-up
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#F04820]">★</span> <strong>Best Collaborator Award</strong> (Bazaar Trades)
+                <span className="text-[#F04820]">★</span> <strong>Best Collaborators Award</strong> (Bazaar Trades)
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#0A9574]">✓</span> <strong>Best Ad Skit Pitch</strong> (Round 3 Commercial)
+                <span className="text-[#0A9574]">✓</span> <strong>Most Creative Commercial Skit</strong>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#0A9574]">✓</span> Direct IUCEE Global Incubation Grant & Toolkits
+                <span className="text-[#0A9574]">✓</span> <strong>Best Chaos Wheel Adaptation Award</strong>
               </li>
             </ul>
           </div>
@@ -386,14 +386,14 @@ export default function MasterSchedule() {
                     onChange={(e) => setChosenTrack(e.target.value)}
                     className="w-full px-4 py-3 rounded-lg bg-[#0B0C10]/80 border border-[#25202B] text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
                   >
-                    <option value="innoquest">
-                      InnoQuest (Teams of 3–4 • AB Ground 6m×6m Canvas)
+                    <option value="rolex">
+                      Rolex (Teams of 3–4 • AB Ground 6m×6m Canvas)
                     </option>
                     <option value="final-word">
                       The Final Word (Solo • F04/G04 Elocution & Debate)
                     </option>
                     <option value="simcrash">
-                      SIM-CRASH (Teams of 3–5 • F09 Interdisciplinary Lab)
+                      SIM-CRASH (Teams of 3–4 • F09 Interdisciplinary Lab)
                     </option>
                   </select>
                 </div>

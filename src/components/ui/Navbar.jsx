@@ -16,7 +16,7 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { label: 'InnoQuest', href: '#innoquest', chapterIdx: 1 },
+    { label: 'Rolex', href: '#rolex', chapterIdx: 1 },
     { label: 'The Final Word', href: '#final-word', chapterIdx: 2 },
     { label: 'SIM-CRASH', href: '#simcrash', chapterIdx: 3 },
     { label: 'Schedule', href: '#schedule', chapterIdx: 4 },
