@@ -29,7 +29,7 @@ export function FaqAccordion({
         </div>
       )}
 
-      <ul className="w-full mx-auto list-none p-0 flex flex-col diorama-card !p-0 !bg-[#14131B]/60 backdrop-blur-md border border-[#25202B] rounded-2xl overflow-hidden shadow-[6px_6px_0px_#0B0C10]">
+      <ul className="w-full mx-auto list-none p-0 flex flex-col clay-card !p-0 !rounded-2xl overflow-hidden">
         {items.map((rawItem, index) => {
           const question = rawItem.question || rawItem.q;
           const answer = rawItem.answer || rawItem.a;

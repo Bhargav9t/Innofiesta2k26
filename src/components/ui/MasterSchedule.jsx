@@ -74,7 +74,7 @@ export default function MasterSchedule() {
       <section id="schedule" className="py-28 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0B0C10]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
               <Calendar className="w-3.5 h-3.5 text-[#F04820]" />
               <span>Act V // The Master Timeline</span>
             </div>
@@ -86,13 +86,13 @@ export default function MasterSchedule() {
             </p>
           </div>
 
-          {/* Day Toggle Buttons */}
-          <div className="flex items-center p-1 rounded-xl bg-[#14131B]/85 backdrop-blur-md border border-white/10 shadow-[3px_3px_0px_#0B0C10]">
+          {/* Day Toggle Buttons (Claymorphic) */}
+          <div className="flex items-center p-1.5 rounded-2xl clay-inset">
             <button
               onClick={() => setActiveDay(1)}
-              className={`px-4 py-2 rounded-lg font-mono text-xs transition-all ${
+              className={`px-4 py-2 rounded-xl font-mono text-xs transition-all ${
                 activeDay === 1
-                  ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-semibold shadow-[2px_2px_0px_#0B0C10]'
+                  ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-semibold shadow-[0_2px_10px_rgba(240,72,32,0.4)]'
                   : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
@@ -100,9 +100,9 @@ export default function MasterSchedule() {
             </button>
             <button
               onClick={() => setActiveDay(2)}
-              className={`px-4 py-2 rounded-lg font-mono text-xs transition-all ${
+              className={`px-4 py-2 rounded-xl font-mono text-xs transition-all ${
                 activeDay === 2
-                  ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-semibold shadow-[2px_2px_0px_#0B0C10]'
+                  ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-semibold shadow-[0_2px_10px_rgba(240,72,32,0.4)]'
                   : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
@@ -111,8 +111,8 @@ export default function MasterSchedule() {
           </div>
         </div>
 
-        {/* Day Theme Banner */}
-        <div className="mb-8 p-4 rounded-xl bg-[#14131B]/75 backdrop-blur-md border border-dashed border-[#C82038]/40 flex items-center justify-between gap-4 max-w-4xl mx-auto">
+        {/* Day Theme Banner in Claymorphic Card */}
+        <div className="mb-8 p-4 sm:p-5 rounded-2xl clay-card flex items-center justify-between gap-4 max-w-4xl mx-auto">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
@@ -133,7 +133,7 @@ export default function MasterSchedule() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08, duration: 0.4 }}
-              className="relative diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-white/10"
+              className="relative clay-card !p-5"
             >
               {/* Timeline Copper Node Rivet */}
               <div className="absolute -left-[31px] md:-left-[47px] top-6 w-4 h-4 rounded-full bg-[#0B0C10] border-2 border-[#F04820] shadow-[0_0_8px_rgba(240,72,32,0.7)] flex items-center justify-center">
@@ -202,7 +202,7 @@ export default function MasterSchedule() {
       {/* ------------------------------------------------------------- */}
       <section id="prizes" className="py-24 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto border-t border-[#C82038]/20">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0B0C10]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
             <Trophy className="w-3.5 h-3.5 text-[#F04820]" />
             <span>Honors & Recognition</span>
           </div>
@@ -214,11 +214,11 @@ export default function MasterSchedule() {
           </p>
         </div>
 
-        {/* 3 Track Award Cards */}
+        {/* 3 Track Award Cards in Tactile Claymorphism */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Rolex */}
-          <div className="diorama-card !p-8 !bg-[#14131B]/85 backdrop-blur-md border-2 border-[#F04820] shadow-[8px_8px_0px_#0B0C10] relative md:-translate-y-3">
-            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold">
+          <div className="clay-card !p-8 !rounded-2xl border-2 border-[#F04820]/60 relative md:-translate-y-3">
+            <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold shadow-[0_2px_8px_rgba(240,72,32,0.4)]">
               AB GROUND 6M×6M CANVAS
             </div>
             <Trophy className="w-12 h-12 text-[#F04820] mb-4" />
@@ -245,7 +245,7 @@ export default function MasterSchedule() {
           </div>
 
           {/* Card 2: The Final Word */}
-          <div className="diorama-card !p-8 !bg-[#14131B]/80 backdrop-blur-md border border-[#9F1239]/50 shadow-[6px_6px_0px_#0B0C10] relative">
+          <div className="clay-card !p-8 !rounded-2xl border border-[#9F1239]/50 relative">
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#9F1239]/20 border border-[#9F1239]/50 text-[#C82038] font-mono text-[10px] font-bold">
               VENUE: F04 / G04
             </div>
@@ -266,7 +266,7 @@ export default function MasterSchedule() {
           </div>
 
           {/* Card 3: SIM-CRASH */}
-          <div className="diorama-card !p-8 !bg-[#0E1714]/80 backdrop-blur-md border border-[#0A9574]/50 shadow-[6px_6px_0px_#0B0C10] relative">
+          <div className="clay-card-teal !p-8 !rounded-2xl border border-[#0A9574]/50 relative">
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded-full bg-[#0A9574]/20 border border-[#0A9574]/50 text-[#0A9574] font-mono text-[10px] font-bold">
               VENUE: F09
             </div>
@@ -289,10 +289,10 @@ export default function MasterSchedule() {
       </section>
 
       {/* ------------------------------------------------------------- */}
-      {/* 3. REGISTRATION PASS FORM                                     */}
+      {/* 3. REGISTRATION PASS FORM (Claymorphic)                       */}
       {/* ------------------------------------------------------------- */}
       <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto border-t border-[#C82038]/20">
-        <div className="diorama-card !p-8 sm:!p-10 !bg-[#14131B]/85 backdrop-blur-md border-2 border-dashed border-[#C82038] shadow-[8px_8px_0px_#0B0C10]">
+        <div className="clay-card !p-8 sm:!p-10 !rounded-3xl border border-[#C82038]/50">
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#F04820]" />
             <span className="font-mono text-xs uppercase tracking-widest text-[#F04820]">
@@ -307,12 +307,12 @@ export default function MasterSchedule() {
             {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026. Target turnout: {festMeta.turnout.totalTarget} ({festMeta.turnout.external} + {festMeta.turnout.internal}).
           </p>
 
-          {/* Official Fee Structure Grid */}
+          {/* Official Fee Structure Grid in Clay Insets */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 mb-2">
             {festMeta.registrationFees.map((tier) => (
               <div
                 key={tier.category}
-                className="p-3 rounded-xl bg-[#0B0C10]/80 border border-[#25202B] hover:border-[#F04820]/40 transition-colors"
+                className="clay-inset p-3.5 !rounded-xl border border-white/5 hover:border-[#F04820]/40 transition-colors"
               >
                 <div className="font-mono text-lg font-black text-[#F04820]">
                   {tier.fee}
@@ -340,7 +340,7 @@ export default function MasterSchedule() {
                     value={teamName}
                     onChange={(e) => setTeamName(e.target.value)}
                     placeholder="e.g. EcoEngineers / John Doe"
-                    className="w-full px-4 py-3 rounded-lg bg-[#0B0C10]/80 border border-[#25202B] text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820] shadow-[inset_2px_2px_4px_rgba(0,0,0,0.6)]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820]"
                   />
                 </div>
 
@@ -354,7 +354,7 @@ export default function MasterSchedule() {
                     value={leadEmail}
                     onChange={(e) => setLeadEmail(e.target.value)}
                     placeholder="lead@university.edu"
-                    className="w-full px-4 py-3 rounded-lg bg-[#0B0C10]/80 border border-[#25202B] text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820] shadow-[inset_2px_2px_4px_rgba(0,0,0,0.6)]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/50 text-sm focus:outline-none focus:border-[#F04820]"
                   />
                 </div>
               </div>
@@ -367,7 +367,7 @@ export default function MasterSchedule() {
                   <select
                     value={chosenTier}
                     onChange={(e) => setChosenTier(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#0B0C10]/80 border border-[#25202B] text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
                   >
                     <option value="external">External Delegate (₹800 — Kits + Dining)</option>
                     <option value="internal-lunch">Internal HITAM (₹400 — With Lunch)</option>
@@ -383,7 +383,7 @@ export default function MasterSchedule() {
                   <select
                     value={chosenTrack}
                     onChange={(e) => setChosenTrack(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#0B0C10]/80 border border-[#25202B] text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset text-[#F8FAFC] text-sm focus:outline-none focus:border-[#F04820]"
                   >
                     <option value="rolex">
                       Rolex (Teams of 3–4 • AB Ground 6m×6m Canvas)
@@ -410,7 +410,7 @@ export default function MasterSchedule() {
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="mt-8 p-6 rounded-xl bg-[#0B0C10]/90 backdrop-blur-md border-2 border-dashed border-[#0A9574] shadow-[5px_5px_0px_#0B0C10] text-center"
+              className="mt-8 p-6 clay-card !rounded-2xl border-2 border-dashed border-[#0A9574] text-center"
             >
               <CheckCircle className="w-12 h-12 text-[#0A9574] mx-auto mb-3" />
               <h3 className="font-serif font-black text-2xl text-[#F8FAFC]">
@@ -422,7 +422,7 @@ export default function MasterSchedule() {
               <div className="mt-2 text-xs font-mono text-[#F04820]">
                 Track: {chosenTrack.toUpperCase()} • Tier: {chosenTier.toUpperCase()}
               </div>
-              <div className="mt-4 inline-block font-mono text-sm px-4 py-1.5 rounded-lg bg-[#25202B] text-[#F04820] border border-[#C82038]/40 shadow-[3px_3px_0px_#0B0C10]">
+              <div className="mt-4 inline-block font-mono text-sm px-4 py-2 rounded-xl clay-inset text-[#F04820] border border-[#C82038]/40">
                 OFFICIAL CREDENTIAL: {credentialId}
               </div>
               <p className="text-xs text-[#94A3B8] mt-3">

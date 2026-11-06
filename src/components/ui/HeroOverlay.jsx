@@ -56,8 +56,8 @@ export default function HeroOverlay() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="lg:col-span-7 flex flex-col items-start w-full"
         >
-          {/* Stitched Header Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14131B]/80 border border-dashed border-[#C82038]/60 text-[#F04820] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          {/* Claymorphic Header Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-wider mb-5">
             <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span>{festMeta.dates} • {festMeta.organizer.name}</span>
           </div>
@@ -106,16 +106,17 @@ export default function HeroOverlay() {
             />
           </div>
 
-          <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans bg-[#0B0C10]/70 p-3.5 rounded-xl backdrop-blur-sm border border-[#25202B]/60">
+          {/* Claymorphic Hero Synopsis Card */}
+          <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans clay-card !p-4 sm:!p-5 !rounded-2xl">
             The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
             Turn UN SDG problems into prototypes in <strong className="text-[#F8FAFC]">Rolex</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#F8FAFC]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#F8FAFC]">SIM-CRASH</strong>.
           </p>
 
-          {/* CTA Buttons */}
+          {/* Claymorphic CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#register"
-              className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 !shadow-[4px_4px_0px_#0B0C10] active:translate-x-[2px] active:translate-y-[2px] active:!shadow-[2px_2px_0px_#0B0C10]"
+              className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2"
             >
               <span>Register Your Spot</span>
               <ArrowRight className="w-4 h-4" />
@@ -167,7 +168,7 @@ export default function HeroOverlay() {
                 linger={1.2}
                 rimColor="#0A9574"
                 rim={0.16}
-                wander={true}
+                wander={false}
                 clickBurst={true}
                 transparent={true}
               />
@@ -218,10 +219,10 @@ export default function HeroOverlay() {
             ].map((unit) => (
               <div
                 key={unit.label}
-                className="diorama-card !p-2 sm:!p-3 text-center !bg-[#14131B]/80 border border-[#C82038]/40 backdrop-blur-md relative overflow-hidden"
+                className="clay-card !p-2.5 sm:!p-3.5 text-center !rounded-2xl relative overflow-hidden group"
               >
                 {/* Horizontal split-flap mechanical crease */}
-                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0B0C10] z-10 opacity-70" />
+                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-black/40 z-10" />
 
                 <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#F8FAFC] tracking-tight">
                   {unit.val}
@@ -229,18 +230,14 @@ export default function HeroOverlay() {
                 <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#F04820] font-bold tracking-widest uppercase">
                   {unit.label}
                 </div>
-
-                {/* Corner rivets */}
-                <div className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-[#C82038]" />
-                <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#C82038]" />
               </div>
             ))}
           </div>
         </div>
 
-        {/* Quick Highlights Strip */}
+        {/* Quick Highlights Strip in Claymorphic Cards */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14131B]/80 border border-[#0A9574]/40 backdrop-blur-md">
+          <div className="clay-card-teal !py-3 !px-4 flex items-center gap-3 !rounded-2xl">
             <ShieldCheck className="w-5 h-5 text-[#0A9574]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">100% Non-Elimination</div>
@@ -248,7 +245,7 @@ export default function HeroOverlay() {
             </div>
           </div>
 
-          <div className="diorama-card !py-2.5 !px-4 flex items-center gap-3 !bg-[#14131B]/80 border border-[#C82038]/40 backdrop-blur-md">
+          <div className="clay-card !py-3 !px-4 flex items-center gap-3 !rounded-2xl">
             <Award className="w-5 h-5 text-[#F04820]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">{festMeta.stats.awardsCashPool}</div>

@@ -39,7 +39,7 @@ export default function MonopolySection() {
       {/* ------------------------------------------------------------- */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/80 border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0B0C10] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
             <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span>Act I & II // AB Ground 6m×6m Canvas</span>
           </div>
@@ -56,7 +56,7 @@ export default function MonopolySection() {
 
         {/* Venue & Non-Elimination Callout Badges */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="diorama-card !py-2 !px-3.5 !bg-[#14131B]/80 border border-[#F04820]/40 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <div className="clay-card !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
               Venue
             </div>
@@ -65,7 +65,7 @@ export default function MonopolySection() {
             </div>
           </div>
 
-          <div className="diorama-card !py-2 !px-3.5 !bg-[#14131B]/80 border border-[#0A9574]/40 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <div className="clay-card-teal !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
               Cohort Model
             </div>
@@ -77,9 +77,9 @@ export default function MonopolySection() {
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. INTERACTIVE SUB-NAVIGATION TABS                            */}
+      {/* 2. INTERACTIVE SUB-NAVIGATION TABS (Claymorphic)            */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-wrap items-center gap-2 mb-6 p-1.5 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 w-fit shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+      <div className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -124,7 +124,7 @@ export default function MonopolySection() {
               {rolexData.rounds.map((rnd) => (
                 <div
                   key={rnd.roundNumber}
-                  className="diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-white/10 hover:border-[#F04820] shadow-[4px_4px_0px_#0B0C10] flex flex-col justify-between"
+                  className="clay-card !p-5 flex flex-col justify-between"
                 >
                   <div>
                     {/* Header */}
@@ -165,7 +165,7 @@ export default function MonopolySection() {
             </div>
 
             {/* Core Values / Objectives Strip */}
-            <div className="diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-[#C82038]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="clay-card !p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-[#F04820] shrink-0" />
                 <div className="text-xs text-[#F8FAFC]/90 leading-relaxed font-sans">
@@ -214,7 +214,7 @@ export default function MonopolySection() {
 
             {/* Selected SDG Detail with Dual Stakeholders */}
             {activeSdgData && (
-              <div className="diorama-card !p-6 sm:!p-8 !bg-[#14131B]/85 backdrop-blur-md border border-[#C82038]/50 shadow-[6px_6px_0px_#0B0C10]">
+              <div className="clay-card !p-6 sm:!p-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
                   <div className="flex items-center gap-3">
                     <span className="px-3 py-1 rounded bg-[#C82038] text-[#FFF1F2] font-mono text-xs font-bold shadow-[2px_2px_0px_#0B0C10]">
@@ -313,7 +313,7 @@ export default function MonopolySection() {
 
             {/* Selected Constraint Card */}
             {activeConstraint && (
-              <div className="diorama-card !p-6 sm:!p-8 !bg-[#14131B]/85 backdrop-blur-md border border-[#F04820]/40 shadow-[6px_6px_0px_#0B0C10]">
+              <div className="clay-card !p-6 sm:!p-8">
                 <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-[#F04820]/15 border border-[#F04820]/40 flex items-center justify-center text-[#F04820] font-mono font-bold text-sm">
                     #{activeConstraint.number}
@@ -353,7 +353,7 @@ export default function MonopolySection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="diorama-card !p-6 sm:!p-8 !bg-[#14131B]/85 backdrop-blur-md border border-white/10 shadow-[6px_6px_0px_#0B0C10]"
+            className="clay-card !p-6 sm:!p-8"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
               <div>

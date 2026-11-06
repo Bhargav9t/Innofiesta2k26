@@ -81,118 +81,183 @@ body {
 }
 
 /* ============================================================
-   TACTILE CRAFT CSS UTILITIES
+   CLAYMORPHISM & TACTILE CRAFT CSS UTILITIES
    ============================================================ */
 @layer components {
-  /* .diorama-card:
-     - Frosted translucent glassmorphic background allowing 3D models to shine through
-     - Recessed inner dashed stitch border with logo ruby crimson
-     - Corner rivet accents
-     - Tactile cutout shadow
+  /* .clay-card & .diorama-card:
+     - 3D Volumetric Pillowy Clay Surface
+     - Dual outer diffuse drop shadows for soft floating elevation
+     - Dual inner specular highlights (top-left) & deep ambient occlusion (bottom-right)
+     - Smooth rounded corners with gentle tactile responsiveness
   */
+  .clay-card,
   .diorama-card {
     position: relative;
-    background-color: rgba(18, 19, 26, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 4px 4px 0px rgba(11, 12, 16, 0.95);
-    border-radius: 0.875rem;
+    background: linear-gradient(145deg, rgba(26, 28, 40, 0.92) 0%, rgba(17, 18, 27, 0.95) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 1.25rem;
     padding: 1.5rem;
-    border: 1px solid rgba(248, 250, 252, 0.08);
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 18px 38px -6px rgba(0, 0, 0, 0.75),
+      0 8px 16px -4px rgba(0, 0, 0, 0.5),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.12),
+      inset 1px 1px 2px rgba(240, 72, 32, 0.12),
+      inset -3px -3px 6px rgba(0, 0, 0, 0.55),
+      inset -6px -6px 14px rgba(4, 5, 8, 0.7);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
+  .clay-card:hover,
   .diorama-card:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0px #0B0C10, 0 0 25px rgba(240, 72, 32, 0.25), 0 0 45px rgba(159, 18, 57, 0.15);
-    border-color: rgba(240, 72, 32, 0.4);
-    background-color: rgba(24, 23, 34, 0.85);
+    transform: translateY(-2px);
+    border-color: rgba(240, 72, 32, 0.45);
+    box-shadow:
+      0 24px 44px -8px rgba(0, 0, 0, 0.8),
+      0 10px 20px -4px rgba(0, 0, 0, 0.55),
+      0 0 25px rgba(240, 72, 32, 0.22),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.18),
+      inset 1px 1px 2px rgba(240, 72, 32, 0.25),
+      inset -3px -3px 6px rgba(0, 0, 0, 0.55),
+      inset -6px -6px 14px rgba(4, 5, 8, 0.7);
   }
 
-  /* Recessed inner dashed stitch border */
-  .diorama-card::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1.5px dashed rgba(200, 32, 56, 0.35);
-    border-radius: calc(0.875rem - 4px);
-    pointer-events: none;
-    z-index: 1;
+  /* Clay Card Emerald Teal Accent (for Sustainability / EWB / Non-Elimination) */
+  .clay-card-teal {
+    position: relative;
+    background: linear-gradient(145deg, rgba(16, 28, 25, 0.92) 0%, rgba(10, 18, 16, 0.95) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(10, 149, 116, 0.35);
+    box-shadow:
+      0 18px 38px -6px rgba(0, 0, 0, 0.75),
+      0 8px 16px -4px rgba(0, 0, 0, 0.5),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.12),
+      inset 1px 1px 2px rgba(10, 149, 116, 0.25),
+      inset -3px -3px 6px rgba(0, 0, 0, 0.55),
+      inset -6px -6px 14px rgba(2, 10, 8, 0.7);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
-  /* Corner rivets: Top-Left & Bottom-Right */
-  .diorama-card::after {
-    content: "";
-    position: absolute;
-    inset: 5px;
-    pointer-events: none;
-    z-index: 2;
-    background-image: 
-      radial-gradient(circle at 35% 35%, #F04820 0%, #9F1239 70%, #0B0C10 100%),
-      radial-gradient(circle at 35% 35%, #F04820 0%, #9F1239 70%, #0B0C10 100%),
-      radial-gradient(circle at 35% 35%, #F04820 0%, #9F1239 70%, #0B0C10 100%),
-      radial-gradient(circle at 35% 35%, #F04820 0%, #9F1239 70%, #0B0C10 100%);
-    background-size: 6px 6px;
-    background-position: 
-      top 2px left 2px, 
-      top 2px right 2px, 
-      bottom 2px left 2px, 
-      bottom 2px right 2px;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.8));
+  .clay-card-teal:hover {
+    transform: translateY(-2px);
+    border-color: rgba(10, 149, 116, 0.7);
+    box-shadow:
+      0 24px 44px -8px rgba(0, 0, 0, 0.8),
+      0 0 28px rgba(10, 149, 116, 0.25),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.18),
+      inset 1px 1px 2px rgba(10, 149, 116, 0.35),
+      inset -3px -3px 6px rgba(0, 0, 0, 0.55),
+      inset -6px -6px 14px rgba(2, 10, 8, 0.7);
   }
 
-  /* Interactive craft button */
+  /* Clay Inset Depression (for inner count boxes, digital displays, indented trays) */
+  .clay-inset {
+    background: #0B0D14;
+    border-radius: 0.875rem;
+    box-shadow:
+      inset 3px 3px 7px rgba(0, 0, 0, 0.75),
+      inset 1px 1px 2px rgba(0, 0, 0, 0.9),
+      inset -2px -2px 4px rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  /* Clay Pill / Floating Chip */
+  .clay-pill {
+    background: linear-gradient(145deg, rgba(26, 28, 40, 0.95) 0%, rgba(16, 17, 26, 0.95) 100%);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 6px 16px -2px rgba(0, 0, 0, 0.55),
+      inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.15),
+      inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Interactive Pillowy Clay Button Primary */
+  .clay-button,
   .craft-button {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #F04820 0%, #C82038 52%, #9F1239 100%);
+    background: linear-gradient(145deg, #F4522A 0%, #D4253D 52%, #9B1138 100%);
     color: #FFF1F2;
-    font-weight: 600;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    border: 1px solid rgba(255, 241, 242, 0.25);
-    box-shadow: 4px 4px 0px #0B0C10;
-    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 700;
+    padding: 0.85rem 1.65rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 12px 24px -4px rgba(0, 0, 0, 0.65),
+      0 4px 8px -2px rgba(240, 72, 32, 0.35),
+      inset 2px 2px 3px rgba(255, 255, 255, 0.35),
+      inset -2px -3px 6px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     cursor: pointer;
     user-select: none;
   }
 
+  .clay-button:hover,
   .craft-button:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0px #0B0C10, 0 0 20px rgba(240, 72, 32, 0.5), 0 0 35px rgba(200, 32, 56, 0.3);
-    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 30px -4px rgba(0, 0, 0, 0.75),
+      0 0 25px rgba(240, 72, 32, 0.55),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.45),
+      inset -2px -3px 6px rgba(0, 0, 0, 0.45);
+    filter: brightness(1.06);
   }
 
+  .clay-button:active,
   .craft-button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0px #0B0C10;
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 10px rgba(0, 0, 0, 0.65),
+      inset 2px 2px 4px rgba(0, 0, 0, 0.4),
+      inset -1px -1px 2px rgba(255, 255, 255, 0.2);
   }
 
-  /* Secondary craft button */
+  /* Secondary Pillowy Clay Button */
+  .clay-button-secondary,
   .craft-button-secondary {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #1A1722;
+    background: linear-gradient(145deg, #1C1E2B 0%, #12131D 100%);
     color: #F8FAFC;
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    border: 1px dashed rgba(200, 32, 56, 0.5);
-    box-shadow: 3px 3px 0px #0B0C10;
-    transition: all 0.15s ease;
+    font-weight: 600;
+    padding: 0.85rem 1.65rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(200, 32, 56, 0.35);
+    box-shadow:
+      0 10px 20px -3px rgba(0, 0, 0, 0.6),
+      inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.12),
+      inset -2px -2px 5px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     cursor: pointer;
   }
 
+  .clay-button-secondary:hover,
   .craft-button-secondary:hover {
-    background-color: #12131A;
-    border-color: #F04820;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px #0B0C10, 0 0 15px rgba(240, 72, 32, 0.2);
+    background: linear-gradient(145deg, #242636 0%, #161824 100%);
+    border-color: rgba(240, 72, 32, 0.6);
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 26px -4px rgba(0, 0, 0, 0.7),
+      0 0 18px rgba(240, 72, 32, 0.25),
+      inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.16),
+      inset -2px -2px 5px rgba(0, 0, 0, 0.6);
+  }
+
+  .clay-button-secondary:active,
+  .craft-button-secondary:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.6),
+      inset 2px 2px 4px rgba(0, 0, 0, 0.4);
   }
 
   /* Rivet accent component */

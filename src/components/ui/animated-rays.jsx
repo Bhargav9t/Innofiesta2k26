@@ -74,25 +74,24 @@ export function AnimatedRays({
     >
       {/* Aurora Background — matches Vengeance UI .hero */}
       <div
-        className="absolute inset-0 transition-all duration-500"
+        className="absolute inset-0 transition-all duration-500 will-change-transform transform-gpu"
         style={{
           backgroundImage: `${stripes}, ${rainbow}`,
           backgroundSize: '300%, 200%',
           backgroundPosition: '50% 50%, 50% 50%',
           filter: isDark
-            ? 'blur(12px) opacity(60%) saturate(220%)'
+            ? 'blur(10px) opacity(60%) saturate(200%)'
             : 'blur(10px) invert(100%)',
           maskImage: `radial-gradient(ellipse at ${maskOrigin}, black 45%, transparent 75%)`,
           WebkitMaskImage: `radial-gradient(ellipse at ${maskOrigin}, black 45%, transparent 75%)`,
         }}
       >
-        {/* Animated overlay — matches Vengeance UI .hero::after with animate-aurora-bg */}
+        {/* Animated overlay — GPU accelerated without scroll repaints */}
         <div
-          className="absolute inset-0 animate-aurora-bg"
+          className="absolute inset-0 animate-aurora-bg will-change-transform transform-gpu"
           style={{
             backgroundImage: `${stripes}, ${rainbow}`,
             backgroundSize: '200%, 100%',
-            backgroundAttachment: 'fixed',
             mixBlendMode: 'difference',
           }}
         />

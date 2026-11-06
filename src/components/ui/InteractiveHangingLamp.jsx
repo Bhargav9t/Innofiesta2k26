@@ -456,7 +456,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                     : 'opacity-85 translate-x-1'
                 }`}
               >
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0C10]/95 border border-[#C82038]/60 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full clay-pill text-[#F8FAFC]">
                   <span className="w-2 h-2 rounded-full bg-[#F04820] animate-pulse" />
                   <span className="font-mono text-xs uppercase tracking-wider text-[#F8FAFC] font-semibold">
                     {dragProgress > 0.35 ? 'RELEASE TO ENTER!' : 'DRAG STRING ↓'}
@@ -473,7 +473,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
           onClick={handleDirectClick}
         >
           {/* College & Fest Badging */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14131B]/95 border border-[#C82038]/50 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clay-pill">
             <span className="w-2 h-2 rounded-full bg-[#F04820] animate-ping" />
             <span className="font-mono text-[11px] sm:text-xs text-[#0A9574] tracking-widest uppercase font-semibold">
               HITAM • IUCEE-EWB

@@ -38,7 +38,7 @@ export default function FinalWordSection() {
       {/* ------------------------------------------------------------- */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/80 border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0B0C10] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
             <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span>Act III // F04 / G04 Solo Parlor</span>
           </div>
@@ -52,7 +52,7 @@ export default function FinalWordSection() {
 
         {/* Solo Arena Policy Badges */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="diorama-card !py-2 !px-3.5 !bg-[#14131B]/80 border border-[#9F1239]/50 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <div className="clay-card !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
               Individual Track
             </div>
@@ -61,7 +61,7 @@ export default function FinalWordSection() {
             </div>
           </div>
 
-          <div className="diorama-card !py-2 !px-3.5 !bg-[#14131B]/80 border border-[#0A9574]/40 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
+          <div className="clay-card-teal !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
               Non-Elimination
             </div>
@@ -73,9 +73,9 @@ export default function FinalWordSection() {
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. INTERACTIVE SUB-NAVIGATION TABS                            */}
+      {/* 2. INTERACTIVE SUB-NAVIGATION TABS (Claymorphic)              */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-wrap items-center gap-2 mb-6 p-1.5 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 w-fit shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+      <div className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -124,7 +124,7 @@ export default function FinalWordSection() {
                 return (
                   <div
                     key={rnd.roundNumber}
-                    className="diorama-card !p-5 !bg-[#14131B]/80 backdrop-blur-md border border-white/10 hover:border-[#C82038]/70 shadow-[4px_4px_0px_#0B0C10] flex flex-col justify-between"
+                    className="clay-card !p-5 flex flex-col justify-between"
                   >
                     <div>
                       {/* Round Header Badge */}
@@ -187,7 +187,7 @@ export default function FinalWordSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="diorama-card !p-6 sm:!p-8 !bg-[#14131B]/85 backdrop-blur-md border border-[#C82038]/40 shadow-[6px_6px_0px_#0B0C10]"
+            className="clay-card !p-6 sm:!p-8"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
               <div>
@@ -275,7 +275,7 @@ export default function FinalWordSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="diorama-card !p-6 sm:!p-8 !bg-[#14131B]/85 backdrop-blur-md border border-white/10 shadow-[6px_6px_0px_#0B0C10]"
+            className="clay-card !p-6 sm:!p-8"
           >
             <div className="flex items-center gap-2 mb-6">
               <Award className="w-5 h-5 text-[#F04820]" />
