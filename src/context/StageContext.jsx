@@ -3,73 +3,30 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 
 export const StageContext = createContext(null);
 
-const STORAGE_KEY = 'innofiesta_lamp_on';
-
 export function StageProvider({ children }) {
-  // 1. isLampOn: defaults to true so the site is instantly active, illuminated and populated
-  const [isLampOn, setIsLampOnState] = useState(() => {
-    try {
-      const stored = sessionStorage.getItem(STORAGE_KEY);
-      return stored !== null ? stored === 'true' : true;
-    } catch {
-      return true;
-    }
-  });
-
-  // 2. isCameraSettled: defaults to true so hero, 3D house, tracks, and footer are immediately visible
-  const [isCameraSettled, setIsCameraSettled] = useState(true);
-
-  // 3. activeSection: tracks scroll progress across diorama waypoints (0 to 4)
+  const [isLampOn, setIsLampOnState] = useState(true);
+  const [isCameraSettled] = useState(true);
   const [activeSection, setActiveSection] = useState(0);
 
-  // Setter for isLampOn with sessionStorage sync
   const setIsLampOn = useCallback((valOrFn) => {
-    setIsLampOnState((prev) => {
-      const nextVal = typeof valOrFn === 'function' ? valOrFn(prev) : valOrFn;
-      try {
-        sessionStorage.setItem(STORAGE_KEY, String(nextVal));
-      } catch (err) {
-        console.warn('Unable to persist lamp state to sessionStorage:', err);
-      }
-      return nextVal;
-    });
+    setIsLampOnState((prev) => (typeof valOrFn === 'function' ? valOrFn(prev) : valOrFn));
   }, []);
 
   const toggleLamp = useCallback(() => {
-    setIsLampOn((prev) => !prev);
-  }, [setIsLampOn]);
+    setIsLampOnState((prev) => !prev);
+  }, []);
 
-  // Reset stage (turns off lamp, resets camera to hanging lamp, scrolls to top)
   const resetStage = useCallback(() => {
-    try {
-      sessionStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    setIsLampOn(false);
-    setIsCameraSettled(false);
+    setIsLampOnState(true);
     setActiveSection(0);
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [setIsLampOn]);
+  }, []);
 
-  // 4. Lock document.body.style.overflow = 'hidden' when isCameraSettled is false,
-  // and unlock smooth vertical scrolling once isCameraSettled is true.
   useEffect(() => {
-    if (!isCameraSettled) {
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
-      window.scrollTo(0, 0);
-    } else {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-      document.documentElement.style.scrollBehavior = 'smooth';
-    }
-
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    };
-  }, [isCameraSettled]);
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }, []);
 
   const value = {
     isLampOn,

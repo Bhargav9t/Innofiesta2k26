@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
-import { useStage } from '../../context/StageContext';
 import { festMeta } from '../../data/innofiestaData';
 
 // Target Fest Date: 18 December 2026
 const TARGET_DATE = new Date(festMeta.startDate).getTime();
 
 export default function HeroOverlay() {
-  const { isCameraSettled } = useStage();
-
   // Mechanical Flip Countdown Timer State
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -36,16 +33,14 @@ export default function HeroOverlay() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!isCameraSettled) return null;
-
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 lg:px-24 pt-28 pb-16 max-w-7xl mx-auto pointer-events-none select-none">
+    <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-32 pb-20 max-w-7xl mx-auto">
       {/* Top Left: Stitched Badge & Main Headline */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="max-w-2xl pointer-events-auto"
+        className="max-w-3xl"
       >
         {/* Stitched Header Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14131B]/80 border border-dashed border-[#C82038]/60 text-[#F04820] font-mono text-xs uppercase tracking-wider mb-5 shadow-[3px_3px_0px_#0B0C10] backdrop-blur-md">
