@@ -44,10 +44,10 @@ function SiteExperience() {
       {/* 2. Interactive PixelTrail (Ultra-performant, Lightweight Ember & Aurora Cursor Trail) */}
       <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
         <PixelTrail
-          gridSize={75}
-          trailSize={0.032}
-          maxAge={240}
-          interpolate={4}
+          gridSize={85}
+          trailSize={0.015}
+          maxAge={180}
+          interpolate={3}
           color="#F04820"
           trailColor="#0A9574"
           gooeyFilter={false}

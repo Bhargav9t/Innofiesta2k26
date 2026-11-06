@@ -163,9 +163,9 @@ export default function HeroOverlay() {
                 paperColor="#F8FAFC"
                 contrast={1.2}
                 brightness={0.05}
-                revealRadius={170}
-                softness={0.65}
-                linger={1.2}
+                revealRadius={58}
+                softness={0.42}
+                linger={0.65}
                 rimColor="#0A9574"
                 rim={0.16}
                 wander={false}

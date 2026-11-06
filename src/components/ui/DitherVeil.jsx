@@ -28,7 +28,7 @@ const KERNELS = {
 
 const MASK_SCALE = 0.5;
 const MAX_BURSTS = 4;
-const BURST_SECONDS = 1.2;
+const BURST_SECONDS = 0.85;
 const HOLD = 1.6;
 const INTRO_MS = 1100;
 
@@ -312,9 +312,15 @@ float shockwave(vec2 p) {
   for (int i = 0; i < 4; i++) {
     vec4 burst = uBursts[i];
     if (burst.w <= 0.0) continue;
-    float offset = distance(p, burst.xy) - burst.z;
-    float edge = offset > 0.0 ? offset / (uBurstWidth * 0.35) : -offset / uBurstWidth;
-    value = max(value, clamp(1.0 - edge, 0.0, 1.0) * burst.w);
+    float dist = distance(p, burst.xy);
+    float offset = dist - burst.z;
+    float w = max(uBurstWidth, 10.0);
+    float norm = offset / w;
+    float envelope = exp(-norm * norm * 4.5);
+    float wavePhase = (offset / (w * 0.42)) * 3.14159265;
+    float harmonic = 0.5 + 0.5 * cos(clamp(wavePhase, -6.28318, 6.28318));
+    float wave = envelope * harmonic;
+    value = max(value, clamp(wave, 0.0, 1.0) * burst.w);
   }
   return value;
 }
@@ -688,7 +694,7 @@ const DitherVeil = ({
       maskUniforms.uSoftness.value = s.softness;
       maskUniforms.uStrength.value = presence;
       maskUniforms.uFade.value = Math.max(fade, minFade);
-      viewUniforms.uBurstWidth.value = Math.max(60, s.revealRadius * 0.9);
+      viewUniforms.uBurstWidth.value = Math.max(14, Math.min(24, s.revealRadius * 0.32));
       renderer.render({ scene: maskMesh, target: masks[1] });
       masks.reverse();
       brush.px = brush.x;
