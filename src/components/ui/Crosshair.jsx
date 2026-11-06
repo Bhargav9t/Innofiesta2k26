@@ -21,6 +21,9 @@ const toRgb = (ctx, color) => {
   return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
 };
 
+const DEFAULT_CARD_SELECTOR =
+  '.clay-card, .clay-card-teal, .diorama-card, .brutalist-card, .brutalist-card-teal, [data-card], [data-crosshair-card], [data-crosshair-target]';
+
 const Crosshair = ({
   color = '#ffffff',
   containerRef = null,
@@ -32,7 +35,8 @@ const Crosshair = ({
   smoothing = 0.35,
   showCoordinates = true,
   targetEffect = 'lock',
-  targetSelector = 'a, button, [data-crosshair-target]',
+  targetSelector = DEFAULT_CARD_SELECTOR,
+  showReticle = true,
   clickPulse = true,
   hideCursor = false,
   blendMode = 'normal',
@@ -52,6 +56,7 @@ const Crosshair = ({
     showCoordinates,
     targetEffect: EFFECTS.includes(targetEffect) ? targetEffect : 'lock',
     targetSelector,
+    showReticle,
     clickPulse,
     hideCursor
   };
@@ -82,6 +87,7 @@ const Crosshair = ({
       presence: 0,
       glitch: 0,
       target: null,
+      lastBox: null,
       lock: { x: 0, y: 0, w: 0, h: 0, alpha: 0 },
       pulses: []
     };
@@ -127,59 +133,26 @@ const Crosshair = ({
       ctx.fillText(text, left + width / 2, top + height / 2 + 0.5);
     };
 
-    const segment = (x1, y1, x2, y2, horizontal, s) => {
-      const length = horizontal ? x2 - x1 : y2 - y1;
-      if (length <= 0) return;
-      if (s.fade > 0) {
-        const gradient = horizontal
-          ? ctx.createLinearGradient(0, 0, size.w, 0)
-          : ctx.createLinearGradient(0, 0, 0, size.h);
-        const at = clamp(horizontal ? state.x / size.w : state.y / size.h, 0.001, 0.999);
-        gradient.addColorStop(0, rgba(1 - s.fade));
-        gradient.addColorStop(at, rgba(1));
-        gradient.addColorStop(1, rgba(1 - s.fade));
-        ctx.strokeStyle = gradient;
-      } else {
-        ctx.strokeStyle = rgba(1);
-      }
-      ctx.beginPath();
-      if (state.glitch > 0.01) {
-        const pieces = Math.max(4, Math.round(length / 28));
-        for (let i = 0; i < pieces; i++) {
-          const jitter = (Math.random() - 0.5) * 14 * state.glitch;
-          const from = i / pieces;
-          const to = (i + 1) / pieces;
-          if (horizontal) {
-            ctx.moveTo(x1 + length * from, y1 + jitter);
-            ctx.lineTo(x1 + length * to, y1 + jitter);
-          } else {
-            ctx.moveTo(x1 + jitter, y1 + length * from);
-            ctx.lineTo(x1 + jitter, y1 + length * to);
-          }
-        }
-      } else {
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-      }
-      ctx.stroke();
-    };
-
     const brackets = (x, y, w, h, alpha) => {
-      const arm = Math.min(14, w / 3, h / 3);
+      const arm = Math.min(22, Math.max(10, Math.min(w / 4, h / 4)));
       ctx.strokeStyle = rgba(alpha);
-      ctx.lineWidth = Math.max(1.5, settingsRef.current.thickness);
+      ctx.lineWidth = Math.max(2, settingsRef.current.thickness * 2);
       ctx.setLineDash([]);
       ctx.lineCap = 'square';
       ctx.beginPath();
+      // Top-Left
       ctx.moveTo(x, y + arm);
       ctx.lineTo(x, y);
       ctx.lineTo(x + arm, y);
+      // Top-Right
       ctx.moveTo(x + w - arm, y);
       ctx.lineTo(x + w, y);
       ctx.lineTo(x + w, y + arm);
+      // Bottom-Right
       ctx.moveTo(x + w, y + h - arm);
       ctx.lineTo(x + w, y + h);
       ctx.lineTo(x + w - arm, y + h);
+      // Bottom-Left
       ctx.moveTo(x + arm, y + h);
       ctx.lineTo(x, y + h);
       ctx.lineTo(x, y + h - arm);
@@ -190,51 +163,66 @@ const Crosshair = ({
       const s = settingsRef.current;
       ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
       ctx.clearRect(0, 0, size.w, size.h);
-      if (state.presence > 0.001) {
-        ctx.globalAlpha = state.presence * s.opacity * (1 - 0.6 * state.lock.alpha);
-        ctx.lineWidth = s.thickness;
-        ctx.lineCap = s.lineStyle === 'dotted' ? 'round' : 'butt';
-        if (s.lineStyle === 'dashed') ctx.setLineDash([s.thickness * 6, s.thickness * 5]);
-        else if (s.lineStyle === 'dotted') ctx.setLineDash([0, s.thickness * 4]);
-        else ctx.setLineDash([]);
-        const x = crisp(state.x, s.thickness);
-        const y = crisp(state.y, s.thickness);
-        segment(0, y, x - s.gap, y, true, s);
-        segment(x + s.gap, y, size.w, y, true, s);
-        segment(x, 0, x, y - s.gap, false, s);
-        segment(x, y + s.gap, x, size.h, false, s);
-        if (s.hideCursor) {
-          ctx.fillStyle = rgba(1);
-          ctx.beginPath();
-          ctx.arc(state.x, state.y, Math.max(1.5, s.thickness * 1.5), 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (s.showCoordinates && state.lock.alpha < 0.999) {
-          ctx.globalAlpha = state.presence * s.opacity * (1 - state.lock.alpha);
-          tag(String(Math.round(state.x)), state.x, 8, 'center');
-          tag(String(Math.round(state.y)), 8, state.y, 'middle');
-        }
-      }
+
+      // Effect ONLY renders when hovering on a card (with smooth fade-in/fade-out)
       if (state.lock.alpha > 0.001) {
         const { x, y, w, h, alpha } = state.lock;
         ctx.globalAlpha = alpha * s.opacity;
+
+        // 1. Tactical corner brackets framing the hovered card
         brackets(x, y, w, h, 1);
-        if (s.showCoordinates && state.target) {
-          const box = state.target.getBoundingClientRect();
-          tag(`${Math.round(box.width)} × ${Math.round(box.height)}`, x + w / 2, y + h + 8, 'center');
+
+        // 2. Precision crosshair reticle at cursor position (contained inside the card)
+        if (s.showReticle) {
+          const arm = 9;
+          const gap = 3;
+          ctx.strokeStyle = rgba(1);
+          ctx.lineWidth = s.thickness;
+          ctx.setLineDash([]);
+          // Horizontal arms
+          ctx.beginPath();
+          ctx.moveTo(crisp(state.x - arm, s.thickness), crisp(state.y, s.thickness));
+          ctx.lineTo(crisp(state.x - gap, s.thickness), crisp(state.y, s.thickness));
+          ctx.moveTo(crisp(state.x + gap, s.thickness), crisp(state.y, s.thickness));
+          ctx.lineTo(crisp(state.x + arm, s.thickness), crisp(state.y, s.thickness));
+          // Vertical arms
+          ctx.moveTo(crisp(state.x, s.thickness), crisp(state.y - arm, s.thickness));
+          ctx.lineTo(crisp(state.x, s.thickness), crisp(state.y - gap, s.thickness));
+          ctx.moveTo(crisp(state.x, s.thickness), crisp(state.y + gap, s.thickness));
+          ctx.lineTo(crisp(state.x, s.thickness), crisp(state.y + arm, s.thickness));
+          ctx.stroke();
+
+          // Center precision focal point dot
+          ctx.fillStyle = rgba(1);
+          ctx.beginPath();
+          ctx.arc(state.x, state.y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Card dimensions HUD badge
+        if (s.showCoordinates && (state.target || state.lastBox)) {
+          const box = state.target ? state.target.getBoundingClientRect() : state.lastBox;
+          if (box) {
+            tag(`${Math.round(box.width)} × ${Math.round(box.height)}`, x + w / 2, y + h + 8, 'center');
+          }
         }
       }
-      state.pulses.forEach(pulse => {
-        const t = pulse.age / 0.55;
-        const eased = 1 - (1 - t) ** 3;
-        ctx.globalAlpha = (1 - t) ** 2 * s.opacity;
-        ctx.strokeStyle = rgba(1);
-        ctx.lineWidth = Math.max(1, s.thickness);
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.arc(pulse.x, pulse.y, 3 + 30 * eased, 0, Math.PI * 2);
-        ctx.stroke();
-      });
+
+      // 4. Click ripple pulse (only on cards)
+      if (state.pulses.length > 0) {
+        state.pulses.forEach(pulse => {
+          const t = pulse.age / 0.55;
+          const eased = 1 - (1 - t) ** 3;
+          ctx.globalAlpha = (1 - t) ** 2 * s.opacity;
+          ctx.strokeStyle = rgba(1);
+          ctx.lineWidth = Math.max(1, s.thickness);
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.arc(pulse.x, pulse.y, 3 + 30 * eased, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+      }
+
       ctx.globalAlpha = 1;
     };
 
@@ -267,7 +255,10 @@ const Crosshair = ({
       let goal;
       if (locked) {
         const box = locked.getBoundingClientRect();
+        state.lastBox = box;
         goal = { x: box.left - rect.left - 6, y: box.top - rect.top - 6, w: box.width + 12, h: box.height + 12 };
+      } else if (state.lastBox) {
+        goal = { x: state.lastBox.left - rect.left - 6, y: state.lastBox.top - rect.top - 6, w: state.lastBox.width + 12, h: state.lastBox.height + 12 };
       } else {
         goal = { x: state.x - 10, y: state.y - 10, w: 20, h: 20 };
       }
@@ -279,15 +270,14 @@ const Crosshair = ({
       const shown = locked ? 1 : 0;
       lock.alpha += (shown - lock.alpha) * (reduce ? 1 : 1 - Math.exp(-dt / (shown ? 0.08 : 0.14)));
       if (Math.abs(shown - lock.alpha) < 0.002) lock.alpha = shown;
+      if (lock.alpha === 0) state.lastBox = null;
       state.glitch = reduce ? 0 : Math.max(0, state.glitch - dt / 0.5);
       state.pulses = state.pulses.filter(pulse => (pulse.age += dt) < 0.55);
       draw();
       const settling =
-        Math.abs(state.tx - state.x) > 0.05 ||
-        Math.abs(state.ty - state.y) > 0.05 ||
-        state.presence !== wanted ||
-        lock.alpha !== shown ||
-        (locked && Math.abs(goal.w - lock.w) + Math.abs(goal.x - lock.x) + Math.abs(goal.y - lock.y) > 0.1) ||
+        lock.alpha > 0.001 ||
+        shown > 0 ||
+        (locked && (Math.abs(state.tx - state.x) > 0.05 || Math.abs(state.ty - state.y) > 0.05)) ||
         state.glitch > 0 ||
         state.pulses.length > 0;
       if (settling) raf = requestAnimationFrame(tick);
@@ -361,6 +351,7 @@ const Crosshair = ({
 
     const onDown = event => {
       onMove(event);
+      if (!state.target) return; // Only trigger pulse when clicking on a card
       if (!settingsRef.current.clickPulse || reduce) return;
       relative();
       state.pulses.push({ x: state.tx, y: state.ty, age: 0 });
