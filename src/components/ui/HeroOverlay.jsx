@@ -131,45 +131,26 @@ export default function HeroOverlay() {
           </div>
         </motion.div>
 
-        {/* Right Column: Interactive DitherVeil Logo Display in Tactile Craft Frame (5 cols) */}
+        {/* Right Column: Seamless DitherVeil Logo Blending Directly with the Site (5 cols) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.35 }}
           className="lg:col-span-5 flex flex-col items-center justify-center relative w-full mt-6 lg:mt-0"
         >
-          {/* Subtle Ambient Backlight Halo behind the Emblem Plaque */}
-          <div className="absolute -inset-3 bg-gradient-to-tr from-[#F04820]/25 via-[#C82038]/15 to-[#0A9574]/20 rounded-3xl blur-2xl pointer-events-none -z-10" />
+          {/* Subtle Ambient Radial Flame/Teal Glow underneath the emblem */}
+          <div className="absolute w-[320px] sm:w-[420px] h-[260px] sm:h-[320px] bg-gradient-to-tr from-[#F04820]/15 via-[#C82038]/10 to-[#0A9574]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
-          {/* Diorama Craft Plaque Card containing DitherVeil */}
-          <div className="relative w-full max-w-[460px] sm:max-w-[500px] h-[300px] sm:h-[340px] md:h-[360px] rounded-2xl overflow-hidden diorama-card !p-0 border border-[#C82038]/50 shadow-[6px_6px_0px_#0B0C10] bg-[#0B0C10] group">
-            {/* Corner Industrial Rivets */}
-            <div className="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#C82038] shadow-[0_0_6px_#C82038] z-20 pointer-events-none" />
-            <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#C82038] shadow-[0_0_6px_#C82038] z-20 pointer-events-none" />
-            <div className="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#C82038] shadow-[0_0_6px_#C82038] z-20 pointer-events-none" />
-            <div className="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#C82038] shadow-[0_0_6px_#C82038] z-20 pointer-events-none" />
-
-            {/* Top Status Header Bar */}
-            <div className="absolute top-3 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0C10]/90 border border-[#C82038]/40 shadow-[2px_2px_0px_#0B0C10] backdrop-blur-md font-mono text-[10px] text-[#F8FAFC]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0A9574] animate-pulse" />
-                <span className="font-semibold tracking-wider">INNOFIESTA EMBLEM</span>
-              </div>
-
-              {/* Interactive Pattern Cycler Pill */}
-              <button
-                type="button"
-                onClick={togglePattern}
-                title="Click to cycle dither pattern"
-                className="pointer-events-auto inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-[#94A3B8] hover:text-[#F8FAFC] bg-[#14131B]/90 hover:bg-[#1C1D27] px-2.5 py-1 rounded-md border border-white/10 hover:border-[#F04820]/60 transition-all cursor-pointer shadow-[2px_2px_0px_#0B0C10] active:translate-x-[1px] active:translate-y-[1px]"
-              >
-                <Layers className="w-2.5 h-2.5 text-[#F04820]" />
-                <span>{ditherPattern}</span>
-              </button>
-            </div>
-
-            {/* DitherVeil WebGL Canvas */}
-            <div className="w-full h-full cursor-crosshair">
+          {/* Frameless DitherVeil Canvas Container blending seamlessly into the site */}
+          <div className="relative w-full max-w-[480px] h-[280px] sm:h-[330px] md:h-[360px] flex flex-col items-center justify-center">
+            {/* The DitherVeil WebGL Canvas with transparent background and soft feathered mask */}
+            <div
+              className="w-full h-full cursor-crosshair relative"
+              style={{
+                maskImage: 'radial-gradient(ellipse 96% 92% at 50% 50%, black 75%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 96% 92% at 50% 50%, black 75%, transparent 100%)',
+              }}
+            >
               <DitherVeil
                 src="/images/innofiesta-logo-dark.png"
                 fit="contain"
@@ -188,19 +169,27 @@ export default function HeroOverlay() {
                 rim={0.16}
                 wander={true}
                 clickBurst={true}
+                transparent={true}
               />
             </div>
 
-            {/* Bottom Interactive Tactile Caption */}
-            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">
-              <span className="font-mono text-[10px] text-[#94A3B8] bg-[#0B0C10]/90 px-2.5 py-1 rounded-md border border-white/10 backdrop-blur-md flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-[#F04820]" />
-                Hover to dissolve veil • Click to ripple
+            {/* Floating Minimal HUD Controls (Frameless & subtle) */}
+            <div className="w-full max-w-[420px] mt-2 flex items-center justify-between px-2 font-mono text-[10px] text-[#94A3B8]/80 select-none">
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0A9574] animate-pulse" />
+                <span className="text-[11px] text-[#94A3B8]">Hover to dissolve • Click to ripple</span>
               </span>
 
-              <span className="font-mono text-[9px] text-[#0A9574] font-bold tracking-widest bg-[#0B0C10]/90 px-2 py-1 rounded border border-[#0A9574]/40">
-                HITAM • 2026
-              </span>
+              {/* Minimal Pattern Selector */}
+              <button
+                type="button"
+                onClick={togglePattern}
+                title="Click to cycle dither algorithm"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#14131B]/70 hover:bg-[#1C1D27] border border-white/10 hover:border-[#F04820]/50 text-[10px] uppercase text-[#F8FAFC] cursor-pointer transition-colors"
+              >
+                <Layers className="w-2.5 h-2.5 text-[#F04820]" />
+                <span>{ditherPattern}</span>
+              </button>
             </div>
           </div>
         </motion.div>

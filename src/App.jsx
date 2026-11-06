@@ -41,21 +41,21 @@ function SiteExperience() {
         <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#0A9574]/8 blur-[130px]" />
       </div>
 
-      {/* 2. Interactive PixelTrail (Fluid Ember & Aurora Cursor Trail) */}
+      {/* 2. Interactive PixelTrail (Refined, Subtle Ember & Aurora Cursor Trail) */}
       <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
         <PixelTrail
-          gridSize={55}
-          trailSize={0.09}
-          maxAge={450}
+          gridSize={85}
+          trailSize={0.035}
+          maxAge={260}
           interpolate={6}
           color="#F04820"
           trailColor="#0A9574"
-          gooeyFilter={{ strength: 2 }}
+          gooeyFilter={{ strength: 1.2 }}
           shape="square"
           decay="fade"
-          sparkle={0.2}
-          shine={0.6}
-          glow={0.45}
+          sparkle={0.15}
+          shine={0.5}
+          glow={0.3}
           clickBurst={true}
         />
       </div>

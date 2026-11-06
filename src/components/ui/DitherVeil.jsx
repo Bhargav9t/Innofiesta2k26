@@ -272,6 +272,7 @@ uniform float uKey;
 uniform vec2 uSize;
 uniform vec4 uBursts[4];
 uniform float uBurstWidth;
+uniform float uTransparent;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -364,7 +365,13 @@ void main() {
   vec2 aspect = vec2(uResolution.x / uResolution.y, 1.0);
   float spread = length((cellUv - 0.5) * aspect) / length(aspect * 0.5);
   float appear = step(spread * 0.72 + bayer(cell + vec2(3.0, 5.0)) * 0.28, uIntro * 1.001);
-  fragColor = vec4(mix(uInk, color, appear), 1.0);
+  vec3 finalColor = mix(uInk, color, appear);
+  float isContent = max(
+    smoothstep(0.015, 0.08, distance(finalColor, uInk)),
+    step(low, shown) * (1.0 - plain)
+  );
+  float alphaOut = mix(1.0, isContent * appear, uTransparent);
+  fragColor = vec4(finalColor, alphaOut);
 }
 `;
 
@@ -387,6 +394,7 @@ const DitherVeil = ({
   reverse = false,
   wander = false,
   clickBurst = true,
+  transparent = false,
   className = '',
   style
 }) => {
@@ -408,7 +416,8 @@ const DitherVeil = ({
     rim,
     reverse,
     wander,
-    clickBurst
+    clickBurst,
+    transparent
   });
   const wakeRef = useRef(() => {});
 
@@ -430,7 +439,8 @@ const DitherVeil = ({
       rim,
       reverse,
       wander,
-      clickBurst
+      clickBurst,
+      transparent
     };
     wakeRef.current();
   });
@@ -440,7 +450,7 @@ const DitherVeil = ({
     if (!container) return undefined;
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: false });
+    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: true, antialias: false });
     const gl = renderer.gl;
     const canvas = gl.canvas;
     canvas.style.display = 'block';
@@ -517,7 +527,8 @@ const DitherVeil = ({
       uKey: { value: 0 },
       uSize: { value: [1, 1] },
       uBursts: { value: Array.from({ length: MAX_BURSTS * 4 }, () => 0) },
-      uBurstWidth: { value: 60 }
+      uBurstWidth: { value: 60 },
+      uTransparent: { value: 0 }
     };
     const program = (fragment, uniforms) =>
       new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false });
@@ -726,6 +737,7 @@ const DitherVeil = ({
       viewUniforms.uContrast.value = s.contrast;
       viewUniforms.uBrightness.value = s.brightness;
       viewUniforms.uReverse.value = s.reverse ? 1 : 0;
+      viewUniforms.uTransparent.value = s.transparent ? 1 : 0;
       const intro = image ? Math.min(1, (now - introStart) / INTRO_MS) : 0;
       viewUniforms.uIntro.value = 1 - Math.pow(1 - intro, 2);
       renderer.render({ scene: viewMesh });
@@ -824,3 +836,4 @@ const DitherVeil = ({
 };
 
 export default DitherVeil;
+
