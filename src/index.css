@@ -154,6 +154,48 @@ body {
       inset -6px -6px 14px rgba(2, 10, 8, 0.7);
   }
 
+  /* Low-end device & Mobile (<768px) Performance Overrides:
+     Eliminate multi-layer backdrop-filter GPU fillrate choking on phones while preserving the rich dark clay aesthetic */
+  @media (max-width: 768px) {
+    .clay-card,
+    .diorama-card {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: #14151E;
+      box-shadow:
+        0 10px 24px -4px rgba(0, 0, 0, 0.7),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.08),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .clay-card-teal {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: #0E1714;
+      box-shadow:
+        0 10px 24px -4px rgba(0, 0, 0, 0.7),
+        inset 1px 1px 2px rgba(10, 149, 116, 0.2),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .clay-card:hover,
+    .diorama-card:hover,
+    .clay-card-teal:hover {
+      transform: none; /* Avoid layout repaints on touch tapping */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Clay Inset Depression (for inner count boxes, digital displays, indented trays) */
   .clay-inset {
     background: #0B0D14;

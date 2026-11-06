@@ -80,15 +80,15 @@ export function AnimatedRays({
           backgroundSize: '300%, 200%',
           backgroundPosition: '50% 50%, 50% 50%',
           filter: isDark
-            ? 'blur(10px) opacity(60%) saturate(200%)'
-            : 'blur(10px) invert(100%)',
+            ? 'blur(8px) opacity(60%) saturate(180%)'
+            : 'blur(8px) invert(100%)',
           maskImage: `radial-gradient(ellipse at ${maskOrigin}, black 45%, transparent 75%)`,
           WebkitMaskImage: `radial-gradient(ellipse at ${maskOrigin}, black 45%, transparent 75%)`,
         }}
       >
-        {/* Animated overlay — GPU accelerated without scroll repaints */}
+        {/* Animated overlay — GPU accelerated; hidden on mobile (<640px) to prevent GPU thermal throttling */}
         <div
-          className="absolute inset-0 animate-aurora-bg will-change-transform transform-gpu"
+          className="hidden sm:block absolute inset-0 animate-aurora-bg will-change-transform transform-gpu"
           style={{
             backgroundImage: `${stripes}, ${rainbow}`,
             backgroundSize: '200%, 100%',

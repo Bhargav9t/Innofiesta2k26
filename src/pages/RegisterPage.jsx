@@ -534,7 +534,7 @@ export default function RegisterPage() {
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
                       placeholder="e.g. Hyderabad Institute of Technology & Management"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-xs sm:text-sm focus:outline-none focus:border-[#F04820]"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
                     />
                   </div>
                 </div>
@@ -552,7 +552,7 @@ export default function RegisterPage() {
                         value={teamName}
                         onChange={(e) => setTeamName(e.target.value)}
                         placeholder="e.g. ApexInnovators / GreenMinds"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-xs sm:text-sm focus:outline-none focus:border-[#F04820]"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
                       />
                     </div>
                   </div>
@@ -566,7 +566,7 @@ export default function RegisterPage() {
                       value={institutionCity}
                       onChange={(e) => setInstitutionCity(e.target.value)}
                       placeholder="e.g. Hyderabad, Telangana"
-                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-xs sm:text-sm focus:outline-none focus:border-[#F04820]"
+                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
                     />
                   </div>
                 )}
@@ -625,9 +625,9 @@ export default function RegisterPage() {
                 )}
               </div>
 
-              {/* Dossier Tabs (One tab per Teammate) */}
+              {/* Dossier Tabs (One tab per Teammate - Horizontally scrollable on mobile) */}
               {regMode === 'TEAM' && (
-                <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl clay-inset">
+                <div className="flex items-center gap-2 p-1.5 rounded-2xl clay-inset overflow-x-auto scrollbar-none flex-nowrap sm:flex-wrap">
                   {teammates.slice(0, teamSize).map((member, idx) => {
                     const isActive = activeTeammateTab === idx;
                     const isFilled = member.fullName.trim() && member.rollNumber.trim();
@@ -636,7 +636,7 @@ export default function RegisterPage() {
                         key={idx}
                         type="button"
                         onClick={() => setActiveTeammateTab(idx)}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+                        className={`flex items-center gap-2 px-4 py-2 rounded-xl font-mono text-xs whitespace-nowrap transition-all cursor-pointer ${
                           isActive
                             ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-white font-bold shadow-[0_2px_10px_rgba(240,72,32,0.4)]'
                             : 'text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -689,7 +689,7 @@ export default function RegisterPage() {
                             value={currentMember.fullName}
                             onChange={(e) => updateCurrent('fullName', e.target.value)}
                             placeholder="e.g. Aarav Nambiar"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
                           />
                         </div>
                       </div>
@@ -706,7 +706,7 @@ export default function RegisterPage() {
                             value={currentMember.rollNumber}
                             onChange={(e) => updateCurrent('rollNumber', e.target.value.toUpperCase())}
                             placeholder="e.g. 23M41A0501 or 2023CSE089"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset font-mono text-xs sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset font-mono text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
                           />
                         </div>
                       </div>
@@ -718,7 +718,7 @@ export default function RegisterPage() {
                         <select
                           value={currentMember.department}
                           onChange={(e) => updateCurrent('department', e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
+                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
                         >
                           {DEPARTMENTS.map((dept) => (
                             <option key={dept} value={dept}>
@@ -735,7 +735,7 @@ export default function RegisterPage() {
                         <select
                           value={currentMember.yearOfStudy}
                           onChange={(e) => updateCurrent('yearOfStudy', e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
+                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
                         >
                           {YEARS.map((yr) => (
                             <option key={yr} value={yr}>
@@ -757,7 +757,7 @@ export default function RegisterPage() {
                             value={currentMember.email}
                             onChange={(e) => updateCurrent('email', e.target.value)}
                             placeholder="delegate@college.edu"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
                           />
                         </div>
                       </div>
@@ -774,7 +774,7 @@ export default function RegisterPage() {
                             value={currentMember.phone}
                             onChange={(e) => updateCurrent('phone', e.target.value)}
                             placeholder="+91 98765 43210"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
                           />
                         </div>
                       </div>
@@ -953,8 +953,61 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* Itemized Table per Teammate */}
-              <div className="overflow-x-auto">
+              {/* Mobile Stacked Receipt Cards (Shown on phones <640px) */}
+              <div className="sm:hidden space-y-3">
+                {activeMembers.map((member, idx) => {
+                  const fin = membersFinancials[idx];
+                  return (
+                    <div key={idx} className="clay-inset p-3.5 !rounded-xl space-y-2 border border-white/5">
+                      <div className="flex items-start justify-between gap-2 border-b border-white/5 pb-2">
+                        <div>
+                          <strong className="text-[#F8FAFC] text-sm block">{member.fullName}</strong>
+                          <span className="text-[10px] text-[#94A3B8] font-mono">{member.role}</span>
+                        </div>
+                        <span className="font-mono text-xs text-[#F04820] font-bold px-2 py-0.5 rounded bg-[#F04820]/15 whitespace-nowrap">
+                          {member.rollNumber}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                        <div>
+                          <span className="text-[10px] text-[#94A3B8] block">Registration Tier</span>
+                          <span className="text-[#F8FAFC] font-semibold">{member.participantType}</span>
+                          <span className="text-[10px] text-[#94A3B8] block">(Base: ₹{fin.base})</span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] text-[#94A3B8] block">Accommodation</span>
+                          {member.needsAccommodation ? (
+                            <span className="text-[#0A9574] font-semibold">
+                              {member.accommodationCategory} ({fin.nights}N • ₹{fin.stayFee})
+                            </span>
+                          ) : (
+                            <span className="text-[#94A3B8]/60">None (₹0)</span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1 border-t border-white/5">
+                        <span className="font-mono text-xs text-[#94A3B8]">Dossier Subtotal:</span>
+                        <span className="font-mono font-black text-base text-[#F8FAFC]">₹{fin.total}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Mobile Grand Total Summary Banner */}
+                <div className="p-3.5 rounded-xl bg-gradient-to-r from-[#1C1824] to-[#12131C] border border-[#F04820]/40 flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
+                    Consolidated Total
+                  </span>
+                  <span className="font-mono font-black text-2xl text-[#F04820]">
+                    ₹{grandTotal}
+                  </span>
+                </div>
+              </div>
+
+              {/* Desktop / Tablet Itemized Table (sm:block) */}
+              <div className="hidden sm:block overflow-x-auto">
                 <table className="w-full text-left font-mono text-xs border-collapse">
                   <thead>
                     <tr className="border-b border-white/10 text-[#94A3B8] text-[11px] uppercase tracking-wider">
@@ -1079,7 +1132,7 @@ export default function RegisterPage() {
                     value={transactionId}
                     onChange={(e) => setTransactionId(e.target.value)}
                     placeholder="e.g. 434982736182 or T241218..."
-                    className="w-full px-4 py-3 rounded-xl clay-inset font-mono text-sm tracking-wider text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset font-mono text-base sm:text-sm tracking-wider text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
                   />
                   <span className="text-[10px] text-[#94A3B8] font-mono mt-1 block">
                     Locate this 12-digit reference number on your GPay / PhonePe / Paytm payment slip.

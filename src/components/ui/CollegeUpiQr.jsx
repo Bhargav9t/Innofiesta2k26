@@ -147,12 +147,26 @@ export default function CollegeUpiQr({
         </div>
       </div>
 
+      {/* Mobile UPI Direct Tap-to-Pay Button (Phones cannot scan the QR on their own screen) */}
+      <div className="w-full mt-4 sm:hidden">
+        <a
+          href={upiUri}
+          className="w-full py-3.5 px-4 rounded-xl font-bold bg-gradient-to-r from-[#F04820] to-[#C82038] text-white flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(240,72,32,0.4)] active:scale-[0.98] transition-transform text-sm font-sans"
+        >
+          <Smartphone className="w-4 h-4 text-white" />
+          <span>Tap to Pay ₹{amount} with UPI App</span>
+        </a>
+        <p className="text-[10px] font-mono text-[#94A3B8] mt-1.5">
+          Opens Google Pay, PhonePe, Paytm or BHIM with exact amount and fest tag.
+        </p>
+      </div>
+
       {/* Copy UPI ID Button & Direct Action */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={handleCopyUpi}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#F04820] hover:border-[#F04820]/40 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#F04820] hover:border-[#F04820]/40 transition-all cursor-pointer"
         >
           {copied ? (
             <>
@@ -166,15 +180,6 @@ export default function CollegeUpiQr({
             </>
           )}
         </button>
-
-        {/* Mobile UPI Open Deep Link (Shown on mobile devices) */}
-        <a
-          href={upiUri}
-          className="sm:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F04820]/15 border border-[#F04820]/40 text-[#F04820] font-mono text-xs"
-        >
-          <Smartphone className="w-3.5 h-3.5" />
-          <span>Open UPI App</span>
-        </a>
       </div>
 
       {/* Accepted Payment Apps Badges */}

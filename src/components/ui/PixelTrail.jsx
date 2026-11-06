@@ -262,6 +262,31 @@ export default function PixelTrail({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const engineRef = useRef(null);
+  const [isEnabled, setIsEnabled] = React.useState(() => {
+    if (typeof window === 'undefined') return true;
+    const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const isReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallScreen = window.innerWidth < 768;
+    return !(isCoarse || isReduced || isSmallScreen);
+  });
+
+  // Listen for screen resize or pointer media query updates
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mqCoarse = window.matchMedia('(pointer: coarse)');
+    const update = () => {
+      const isCoarse = mqCoarse.matches;
+      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isSmallScreen = window.innerWidth < 768;
+      setIsEnabled(!(isCoarse || isReduced || isSmallScreen));
+    };
+    mqCoarse.addEventListener?.('change', update);
+    window.addEventListener('resize', update);
+    return () => {
+      mqCoarse.removeEventListener?.('change', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   const currentSettings = {
     gridSize: Math.max(1, gridSize),
@@ -290,6 +315,7 @@ export default function PixelTrail({
   });
 
   useEffect(() => {
+    if (!isEnabled) return undefined;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return undefined;
@@ -697,7 +723,7 @@ export default function PixelTrail({
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program);
     };
-  }, []);
+  }, [isEnabled]);
 
   useEffect(() => {
     if (!imageSrc) {
@@ -723,6 +749,10 @@ export default function PixelTrail({
   useEffect(() => {
     engineRef.current?.redraw();
   });
+
+  if (!isEnabled) {
+    return null;
+  }
 
   return (
     <div

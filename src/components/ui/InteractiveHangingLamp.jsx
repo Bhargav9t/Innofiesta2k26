@@ -380,11 +380,10 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               <div className="w-72 h-44 -mt-10 rounded-full bg-gradient-to-b from-[#F04820]/50 via-[#C82038]/25 to-transparent blur-3xl" />
 
               <div
-                className="w-[500px] sm:w-[700px] h-[550px] -mt-20 mx-auto opacity-80"
+                className="w-[320px] sm:w-[700px] h-[400px] sm:h-[550px] -mt-20 mx-auto opacity-75 blur-lg sm:blur-xl"
                 style={{
                   background:
                     'conic-gradient(from 180deg at 50% 0%, transparent 70deg, rgba(240, 72, 32, 0.2) 86deg, rgba(255, 237, 213, 0.3) 90deg, rgba(200, 32, 56, 0.2) 94deg, transparent 110deg)',
-                  filter: 'blur(20px)',
                   maskImage:
                     'linear-gradient(to bottom, black 20%, transparent 95%)',
                   WebkitMaskImage:
