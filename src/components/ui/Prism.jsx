@@ -69,7 +69,7 @@ void main() {
     z -= d;
     float phase = (p.y + z) * uColorFreq;
     vec4 band = sin(phase) * PHASE_COS + cos(phase) * PHASE_SIN + 1.0;
-    if (uUsePalette == 1) band.rgb = texture(uPalette, vec2(phase * 0.15915494309189535, 0.5)).rgb * 2.0;
+    if (uUsePalette == 1) band.rgb = textureLod(uPalette, vec2(phase * 0.15915494309189535, 0.5), 0.0).rgb * 2.0;
     o += band / d;
   }
   vec4 raw = o * o * uGlow / 1e5;
@@ -427,7 +427,6 @@ export const Prism = ({
       gl.deleteTexture(paletteTexture);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(shader.program);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 
