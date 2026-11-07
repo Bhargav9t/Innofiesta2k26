@@ -297,12 +297,12 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               <linearGradient id="interiorReflectorGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor={isLit ? '#FFFBEB' : '#334155'}
-                  stopOpacity="0.9"
+                  stopColor={isLit ? '#F04820' : '#334155'}
+                  stopOpacity="0.85"
                 />
                 <stop
                   offset="100%"
-                  stopColor={isLit ? '#F04820' : '#1E293B'}
+                  stopColor={isLit ? '#C82038' : '#1E293B'}
                   stopOpacity="0.4"
                 />
               </linearGradient>
@@ -372,7 +372,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 cy="158"
                 rx="36"
                 ry="30"
-                fill={isLit ? 'rgba(255, 241, 242, 0.3)' : 'rgba(255, 255, 255, 0.09)'}
+                fill={isLit ? 'rgba(240, 72, 32, 0.22)' : 'rgba(255, 255, 255, 0.05)'}
                 stroke={isLit ? 'rgba(240, 72, 32, 0.9)' : 'rgba(148, 163, 184, 0.35)'}
                 strokeWidth="2"
                 className="transition-all duration-300"
@@ -382,7 +382,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               <path
                 ref={filamentRef}
                 d="M 256 150 Q 263 170 270 150 Q 277 170 284 150"
-                stroke={isLit ? '#FFF1F2' : '#B45309'}
+                stroke={isLit ? '#F04820' : '#B45309'}
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 fill="none"
@@ -400,7 +400,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                   cx="270"
                   cy="156"
                   r="8"
-                  fill="#FFFBEB"
+                  fill="#F04820"
                   filter="drop-shadow(0 0 20px #F04820)"
                 />
               )}
@@ -422,7 +422,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 className="w-[320px] sm:w-[700px] h-[400px] sm:h-[550px] -mt-20 mx-auto opacity-75 blur-lg sm:blur-xl"
                 style={{
                   background:
-                    'conic-gradient(from 180deg at 50% 0%, transparent 70deg, rgba(240, 72, 32, 0.2) 86deg, rgba(255, 237, 213, 0.3) 90deg, rgba(200, 32, 56, 0.2) 94deg, transparent 110deg)',
+                    'conic-gradient(from 180deg at 50% 0%, transparent 70deg, rgba(200, 32, 56, 0.2) 84deg, rgba(240, 72, 32, 0.3) 90deg, rgba(159, 18, 57, 0.2) 96deg, transparent 110deg)',
                   maskImage:
                     'linear-gradient(to bottom, black 20%, transparent 95%)',
                   WebkitMaskImage:

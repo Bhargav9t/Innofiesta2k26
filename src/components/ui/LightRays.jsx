@@ -158,14 +158,13 @@ void main() {
     float wavePhase = rayFan * 0.85 + uTime * 0.035;
     vec3 spectralColor = sampleBrandSpectrum(wavePhase);
 
-    // Warm incandescent core at the lamp source
-    vec3 warmApex = vec3(1.0, 0.94, 0.82);
-    baseColor = mix(spectralColor, warmApex, clamp(source * 1.5, 0.0, 1.0));
+    // Warm glowing ember apex at the lamp source — strictly NO white
+    vec3 emberApex = vec3(0.941, 0.282, 0.125);
+    baseColor = mix(spectralColor, emberApex, clamp(source * 1.2, 0.0, 1.0));
   }
 
-  float near = clamp(1.2 - distance / (uResolution.y / uScale), 0.0, 1.0);
-  vec3 tint = mix(vec3(1.0), vec3(0.98, 0.85, 0.7) + near * vec3(0.02, 0.15, 0.3), uAtmosphere * 0.25);
-  vec3 hue = max(tint * uSaturation, 0.0) * baseColor;
+  // Preserve 100% theme color saturation without any white desaturation
+  vec3 hue = baseColor * uSaturation;
 
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   if (uLight > 0.5) {
@@ -178,11 +177,18 @@ void main() {
     fragColor = vec4(ink * density, density);
     return;
   }
-  float level = light < 0.75 ? light : 0.75 + 0.25 * (1.0 - exp(-(light - 0.75) / 0.25));
-  float top = max(hue.r, max(hue.g, hue.b));
-  hue = mix(hue, vec3(top), smoothstep(0.8, 1.0, level) * 0.45);
-  vec3 shown = clamp(hue * level, 0.0, 1.0) * level;
-  fragColor = vec4(clamp(shown + grain, 0.0, level) * uOpacity, level * uOpacity);
+
+  // Smoothly compress intensity to prevent blowouts
+  float level = light < 0.85 ? light : 0.85 + 0.15 * (1.0 - exp(-(light - 0.85) / 0.3));
+  float alpha = clamp(level * uOpacity, 0.0, 1.0);
+
+  // Normalize hue to preserve exact chromaticity without gamut clipping to white
+  float maxH = max(hue.r, max(hue.g, hue.b));
+  vec3 chroma = maxH > 0.0 ? (hue / maxH) : hue;
+
+  // Premultiplied alpha output: color is scaled by alpha, strictly bounded by alpha
+  vec3 premultipliedRGB = chroma * alpha;
+  fragColor = vec4(clamp(premultipliedRGB + grain * alpha, 0.0, alpha), alpha);
 }`;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -247,7 +253,7 @@ const smoother = t => {
 
 export const LightRays = ({
   raysOrigin = 'top-center',
-  raysColor = '#ffffff',
+  raysColor = '#F04820',
   raysSpeed = 1,
   lightSpread = 0.5,
   rayLength = 3,
@@ -282,7 +288,7 @@ export const LightRays = ({
 
   const settings = {
     origin: ORIGINS[raysOrigin] || ORIGINS['top-center'],
-    color: parseColor(raysColor) || [1, 1, 1],
+    color: parseColor(raysColor) || [0.941, 0.282, 0.125],
     speed: Math.max(0, raysSpeed),
     spread: Math.max(0.001, lightSpread),
     length: Math.max(0.01, rayLength),
