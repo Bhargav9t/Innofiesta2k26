@@ -378,7 +378,13 @@ export default function RegisterPage() {
       {/* ------------------------------------------------------------- */}
       <main className="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
         {/* Document Letterhead Plaque */}
-        <div className="clay-card !p-6 sm:!p-8 !rounded-3xl border border-[#C82038]/40 mb-8 relative overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="clay-card !p-6 sm:!p-8 !rounded-3xl border border-[#C82038]/40 mb-8 relative overflow-hidden"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-5">
             <div>
               <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold flex items-center gap-2">
@@ -432,7 +438,7 @@ export default function RegisterPage() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Global Error Banner */}
         {formError && (
@@ -452,7 +458,13 @@ export default function RegisterPage() {
         {currentStep === 1 && (
           <div className="space-y-8">
             {/* Section 1: Registration Mode & Competition Track */}
-            <div className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-6"
+            >
               <div className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
                 1. Institutional Track Selection & Team Structure
               </div>
@@ -599,10 +611,16 @@ export default function RegisterPage() {
                   </div>
                 </div>
               )}
-            </div>
+            </motion.div>
 
             {/* Section 2: SEPARATE INDIVIDUAL REGISTRATION FOR EACH TEAMMATE */}
-            <div className="clay-card !p-6 sm:!p-8 border border-white/10 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="clay-card !p-6 sm:!p-8 border border-white/10 space-y-6"
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
                   <div className="font-mono text-xs uppercase tracking-wider text-[#0A9574] font-bold">
@@ -904,10 +922,16 @@ export default function RegisterPage() {
                   </button>
                 </div>
               )}
-            </div>
+            </motion.div>
 
             {/* Bottom Action: Proceed to Audit Review Ledger */}
-            <div className="clay-card !p-6 !rounded-2xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="clay-card !p-6 !rounded-2xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
               <div>
                 <div className="font-mono text-xs text-[#94A3B8]">
                   Consolidated Fee for {activeMembers.length} Registered Delegate{activeMembers.length > 1 ? 's' : ''}:
@@ -926,7 +950,7 @@ export default function RegisterPage() {
               >
                 <span>Compile Official Ledger & Pay →</span>
               </button>
-            </div>
+            </motion.div>
           </div>
         )}
 

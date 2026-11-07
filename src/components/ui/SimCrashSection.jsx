@@ -39,7 +39,12 @@ export default function SimCrashSection() {
       {/* 1. SECTION HEADER BANNER                                      */}
       {/* ------------------------------------------------------------- */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#0A9574] font-mono text-xs uppercase tracking-widest mb-3">
             <Terminal className="w-3.5 h-3.5 text-[#0A9574]" />
             <span>Act IV // F09 Subterranean Engineering Bunker</span>
@@ -50,10 +55,16 @@ export default function SimCrashSection() {
           <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-xl font-sans">
             Design. Simulate. Survive. Code state-machine logic for mission-critical safety automation across Mech, EEE, ECE & CSE, and survive real-time disaster crash injections.
           </p>
-        </div>
+        </motion.div>
 
         {/* Simulator Policy Badges */}
-        <div className="flex flex-wrap items-center gap-3">
+        <motion.div
+          initial={{ opacity: 0, x: 25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center gap-3"
+        >
           <div className="clay-card-teal !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
               100% Simulation
@@ -71,13 +82,19 @@ export default function SimCrashSection() {
               Teams of 3–4 • Non-Elimination
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* ------------------------------------------------------------- */}
       {/* 2. INTERACTIVE SUB-NAVIGATION TABS (Claymorphic)              */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit"
+      >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -102,7 +119,7 @@ export default function SimCrashSection() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* ------------------------------------------------------------- */}
       {/* 3. TAB CONTENT PANELS                                         */}
@@ -230,9 +247,13 @@ export default function SimCrashSection() {
           >
             {/* 3 Rounds */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {simCrashData.rounds.map((rnd) => (
-                <div
+              {simCrashData.rounds.map((rnd, rIdx) => (
+                <motion.div
                   key={rnd.roundNumber}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: rIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className="clay-card-teal !p-5 flex flex-col justify-between"
                 >
                   <div>
@@ -265,19 +286,32 @@ export default function SimCrashSection() {
                       {rnd.focus}
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* 4 Injected Hazard Scenarios Strip */}
-            <div className="clay-card !p-5">
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="clay-card !p-5"
+            >
               <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold mb-3 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-[#F04820]" />
                 <span>Round 03 Judge-Injected Crash Scenarios</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {crashScenarios.map((cs) => (
-                  <div key={cs.name} className="p-3 rounded-lg bg-[#0B0C10]/70 border border-white/5 space-y-1">
+                {crashScenarios.map((cs, cIdx) => (
+                  <motion.div
+                    key={cs.name}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: 0.35 + cIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="p-3 rounded-lg bg-[#0B0C10]/70 border border-white/5 space-y-1"
+                  >
                     <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#F8FAFC]">
                       {cs.icon}
                       <span>{cs.name}</span>
@@ -285,10 +319,10 @@ export default function SimCrashSection() {
                     <p className="text-[11px] text-[#94A3B8] leading-snug">
                       {cs.desc}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
 

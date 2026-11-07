@@ -52,8 +52,9 @@ export default function HeroOverlay() {
         {/* Left Column: Headline, Narrative & CTAs (7 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7 flex flex-col items-start w-full"
         >
           {/* Claymorphic Header Pill */}
@@ -134,9 +135,10 @@ export default function HeroOverlay() {
 
         {/* Right Column: Seamless DitherVeil Logo Blending Directly with the Site (5 cols) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.35 }}
+          initial={{ opacity: 0, scale: 0.94, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-5 flex flex-col items-center justify-center relative w-full mt-6 lg:mt-0"
         >
           {/* Subtle Ambient Radial Flame/Teal Glow underneath the emblem */}
@@ -199,8 +201,9 @@ export default function HeroOverlay() {
       {/* Bottom Row: Mechanical Flip Countdown & Quick Stats Strip */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pointer-events-auto"
       >
         {/* Mechanical Flip-Style Countdown Timer in .diorama-card plaques */}
@@ -216,9 +219,13 @@ export default function HeroOverlay() {
               { label: 'HRS', val: String(timeLeft.hours).padStart(2, '0') },
               { label: 'MINS', val: String(timeLeft.minutes).padStart(2, '0') },
               { label: 'SECS', val: String(timeLeft.seconds).padStart(2, '0') },
-            ].map((unit) => (
-              <div
+            ].map((unit, uIdx) => (
+              <motion.div
                 key={unit.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.15 + uIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="clay-card !p-2.5 sm:!p-3.5 text-center relative overflow-hidden group"
               >
                 {/* Horizontal split-flap mechanical crease */}
@@ -230,28 +237,40 @@ export default function HeroOverlay() {
                 <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#F04820] font-bold tracking-widest uppercase">
                   {unit.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
         {/* Quick Highlights Strip in Brutalist Cards */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="clay-card-teal !py-3 !px-4 flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card-teal !py-3 !px-4 flex items-center gap-3"
+          >
             <ShieldCheck className="w-5 h-5 text-[#0A9574]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">100% Non-Elimination</div>
               <div className="font-mono text-[10px] text-[#94A3B8]">Every team plays all 3 rounds</div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="clay-card !py-3 !px-4 flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card !py-3 !px-4 flex items-center gap-3"
+          >
             <Award className="w-5 h-5 text-[#F04820]" />
             <div>
               <div className="font-mono text-xs font-bold text-[#F8FAFC]">{festMeta.stats.awardsCashPool}</div>
               <div className="font-mono text-[10px] text-[#94A3B8]">Across 3 Flagship Tracks</div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </motion.div>
 

@@ -58,7 +58,12 @@ export default function MasterSchedule() {
       {/* ------------------------------------------------------------- */}
       <section id="schedule" className="py-28 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
               <Calendar className="w-3.5 h-3.5 text-[#F04820]" />
               <span>Act V // The Master Timeline</span>
@@ -69,10 +74,16 @@ export default function MasterSchedule() {
             <p className="mt-2 text-sm text-[#94A3B8] max-w-md">
               Synchronized parallel track execution across 18–19 December 2026. Every participant competes in all rounds.
             </p>
-          </div>
+          </motion.div>
 
           {/* Day Toggle Buttons (Claymorphic) */}
-          <div className="flex items-center p-1.5 rounded-2xl clay-inset">
+          <motion.div
+            initial={{ opacity: 0, x: 25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center p-1.5 rounded-2xl clay-inset"
+          >
             <button
               onClick={() => setActiveDay(1)}
               className={`px-4 py-2 rounded-xl font-mono text-xs transition-all ${
@@ -93,11 +104,17 @@ export default function MasterSchedule() {
             >
               Day 02 (19 Dec 2026)
             </button>
-          </div>
+          </motion.div>
         </div>
 
         {/* Day Theme Banner in Claymorphic Card */}
-        <div className="mb-8 p-4 sm:p-5 rounded-2xl clay-card flex items-center justify-between gap-4 max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-8 p-4 sm:p-5 rounded-2xl clay-card flex items-center justify-between gap-4 max-w-4xl mx-auto"
+        >
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
@@ -107,7 +124,7 @@ export default function MasterSchedule() {
           <span className="font-mono text-xs text-[#94A3B8] hidden sm:inline-block">
             Theme: {scheduleData.theme}
           </span>
-        </div>
+        </motion.div>
 
         {/* Vertical Copper-Stitched Timeline */}
         <div className="relative pl-6 md:pl-10 border-l-2 border-dashed border-[#C82038]/40 space-y-8 max-w-4xl mx-auto">
@@ -186,7 +203,13 @@ export default function MasterSchedule() {
       {/* 2. PRIZE SPOTLIGHT SECTION                                    */}
       {/* ------------------------------------------------------------- */}
       <section id="prizes" className="py-24 px-6 md:px-16 lg:px-24 max-w-7xl mx-auto border-t border-[#C82038]/20">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
             <Trophy className="w-3.5 h-3.5 text-[#F04820]" />
             <span>Honors & Recognition</span>
@@ -197,12 +220,18 @@ export default function MasterSchedule() {
           <p className="mt-2 text-sm text-[#94A3B8]">
             {festMeta.stats.awardsCashPool} with {festMeta.stats.baseCashPool} cash pool. Recognizing practical impact, rhetorical excellence, and resilient systems design.
           </p>
-        </div>
+        </motion.div>
 
         {/* 3 Track Award Cards in Dark Brutalism */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Rolex */}
-          <div className="clay-card !p-8 border-2 border-[#F04820] relative md:-translate-y-3 shadow-[6px_6px_0px_#F04820]">
+          <motion.div
+            initial={{ opacity: 0, y: 35, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card !p-8 border-2 border-[#F04820] relative md:-translate-y-3 shadow-[6px_6px_0px_#F04820]"
+          >
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#F04820] text-[#FFF1F2] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               AB GROUND 6M×6M CANVAS
             </div>
@@ -227,10 +256,16 @@ export default function MasterSchedule() {
                 <span className="text-[#0A9574]">✓</span> <strong>Best Chaos Wheel Adaptation Award</strong>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Card 2: The Final Word */}
-          <div className="clay-card !p-8 border-2 border-[#9F1239] relative shadow-[4px_4px_0px_#000000]">
+          <motion.div
+            initial={{ opacity: 0, y: 35, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card !p-8 border-2 border-[#9F1239] relative shadow-[4px_4px_0px_#000000]"
+          >
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#9F1239]/20 border border-[#9F1239] text-[#C82038] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               VENUE: F04 / G04
             </div>
@@ -248,10 +283,16 @@ export default function MasterSchedule() {
               <li>✓ <strong>Most Creative Crisis Response</strong> (Round 3 Improv)</li>
               <li>✓ Citation of Distinguished Rhetoric & Trophies</li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Card 3: SIM-CRASH */}
-          <div className="clay-card-teal !p-8 border-2 border-[#0A9574] relative shadow-[4px_4px_0px_#000000]">
+          <motion.div
+            initial={{ opacity: 0, y: 35, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.65, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card-teal !p-8 border-2 border-[#0A9574] relative shadow-[4px_4px_0px_#000000]"
+          >
             <div className="absolute top-4 right-4 px-2.5 py-0.5 rounded bg-[#0A9574]/20 border border-[#0A9574] text-[#0A9574] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#000000]">
               VENUE: F09
             </div>
@@ -269,7 +310,7 @@ export default function MasterSchedule() {
               <li>✓ <strong>Most Resilient System</strong> (R3 Crash Injections)</li>
               <li>✓ Cloud Compute Credits & Lab Subscriptions</li>
             </ul>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -277,7 +318,13 @@ export default function MasterSchedule() {
       {/* 3. REGISTRATION PORTAL GATEWAY (Formal & Accredited)          */}
       {/* ------------------------------------------------------------- */}
       <section id="register" className="py-24 px-6 md:px-16 lg:px-24 max-w-5xl mx-auto border-t border-[#C82038]/20">
-        <div className="clay-card !p-8 sm:!p-10 border-2 border-[#C82038] relative overflow-hidden shadow-[6px_6px_0px_#000000]">
+        <motion.div
+          initial={{ opacity: 0, y: 35, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="clay-card !p-8 sm:!p-10 border-2 border-[#C82038] relative overflow-hidden shadow-[6px_6px_0px_#000000]"
+        >
           {/* Institutional Header Banner */}
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#F04820]" />
@@ -312,22 +359,29 @@ export default function MasterSchedule() {
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* ------------------------------------------------------------- */}
       {/* 4. FAQS ACCORDION SECTION (VengeanceUI Animated Accordion)     */}
       {/* ------------------------------------------------------------- */}
       <section id="faqs" className="py-24 px-6 md:px-16 lg:px-24 max-w-4xl mx-auto border-t border-[#C82038]/20">
-        <FaqAccordion
-          items={FAQS_DATA}
-          title={
-            <>
-              Frequently Asked <span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">Questions</span>
-            </>
-          }
-          subtitle="Everything you need to know about the non-elimination format, arenas, eligibility, and fees."
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <FaqAccordion
+            items={FAQS_DATA}
+            title={
+              <>
+                Frequently Asked <span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">Questions</span>
+              </>
+            }
+            subtitle="Everything you need to know about the non-elimination format, arenas, eligibility, and fees."
+          />
+        </motion.div>
       </section>
     </div>
   );

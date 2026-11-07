@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ShieldCheck, ExternalLink, MapPin, Mail, Trophy } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
@@ -454,7 +455,13 @@ export default function AnimatedFooter({
       {/* ── Structured Footer Content ──────────────────────────────── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
         {/* Top Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#25202B]/80">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#25202B]/80"
+        >
           {/* Brand & Mission */}
           <div className="md:col-span-2 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/90 border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0B0C10]">
@@ -546,10 +553,16 @@ export default function AnimatedFooter({
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Interactive TextPressure from React Bits: INNOFIESTA 2026 ── */}
-        <div className="pt-12 pb-6 flex flex-col items-center justify-center w-full overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="pt-12 pb-6 flex flex-col items-center justify-center w-full overflow-hidden"
+        >
           <div className="w-full h-[80px] sm:h-[130px] md:h-[180px] lg:h-[220px] relative select-none">
             <TextPressure
               text="INNOFIESTA 2026"
@@ -588,10 +601,16 @@ export default function AnimatedFooter({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Copyright & Signature Bar ─────────────────────────────── */}
-        <div className="pt-6 border-t border-[#25202B]/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="pt-6 border-t border-[#25202B]/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]"
+        >
           <div>
             © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
@@ -600,7 +619,7 @@ export default function AnimatedFooter({
             <span>•</span>
             <span className="text-[#0A9574]">Where Ideas Get Real</span>
           </div>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
 export function FaqAccordion({
@@ -36,8 +37,12 @@ export function FaqAccordion({
           const isActive = activeIndex === index;
 
           return (
-            <li
+            <motion.li
               key={index}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
                 'w-full relative transition-all duration-300 ease-in',
                 'border-b border-[#25202B]',
@@ -100,7 +105,7 @@ export function FaqAccordion({
                   </div>
                 </div>
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ul>

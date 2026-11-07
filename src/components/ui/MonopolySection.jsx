@@ -38,7 +38,12 @@ export default function MonopolySection() {
       {/* 1. SECTION HEADER BANNER (Glassmorphic)                       */}
       {/* ------------------------------------------------------------- */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
             <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
             <span>Act I & II // AB Ground 6m×6m Canvas</span>
@@ -52,10 +57,16 @@ export default function MonopolySection() {
           <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-2xl font-sans">
             Draft. Spin. Pitch. Teams of 3–4 roll jumbo foam dice on a 6m×6m UN SDG canvas, adapt to the central spinning Wheel of Chaos, and deliver an ad pitch showcase with zero eliminations.
           </p>
-        </div>
+        </motion.div>
 
         {/* Venue & Non-Elimination Callout Badges */}
-        <div className="flex flex-wrap items-center gap-3">
+        <motion.div
+          initial={{ opacity: 0, x: 25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center gap-3"
+        >
           <div className="clay-card !py-2.5 !px-4">
             <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
               Venue
@@ -73,13 +84,19 @@ export default function MonopolySection() {
               Teams of 3–4 • Non-Elimination
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* ------------------------------------------------------------- */}
       {/* 2. INTERACTIVE SUB-NAVIGATION TABS (Claymorphic)            */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit"
+      >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -104,7 +121,7 @@ export default function MonopolySection() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* ------------------------------------------------------------- */}
       {/* 3. TAB CONTENT PANELS                                         */}
@@ -121,9 +138,13 @@ export default function MonopolySection() {
             className="space-y-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {rolexData.rounds.map((rnd) => (
-                <div
+              {rolexData.rounds.map((rnd, rIdx) => (
+                <motion.div
                   key={rnd.roundNumber}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: rIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className="clay-card !p-5 flex flex-col justify-between"
                 >
                   <div>
@@ -154,18 +175,24 @@ export default function MonopolySection() {
                     <span className="font-mono text-[9px] uppercase tracking-wider text-[#F04820] block mb-1">
                       Deliverable & Scoring Breakdown:
                     </span>
-                    {rnd.rubric.map((r, rIdx) => (
-                      <div key={rIdx} className="text-[11px] text-[#F8FAFC]/85 flex items-center gap-1.5">
+                    {rnd.rubric.map((r, subIdx) => (
+                      <div key={subIdx} className="text-[11px] text-[#F8FAFC]/85 flex items-center gap-1.5">
                         <span className="text-[#C82038]">▸</span> {r}
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* Core Values / Objectives Strip */}
-            <div className="clay-card !p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="clay-card !p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
               <div className="flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-[#F04820] shrink-0" />
                 <div className="text-xs text-[#F8FAFC]/90 leading-relaxed font-sans">
@@ -173,7 +200,7 @@ export default function MonopolySection() {
                   Points are awarded for stakeholder empathy, verified real-world data proof, Wheel of Chaos adaptation, and technical architecture defense.
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
 
