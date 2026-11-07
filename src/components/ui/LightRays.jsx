@@ -73,15 +73,28 @@ float shape(float strength, float width) {
 
 vec3 sampleBrandSpectrum(float t) {
   float m = fract(t);
-  vec3 cEmber   = vec3(0.941, 0.282, 0.125); // #F04820 Glowing Ember
-  vec3 cCrimson = vec3(0.784, 0.125, 0.220); // #C82038 Burnt Terracotta
-  vec3 cMagenta = vec3(0.624, 0.071, 0.224); // #9F1239 Lantern Magenta
-  vec3 cTeal    = vec3(0.039, 0.584, 0.455); // #0A9574 Botanical Teal
   
-  if (m < 0.25) return mix(cEmber, cCrimson, m * 4.0);
-  if (m < 0.50) return mix(cCrimson, cMagenta, (m - 0.25) * 4.0);
-  if (m < 0.75) return mix(cMagenta, cTeal, (m - 0.50) * 4.0);
-  return mix(cTeal, cEmber, (m - 0.75) * 4.0);
+  // Official Innofiesta theme palette:
+  vec3 cEmber   = vec3(0.941, 0.282, 0.125); // #F04820 Glowing Ember (Orange-Red)
+  vec3 cCrimson = vec3(0.784, 0.125, 0.220); // #C82038 Burnt Terracotta (Ruby Red)
+  vec3 cMagenta = vec3(0.624, 0.071, 0.224); // #9F1239 Lantern Magenta (Deep Wine)
+  vec3 cTeal    = vec3(0.039, 0.584, 0.455); // #0A9574 Botanical Teal (Emerald Teal)
+
+  // Rich intermediary transitions that NEVER pass through white or grey:
+  // Wine -> Dark Indigo Void -> Botanical Teal -> Deep Forest -> Warm Amber -> Ember
+  vec3 cDarkWine   = vec3(0.350, 0.025, 0.140); // Deep Wine (#590624)
+  vec3 cDarkTeal   = vec3(0.015, 0.220, 0.180); // Dark Teal (#04382E)
+  vec3 cForest     = vec3(0.030, 0.320, 0.160); // Deep Forest (#085229)
+  vec3 cAmber      = vec3(0.820, 0.220, 0.070); // Warm Flame Amber (#D13812)
+
+  if (m < 0.18) return mix(cEmber, cCrimson, m / 0.18);
+  if (m < 0.36) return mix(cCrimson, cMagenta, (m - 0.18) / 0.18);
+  if (m < 0.48) return mix(cMagenta, cDarkWine, (m - 0.36) / 0.12);
+  if (m < 0.56) return mix(cDarkWine, cDarkTeal, (m - 0.48) / 0.08);
+  if (m < 0.68) return mix(cDarkTeal, cTeal, (m - 0.56) / 0.12);
+  if (m < 0.82) return mix(cTeal, cForest, (m - 0.68) / 0.14);
+  if (m < 0.92) return mix(cForest, cAmber, (m - 0.82) / 0.10);
+  return mix(cAmber, cEmber, (m - 0.92) / 0.08);
 }
 
 void main() {
@@ -182,12 +195,15 @@ void main() {
   float level = light < 0.85 ? light : 0.85 + 0.15 * (1.0 - exp(-(light - 0.85) / 0.3));
   float alpha = clamp(level * uOpacity, 0.0, 1.0);
 
-  // Normalize hue to preserve exact chromaticity without gamut clipping to white
-  float maxH = max(hue.r, max(hue.g, hue.b));
-  vec3 chroma = maxH > 0.0 ? (hue / maxH) : hue;
+  // Preserve exact brand hue and chroma without gamut clipping to white
+  vec3 shown = hue;
+  float maxC = max(shown.r, max(shown.g, shown.b));
+  if (maxC > 1.0) {
+    shown /= maxC;
+  }
 
   // Premultiplied alpha output: color is scaled by alpha, strictly bounded by alpha
-  vec3 premultipliedRGB = chroma * alpha;
+  vec3 premultipliedRGB = shown * alpha;
   fragColor = vec4(clamp(premultipliedRGB + grain * alpha, 0.0, alpha), alpha);
 }`;
 

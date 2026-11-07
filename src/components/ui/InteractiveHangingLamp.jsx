@@ -407,7 +407,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
             </g>
           </svg>
 
-          {/* 5. Volumetric Light Cone & Spotlight Bloom when string is pulled */}
+          {/* 5. Subtle bulb glow when string is pulled or lamp is lit */}
           {isLit && (
             <div
               ref={bulbHaloRef}
@@ -416,19 +416,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 opacity: Math.max(0.3, dragProgress),
               }}
             >
-              <div className="w-72 h-44 -mt-10 rounded-full bg-gradient-to-b from-[#F04820]/50 via-[#C82038]/25 to-transparent blur-3xl" />
-
-              <div
-                className="w-[320px] sm:w-[700px] h-[400px] sm:h-[550px] -mt-20 mx-auto opacity-75 blur-lg sm:blur-xl"
-                style={{
-                  background:
-                    'conic-gradient(from 180deg at 50% 0%, transparent 70deg, rgba(200, 32, 56, 0.2) 84deg, rgba(240, 72, 32, 0.3) 90deg, rgba(159, 18, 57, 0.2) 96deg, transparent 110deg)',
-                  maskImage:
-                    'linear-gradient(to bottom, black 20%, transparent 95%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, black 20%, transparent 95%)',
-                }}
-              />
+              <div className="w-48 h-32 -mt-8 rounded-full bg-gradient-to-b from-[#F04820]/40 via-[#C82038]/20 to-transparent blur-2xl" />
             </div>
           )}
 
