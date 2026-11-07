@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
-import AnimatedRays from './components/ui/animated-rays';
+import LightRays from './components/ui/LightRays';
 import InteractiveHangingLamp from './components/ui/InteractiveHangingLamp';
 import Crosshair from './components/ui/Crosshair';
 import Navbar from './components/ui/Navbar';
@@ -11,7 +11,6 @@ import MonopolySection from './components/ui/MonopolySection';
 import FinalWordSection from './components/ui/FinalWordSection';
 import SimCrashSection from './components/ui/SimCrashSection';
 import MasterSchedule from './components/ui/MasterSchedule';
-import PrismNexusSection from './components/ui/PrismNexusSection';
 import AnimatedFooter from './components/ui/AnimatedFooter';
 import RegisterPage from './pages/RegisterPage';
 
@@ -26,13 +25,24 @@ function SiteExperience() {
 
   return (
     <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#C82038] selection:text-[#FFF1F2] overflow-x-hidden">
-      {/* 1. Vengeance UI Animated Rays Background (Radiates from the overhead lamp) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <AnimatedRays
-          active={isRaysActive}
-          intensity={currentIntensity}
-          maskOrigin="50% 0%"
-          variant="brand"
+      {/* 1. React Bits LightRays Background (Radiates from the overhead lamp) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700"
+        style={{ opacity: isRaysActive ? currentIntensity : 0 }}
+      >
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#ffffff"
+          raysSpeed={1}
+          lightSpread={0.65}
+          rayLength={3.2}
+          glow={0.7}
+          haze={0.2}
+          intensity={1}
+          followMouse={true}
+          mouseInfluence={0.12}
+          cursorShadow={true}
+          clickPulse={true}
           className="w-full h-full"
         />
       </div>
@@ -74,9 +84,6 @@ function SiteExperience() {
         </ErrorBoundary>
         <ErrorBoundary>
           <MasterSchedule />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <PrismNexusSection />
         </ErrorBoundary>
         <ErrorBoundary>
           <AnimatedFooter />
