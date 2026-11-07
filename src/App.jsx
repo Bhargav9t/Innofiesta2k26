@@ -25,20 +25,21 @@ function SiteExperience() {
 
   return (
     <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#C82038] selection:text-[#FFF1F2] overflow-x-hidden">
-      {/* 1. React Bits LightRays Background (Radiates from the overhead lamp) */}
+      {/* 1. React Bits LightRays Background (Radiates in Innofiesta Brand Color Palette from overhead lamp) */}
       <div
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700"
         style={{ opacity: isRaysActive ? currentIntensity : 0 }}
       >
         <LightRays
           raysOrigin="top-center"
-          raysColor="#ffffff"
-          raysSpeed={1}
-          lightSpread={0.65}
-          rayLength={3.2}
-          glow={0.7}
-          haze={0.2}
-          intensity={1}
+          useBrandColors={true}
+          raysColor="#F04820"
+          raysSpeed={1.2}
+          lightSpread={0.7}
+          rayLength={3.5}
+          glow={0.8}
+          haze={0.22}
+          intensity={1.15}
           followMouse={true}
           mouseInfluence={0.12}
           cursorShadow={true}
@@ -61,6 +62,7 @@ function SiteExperience() {
 
       {/* 3. Clean Web UI Content Layer (Revealed when lamp is illuminated!) */}
       <div
+        id="main-site"
         className={`relative z-10 w-full transition-all duration-1000 ease-out ${
           isLampOn
             ? 'opacity-100 pointer-events-auto translate-y-0 scale-100'

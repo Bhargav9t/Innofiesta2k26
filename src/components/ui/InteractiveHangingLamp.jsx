@@ -147,8 +147,38 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
     const isTrigger = stretchedY > 28 || duration < 250;
 
     if (isTrigger) {
-      setIsLampOn(true);
-      playSwitchSound(true);
+      if (handleRef.current) {
+        gsap.to(handleRef.current, {
+          y: 0,
+          duration: 0.8,
+          ease: 'elastic.out(1.25, 0.28)',
+          onComplete: () => {
+            setDragProgress(0);
+            onPullProgress?.(0);
+            currentDragYRef.current = 0;
+          },
+        });
+      }
+      if (chainRef.current) {
+        gsap.to(chainRef.current, { scaleY: 1, duration: 0.8, ease: 'elastic.out(1.25, 0.28)' });
+      }
+      if (lampFixtureRef.current) {
+        gsap.to(lampFixtureRef.current, { rotation: 0, duration: 1.5, ease: 'elastic.out(1.1, 0.18)' });
+      }
+
+      if (!isLampOn) {
+        setIsLampOn(true);
+        playSwitchSound(true);
+        setTimeout(() => {
+          const target = document.getElementById('main-site');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 280);
+      } else {
+        setIsLampOn(false);
+        playSwitchSound(false);
+      }
       return;
     }
 
@@ -187,26 +217,35 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
         ease: 'elastic.out(1.1, 0.18)',
       });
     }
-  }, [onPullProgress, setIsLampOn]);
+  }, [onPullProgress, setIsLampOn, isLampOn]);
 
   const handleDirectClick = useCallback((e) => {
     e.stopPropagation();
     if (isDraggingRef.current) return;
-    setIsLampOn(true);
-    playSwitchSound(true);
-  }, [setIsLampOn]);
+    if (!isLampOn) {
+      setIsLampOn(true);
+      playSwitchSound(true);
+      setTimeout(() => {
+        const target = document.getElementById('main-site');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 280);
+    } else {
+      const target = document.getElementById('main-site');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [isLampOn, setIsLampOn]);
 
-  // If the light has already been pulled / illuminated, remove the light bulb completely!
-  if (isLampOn) {
-    return null;
-  }
-
-  const isLit = dragProgress > 0.08;
+  const isLit = isLampOn || dragProgress > 0.08;
 
   return (
-    <div
+    <section
+      id="lamp-stage"
       ref={containerRef}
-      className="fixed inset-0 z-40 flex flex-col items-center pointer-events-none select-none overflow-y-auto overflow-x-hidden pt-2 sm:pt-4"
+      className="relative w-full min-h-[85vh] sm:min-h-screen flex flex-col items-center justify-start pointer-events-none select-none overflow-x-hidden pt-2 sm:pt-4 z-20 pb-12"
       aria-label="Overhead Lamp Intro with Draggable String"
     >
       {/* Ceiling canopy mount */}
@@ -489,6 +528,6 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
           </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

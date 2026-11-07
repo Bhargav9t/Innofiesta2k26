@@ -50,6 +50,7 @@ uniform vec4 uPulses[${MAX_PULSES}];
 uniform vec2 uIntro;
 uniform float uLight;
 uniform float uOpacity;
+uniform int uUseBrandColors;
 out vec4 fragColor;
 
 float hash(vec2 p) {
@@ -68,6 +69,19 @@ float valueNoise(vec2 p) {
 float shape(float strength, float width) {
   float edge = max(mix(0.5, 0.08, uSharpness), width);
   return mix(strength, smoothstep(0.62 - edge, 0.62 + edge, strength), uSharpness);
+}
+
+vec3 sampleBrandSpectrum(float t) {
+  float m = fract(t);
+  vec3 cEmber   = vec3(0.941, 0.282, 0.125); // #F04820 Glowing Ember
+  vec3 cCrimson = vec3(0.784, 0.125, 0.220); // #C82038 Burnt Terracotta
+  vec3 cMagenta = vec3(0.624, 0.071, 0.224); // #9F1239 Lantern Magenta
+  vec3 cTeal    = vec3(0.039, 0.584, 0.455); // #0A9574 Botanical Teal
+  
+  if (m < 0.25) return mix(cEmber, cCrimson, m * 4.0);
+  if (m < 0.50) return mix(cCrimson, cMagenta, (m - 0.25) * 4.0);
+  if (m < 0.75) return mix(cMagenta, cTeal, (m - 0.50) * 4.0);
+  return mix(cTeal, cEmber, (m - 0.75) * 4.0);
 }
 
 void main() {
@@ -137,10 +151,21 @@ void main() {
     light *= 1.0 - uNoise + uNoise * n;
   }
 
+  vec3 baseColor = uColor;
+  if (uUseBrandColors == 1) {
+    // Brand color spectrum: fanning across the beam angle
+    float rayFan = atan(dir.x, max(dir.y, 0.02));
+    float wavePhase = rayFan * 0.85 + uTime * 0.035;
+    vec3 spectralColor = sampleBrandSpectrum(wavePhase);
+
+    // Warm incandescent core at the lamp source
+    vec3 warmApex = vec3(1.0, 0.94, 0.82);
+    baseColor = mix(spectralColor, warmApex, clamp(source * 1.5, 0.0, 1.0));
+  }
+
   float near = clamp(1.2 - distance / (uResolution.y / uScale), 0.0, 1.0);
-  vec3 tint = mix(vec3(0.9), vec3(0.1, 0.3, 0.5) + near * vec3(0.8, 0.6, 0.5), uAtmosphere);
-  float gray = dot(tint, vec3(0.299, 0.587, 0.114));
-  vec3 hue = max(mix(vec3(gray), tint, uSaturation), 0.0) * uColor;
+  vec3 tint = mix(vec3(1.0), vec3(0.98, 0.85, 0.7) + near * vec3(0.02, 0.15, 0.3), uAtmosphere * 0.25);
+  vec3 hue = max(tint * uSaturation, 0.0) * baseColor;
 
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   if (uLight > 0.5) {
@@ -246,6 +271,7 @@ export const LightRays = ({
   lightMode = false,
   opacity = 1,
   maxDevicePixelRatio = 2,
+  useBrandColors = true,
   className = '',
   style
 }) => {
@@ -279,7 +305,8 @@ export const LightRays = ({
     intro,
     light: lightMode,
     opacity: clamp(opacity, 0, 1),
-    maxRatio: clamp(maxDevicePixelRatio, 0.5, 3)
+    maxRatio: clamp(maxDevicePixelRatio, 0.5, 3),
+    useBrandColors: Boolean(useBrandColors)
   };
   const settingsRef = useRef(settings);
 
@@ -427,6 +454,7 @@ export const LightRays = ({
       gl.uniform2f(u.uIntro, eased * 2.6, smoother(opening / 0.5));
       gl.uniform1f(u.uLight, s.light ? 1 : 0);
       gl.uniform1f(u.uOpacity, s.opacity);
+      gl.uniform1i(u.uUseBrandColors, s.useBrandColors ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       const settling =
@@ -554,3 +582,4 @@ export const LightRays = ({
 };
 
 export default LightRays;
+
