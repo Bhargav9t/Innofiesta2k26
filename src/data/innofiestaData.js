@@ -28,9 +28,35 @@ export const festMeta = {
     name: "IUCEE-EWB HITAM Student Chapter",
     parentChapterUrl: "https://iucee.hitam.org",
     email: "iucee-ewb@hitam.org",
-    studentLeads: [
-      { name: "Student Chapter Lead", role: "Convenor", contact: "+91 94401 23456" },
-      { name: "Technical & Hackathon Lead", role: "Track Coordinator", contact: "+91 94401 23457" }
+    contacts: [
+      {
+        role: "CURRENT PRESIDENT",
+        name: "Ameena Begum Mahek",
+        phone: "+91 99668 64664",
+        tel: "+919966864664",
+        linkedin: "https://www.linkedin.com/search/results/all/?keywords=Ameena%20Begum%20Mahek%20HITAM",
+      },
+      {
+        role: "CURRENT VICE-PRESIDENT",
+        name: "Kanishka Chitturi",
+        phone: "+91 94947 53922",
+        tel: "+919494753922",
+        linkedin: "https://www.linkedin.com/search/results/all/?keywords=Kanishka%20Chitturi%20HITAM",
+      },
+      {
+        role: "ASSISTANT DEAN IIIC",
+        name: "Dr Kasarla Satish Reddy",
+        phone: "+91 97009 38400",
+        tel: "+919700938400",
+        linkedin: null,
+      },
+      {
+        role: "FACULTY MENTOR",
+        name: "Santosh Naik",
+        phone: "+91 99802 99366",
+        tel: "+919980299366",
+        linkedin: "https://www.linkedin.com/search/results/all/?keywords=Santosh%20Naik%20HITAM",
+      },
     ],
   },
   turnout: {

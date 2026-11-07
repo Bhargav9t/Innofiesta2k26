@@ -1,10 +1,18 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { ShieldCheck, ExternalLink, MapPin, Mail, Trophy } from 'lucide-react';
+import { ShieldCheck, ExternalLink, MapPin, Mail, Trophy, Phone } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
 import { cn } from '../../lib/utils';
 import TextPressure from './TextPressure';
+
+function LinkedinIcon({ className = 'w-3.5 h-3.5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+    </svg>
+  );
+}
 
 const DEFAULT_ASCII_CHARS = '........:::=+xX#0369';
 const HIGHLIGHT_LIFETIME = 320;
@@ -555,13 +563,86 @@ export default function AnimatedFooter({
           </div>
         </motion.div>
 
+        {/* ── Contact Us // Chapter Leadership & Mentors ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="pt-10 pb-12 border-t border-[#25202B]/80"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#0A9574]/40 text-[#0A9574] font-mono text-[10px] uppercase tracking-widest mb-2 shadow-[2px_2px_0px_#0B0C10]">
+                <Phone className="w-3 h-3 text-[#0A9574]" />
+                <span>Chapter Secretariat // IUCEE-EWB HITAM</span>
+              </div>
+              <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F8FAFC]">
+                Contact <span className="bg-gradient-to-r from-[#F04820] to-[#C82038] bg-clip-text text-transparent">Us</span>
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-[#94A3B8] max-w-sm sm:text-right">
+              Direct point of contact for external delegations, university approvals & inquiries.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {festMeta.organizer.contacts.map((contact, idx) => (
+              <motion.div
+                key={contact.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="clay-card !p-5 border border-white/10 flex flex-col justify-between group hover:border-[#0A9574]/60 transition-colors"
+              >
+                <div>
+                  <span className="font-mono text-[10px] text-[#0A9574] font-bold uppercase tracking-wider block mb-1.5">
+                    {contact.role}
+                  </span>
+                  <h4 className="font-serif font-bold text-base text-[#F8FAFC] leading-snug group-hover:text-[#F04820] transition-colors">
+                    {contact.name}
+                  </h4>
+                </div>
+
+                <div className="pt-3 mt-4 border-t border-white/5 space-y-2">
+                  <a
+                    href={`tel:${contact.tel}`}
+                    className="flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#0A9574] shrink-0" />
+                    <span>{contact.phone}</span>
+                  </a>
+
+                  {contact.linkedin ? (
+                    <a
+                      href={contact.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#0A9574] transition-colors"
+                    >
+                      <LinkedinIcon className="w-3.5 h-3.5 text-[#0A9574] shrink-0" />
+                      <span>LinkedIn Profile</span>
+                    </a>
+                  ) : (
+                    <div className="font-mono text-[11px] text-[#94A3B8]/60 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#94A3B8]/40" />
+                      <span>Institutional Faculty Head</span>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* ── Interactive TextPressure from React Bits: INNOFIESTA 2026 ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-12 pb-6 flex flex-col items-center justify-center w-full overflow-hidden"
+          className="pt-10 pb-6 flex flex-col items-center justify-center w-full overflow-hidden"
         >
           <div className="w-full h-[80px] sm:h-[130px] md:h-[180px] lg:h-[220px] relative select-none">
             <TextPressure
@@ -583,23 +664,6 @@ export default function AnimatedFooter({
               strokeWidth={2}
               minFontSize={32}
             />
-          </div>
-
-          {/* Interactive Hint & Non-Elimination Seal Bar */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-3 border-t border-white/5 font-mono text-xs text-[#94A3B8]">
-            <span className="text-[10px] text-[#94A3B8]/75 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F04820] animate-pulse" />
-              Hover & click the title to trigger kinetic variable font pressure waves
-            </span>
-
-            {/* Non-Elimination Seal */}
-            <div className="shrink-0 flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[#14131B]/85 border border-[#0A9574]/40 shadow-[2px_2px_0px_#0B0C10] font-mono text-xs backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#0A9574]" />
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-[#F8FAFC]">100% Non-Elimination</span>
-                <span className="text-[10px] text-[#94A3B8]">● All Teams Play All Rounds</span>
-              </div>
-            </div>
           </div>
         </motion.div>
 
