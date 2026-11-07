@@ -11,6 +11,7 @@ import MonopolySection from './components/ui/MonopolySection';
 import FinalWordSection from './components/ui/FinalWordSection';
 import SimCrashSection from './components/ui/SimCrashSection';
 import MasterSchedule from './components/ui/MasterSchedule';
+import PrismNexusSection from './components/ui/PrismNexusSection';
 import AnimatedFooter from './components/ui/AnimatedFooter';
 import RegisterPage from './pages/RegisterPage';
 
@@ -73,6 +74,9 @@ function SiteExperience() {
         </ErrorBoundary>
         <ErrorBoundary>
           <MasterSchedule />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <PrismNexusSection />
         </ErrorBoundary>
         <ErrorBoundary>
           <AnimatedFooter />
