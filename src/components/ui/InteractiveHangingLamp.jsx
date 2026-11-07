@@ -487,21 +487,6 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
           <p className="font-mono text-xs sm:text-sm text-[#94A3B8] tracking-widest uppercase">
             Where Ideas Get Real.
           </p>
-
-          {/* Glowing Interactive Pull Action Callout Button */}
-          <div className="mt-2 inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-mono text-xs sm:text-sm font-bold uppercase tracking-widest shadow-[0_0_35px_rgba(240,72,32,0.6)] group-hover:shadow-[0_0_55px_rgba(240,72,32,0.9)] group-hover:scale-105 active:scale-95 transition-all">
-            <span className="animate-bounce text-sm">↓</span>
-            <span>
-              {dragProgress > 0.35
-                ? 'RELEASE STRING TO IGNITE!'
-                : 'PULL CORD OR CLICK TO ENTER'}
-            </span>
-            <span className="animate-bounce text-sm">↓</span>
-          </div>
-
-          <p className="font-mono text-[11px] text-[#94A3B8]/75 tracking-wider">
-            [ Drag the cord down or tap anywhere to illuminate the website ]
-          </p>
         </div>
       </div>
     </div>
