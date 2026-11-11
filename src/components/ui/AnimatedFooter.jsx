@@ -382,27 +382,33 @@ export default function AnimatedFooter({
 
     const animateIn = () => {
       gsap.to(curtain, { offset: 0, duration: 1.1, ease: 'power3.out', overwrite: true });
-      gsap.to(chars, {
-        yPercent: 0,
-        duration: 1,
-        ease: 'power3.out',
-        stagger: { each: 0.035, from: 'center' },
-        overwrite: true,
-      });
+      if (chars.length > 0) {
+        gsap.to(chars, {
+          yPercent: 0,
+          duration: 1,
+          ease: 'power3.out',
+          stagger: { each: 0.035, from: 'center' },
+          overwrite: true,
+        });
+      }
     };
 
     const animateOut = () => {
       gsap.to(curtain, { offset: 120, duration: 0.45, ease: 'power2.in', overwrite: true });
-      gsap.to(chars, {
-        yPercent: 125,
-        duration: 0.45,
-        ease: 'power2.in',
-        stagger: { each: 0.01, from: 'center' },
-        overwrite: true,
-      });
+      if (chars.length > 0) {
+        gsap.to(chars, {
+          yPercent: 125,
+          duration: 0.45,
+          ease: 'power2.in',
+          stagger: { each: 0.01, from: 'center' },
+          overwrite: true,
+        });
+      }
     };
 
-    gsap.set(chars, { yPercent: 125 });
+    if (chars.length > 0) {
+      gsap.set(chars, { yPercent: 125 });
+    }
 
     let observer = null;
     let isRevealed = false;
@@ -426,7 +432,8 @@ export default function AnimatedFooter({
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       observer?.disconnect();
-      gsap.killTweensOf([curtain, ...chars]);
+      if (curtain) gsap.killTweensOf(curtain);
+      if (chars.length > 0) gsap.killTweensOf(chars);
     };
   }, [sig, revealOnScroll, columns, cellSize, fontSize]);
 

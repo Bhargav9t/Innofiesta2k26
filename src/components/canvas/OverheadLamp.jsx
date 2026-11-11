@@ -198,12 +198,12 @@ export default function OverheadLamp() {
       return;
     }
 
-    // Flash tungsten filament emissive intensity to #EA580C
-    if (filamentMatRef.current) {
+    // Flash tungsten filament emissive intensity to acid lime
+    if (filamentMatRef.current && filamentMatRef.current.color) {
       gsap.to(filamentMatRef.current.color, {
-        r: 0.917, // #EA580C
-        g: 0.345,
-        b: 0.047,
+        r: 0.831, // #D4FF00
+        g: 1.0,
+        b: 0.0,
         duration: 0.12,
       });
     }
