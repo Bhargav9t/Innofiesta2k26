@@ -107,8 +107,8 @@ export const rolexData = {
   theme: "UN SDGs, Real-World Stakeholders & Wheel of Chaos",
   badge: "AB Ground 6m×6m Canvas",
   venue: "AB Ground (6m x 6m Floor Canvas)",
-  color: "#F04820",
-  accentColor: "#C82038",
+  color: "#FFFFFF",
+  accentColor: "#D4FF00",
   format: "Draft → Sprint → Pitch (Innovation)",
   overview:
     "Rolex (formerly Innovation Monopoly) is a high-energy innovation sprint held at AB Ground, played on a 6m x 6m floor canvas with a central spinning Wheel of Chaos. Teams of 3 to 4 participants navigate a life-sized floor canvas, draft an assigned UN Sustainable Development Goal (SDG) and stakeholder profile, re-engineer their architecture across two live spins of the Wheel of Chaos, and showcase their solution through a live commercial skit and direct jury Q&A.",
@@ -447,8 +447,8 @@ export const finalWordData = {
   theme: "Persuasion, Critical Reasoning & Crisis Agility",
   badge: "F04 / G04 Solo Arena",
   venue: "F04 / G04",
-  color: "#9F1239",
-  accentColor: "#C82038",
+  color: "#D4FF00",
+  accentColor: "#FFFFFF",
   format: "Your Take → The Other Side → The Unwritten",
   overview:
     "A three-round individual communication challenge taking participants through a rising arc of difficulty: prepared elocution, solo defensive debate, and unscripted crisis improvisation. All registered participants compete across all three rounds without elimination.",
@@ -590,8 +590,8 @@ export const simCrashData = {
   theme: "Mech, EEE, ECE & CSE Hardware/Logic Systems",
   badge: "F09 Engineering Bunker",
   venue: "F09",
-  color: "#0A9574",
-  accentColor: "#F04820",
+  color: "#FFFFFF",
+  accentColor: "#D4FF00",
   format: "System Architecture → Hardware/Logic Integration → Live Crash Tests",
   overview:
     "An interdisciplinary safety engineering and simulation competition hosted in F09 for teams of 3 to 4 members. Designed to integrate Mechanical (Mech), Electrical & Electronics (EEE/ECE), and Computer Science (CSE) streams covering physical mechanisms, power/sensor circuits, and control logic.",

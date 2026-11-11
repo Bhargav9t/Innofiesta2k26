@@ -47,7 +47,7 @@ export function FaqAccordion({
                 'w-full relative transition-all duration-300 ease-in',
                 'border-b border-[#25202B]',
                 'last:border-b-0',
-                isActive ? 'border-b border-[#C82038]/40' : ''
+                isActive ? 'border-b border-[#D4FF00]/40' : ''
               )}
             >
               <button
@@ -56,8 +56,8 @@ export function FaqAccordion({
                   'flex flex-row items-center justify-start w-full min-h-[64px] py-4 relative m-0 px-4 pl-14 cursor-pointer',
                   'border-l-[6px] md:border-l-[10px] transition-all duration-200 text-left outline-none text-base md:text-lg',
                   isActive
-                    ? 'border-l-[#F04820] bg-[#14131B] text-[#F8FAFC] font-semibold'
-                    : 'border-l-[#25202B] bg-transparent text-[#94A3B8] hover:border-l-[#C82038] hover:text-[#F8FAFC] hover:bg-[#1E1726]/40'
+                    ? 'border-l-[#D4FF00] bg-[#141A10] text-[#F8FAFC] font-semibold'
+                    : 'border-l-[#25202B] bg-transparent text-[#94A3B8] hover:border-l-[#D4FF00] hover:text-[#F8FAFC] hover:bg-[#161F0F]/40'
                 )}
                 onClick={() => toggleItem(index)}
                 aria-expanded={isActive}
@@ -67,7 +67,7 @@ export function FaqAccordion({
                   className={cn(
                     'absolute left-4 md:left-5 top-1/2 -translate-y-1/2 transition-all duration-200 leading-none select-none font-mono font-light',
                     isActive
-                      ? 'text-[32px] md:text-[38px] text-[#F04820]'
+                      ? 'text-[32px] md:text-[38px] text-[#D4FF00]'
                       : 'text-[24px] md:text-[28px] text-[#94A3B8]/60'
                   )}
                 >
@@ -83,7 +83,7 @@ export function FaqAccordion({
                   className={cn(
                     'absolute right-6 block w-2.5 h-2.5 border-t-[3px] border-r-[3px] transition-transform duration-200 ease-in-out',
                     isActive
-                      ? 'rotate-[-44deg] border-[#F04820]'
+                      ? 'rotate-[-44deg] border-[#D4FF00]'
                       : 'rotate-[133deg] border-[#94A3B8]/50'
                   )}
                 />
@@ -95,7 +95,7 @@ export function FaqAccordion({
                   'grid transition-all duration-300 ease-in-out w-full',
                   'border-l-[6px] md:border-l-[10px]',
                   isActive
-                    ? 'grid-rows-[1fr] border-l-[#F04820] bg-[#14131B]'
+                    ? 'grid-rows-[1fr] border-l-[#D4FF00] bg-[#141A10]'
                     : 'grid-rows-[0fr] border-l-[#25202B] bg-transparent'
                 )}
               >

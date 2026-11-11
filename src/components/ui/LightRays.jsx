@@ -74,27 +74,17 @@ float shape(float strength, float width) {
 vec3 sampleBrandSpectrum(float t) {
   float m = fract(t);
   
-  // Official Innofiesta theme palette:
-  vec3 cEmber   = vec3(0.941, 0.282, 0.125); // #F04820 Glowing Ember (Orange-Red)
-  vec3 cCrimson = vec3(0.784, 0.125, 0.220); // #C82038 Burnt Terracotta (Ruby Red)
-  vec3 cMagenta = vec3(0.624, 0.071, 0.224); // #9F1239 Lantern Magenta (Deep Wine)
-  vec3 cTeal    = vec3(0.039, 0.584, 0.455); // #0A9574 Botanical Teal (Emerald Teal)
+  // Theme Palette: White (Primary) & Acid Lime (Secondary #D4FF00)
+  vec3 cWhite    = vec3(1.000, 1.000, 1.000); // #FFFFFF Crisp Pure White (Primary)
+  vec3 cSilver   = vec3(0.920, 0.950, 0.980); // Platinum White
+  vec3 cAcidLime = vec3(0.831, 1.000, 0.000); // #D4FF00 Electric Acid Lime (Secondary)
+  vec3 cCyberLime = vec3(0.700, 0.960, 0.020); // High-luminance Cyber Lime
+  vec3 cDeepLime = vec3(0.350, 0.520, 0.000); // Shaded Deep Lime
 
-  // Rich intermediary transitions that NEVER pass through white or grey:
-  // Wine -> Dark Indigo Void -> Botanical Teal -> Deep Forest -> Warm Amber -> Ember
-  vec3 cDarkWine   = vec3(0.350, 0.025, 0.140); // Deep Wine (#590624)
-  vec3 cDarkTeal   = vec3(0.015, 0.220, 0.180); // Dark Teal (#04382E)
-  vec3 cForest     = vec3(0.030, 0.320, 0.160); // Deep Forest (#085229)
-  vec3 cAmber      = vec3(0.820, 0.220, 0.070); // Warm Flame Amber (#D13812)
-
-  if (m < 0.18) return mix(cEmber, cCrimson, m / 0.18);
-  if (m < 0.36) return mix(cCrimson, cMagenta, (m - 0.18) / 0.18);
-  if (m < 0.48) return mix(cMagenta, cDarkWine, (m - 0.36) / 0.12);
-  if (m < 0.56) return mix(cDarkWine, cDarkTeal, (m - 0.48) / 0.08);
-  if (m < 0.68) return mix(cDarkTeal, cTeal, (m - 0.56) / 0.12);
-  if (m < 0.82) return mix(cTeal, cForest, (m - 0.68) / 0.14);
-  if (m < 0.92) return mix(cForest, cAmber, (m - 0.82) / 0.10);
-  return mix(cAmber, cEmber, (m - 0.92) / 0.08);
+  if (m < 0.25) return mix(cWhite, cSilver, m * 4.0);
+  if (m < 0.50) return mix(cSilver, cAcidLime, (m - 0.25) * 4.0);
+  if (m < 0.75) return mix(cAcidLime, cCyberLime, (m - 0.50) * 4.0);
+  return mix(cCyberLime, cWhite, (m - 0.75) * 4.0);
 }
 
 void main() {
@@ -171,9 +161,9 @@ void main() {
     float wavePhase = rayFan * 0.85 + uTime * 0.035;
     vec3 spectralColor = sampleBrandSpectrum(wavePhase);
 
-    // Warm glowing ember apex at the lamp source — strictly NO white
-    vec3 emberApex = vec3(0.941, 0.282, 0.125);
-    baseColor = mix(spectralColor, emberApex, clamp(source * 1.2, 0.0, 1.0));
+    // Crisp white incandescent apex at the lamp source (Primary Color)
+    vec3 whiteApex = vec3(1.0, 1.0, 1.0);
+    baseColor = mix(spectralColor, whiteApex, clamp(source * 1.2, 0.0, 1.0));
   }
 
   // Preserve 100% theme color saturation without any white desaturation
@@ -269,7 +259,7 @@ const smoother = t => {
 
 export const LightRays = ({
   raysOrigin = 'top-center',
-  raysColor = '#F04820',
+  raysColor = '#FFFFFF',
   raysSpeed = 1,
   lightSpread = 0.5,
   rayLength = 3,
@@ -304,7 +294,7 @@ export const LightRays = ({
 
   const settings = {
     origin: ORIGINS[raysOrigin] || ORIGINS['top-center'],
-    color: parseColor(raysColor) || [0.941, 0.282, 0.125],
+    color: parseColor(raysColor) || [1.0, 1.0, 1.0],
     speed: Math.max(0, raysSpeed),
     spread: Math.max(0.001, lightSpread),
     length: Math.max(0.01, rayLength),

@@ -336,7 +336,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07080C] text-[#94A3B8] font-sans selection:bg-[#C82038] selection:text-[#FFF1F2]">
+    <div className="min-h-screen bg-[#07080C] text-[#94A3B8] font-sans selection:bg-[#D4FF00] selection:text-[#0B0C10]">
       {/* ------------------------------------------------------------- */}
       {/* TOP INSTITUTIONAL HEADER BAR                                  */}
       {/* ------------------------------------------------------------- */}
@@ -346,7 +346,7 @@ export default function RegisterPage() {
           <div className="flex items-center gap-3">
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#F04820] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#D4FF00] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Festival Overview</span>
@@ -358,7 +358,7 @@ export default function RegisterPage() {
               <div className="font-serif font-black text-sm text-[#F8FAFC] tracking-tight">
                 HYDERABAD INSTITUTE OF TECHNOLOGY & MANAGEMENT
               </div>
-              <div className="font-mono text-[10px] text-[#0A9574] uppercase tracking-wider">
+              <div className="font-mono text-[10px] text-[#D4FF00] uppercase tracking-wider font-semibold">
                 IUCEE-EWB Student Chapter • India's 1st LEED/IGBC Gold Green Campus
               </div>
             </div>
@@ -366,9 +366,9 @@ export default function RegisterPage() {
 
           {/* Right: Security & Document Verification Reference */}
           <div className="flex items-center gap-2 font-mono text-[10px] text-[#94A3B8] self-end sm:self-auto">
-            <span className="w-2 h-2 rounded-full bg-[#0A9574] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse" />
             <span className="text-[#F8FAFC]">OFFICIAL PORTAL:</span>
-            <span className="text-[#F04820]">IUCEE-HITAM/IF26/REG-PORTAL</span>
+            <span className="text-[#D4FF00]">IUCEE-HITAM/IF26/REG-PORTAL</span>
           </div>
         </div>
       </header>
@@ -383,12 +383,12 @@ export default function RegisterPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="clay-card !p-6 sm:!p-8 !rounded-3xl border border-[#C82038]/40 mb-8 relative overflow-hidden"
+          className="clay-card !p-6 sm:!p-8 !rounded-3xl border border-[#D4FF00]/40 mb-8 relative overflow-hidden"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-5">
             <div>
-              <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#F04820]" />
+              <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] font-bold flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#D4FF00]" />
                 <span>Bonafide Delegate Accreditation // Innofiesta 2026</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-serif font-black text-[#F8FAFC] mt-1">
@@ -403,7 +403,7 @@ export default function RegisterPage() {
             <div className="shrink-0 clay-inset p-3 !rounded-2xl border border-white/10 text-center font-mono text-xs">
               <span className="text-[10px] text-[#94A3B8] block uppercase">Fest Dates</span>
               <strong className="text-[#F8FAFC] text-sm">18–19 DEC 2026</strong>
-              <span className="text-[9px] text-[#0A9574] block mt-0.5 font-bold">100% Non-Elimination</span>
+              <span className="text-[9px] text-[#D4FF00] block mt-0.5 font-bold">100% Non-Elimination</span>
             </div>
           </div>
 
@@ -422,9 +422,9 @@ export default function RegisterPage() {
                   <div
                     className={`w-7 h-7 rounded flex items-center justify-center font-bold text-xs border ${
                       isDone
-                        ? 'bg-[#0A9574] text-white border-[#0A9574] shadow-[2px_2px_0px_#000000]'
+                        ? 'bg-white text-[#0B0C10] border-white shadow-[2px_2px_0px_#000000]'
                         : isActive
-                        ? 'bg-[#F04820] text-white border-white shadow-[2px_2px_0px_#000000]'
+                        ? 'bg-[#D4FF00] text-[#0B0C10] border-[#D4FF00] shadow-[2px_2px_0px_#000000]'
                         : 'bg-[#14131B] text-[#94A3B8] border-white/20'
                     }`}
                   >
@@ -445,9 +445,9 @@ export default function RegisterPage() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 rounded-xl bg-[#C82038]/20 border border-[#C82038] text-xs font-mono text-[#F8FAFC] flex items-center gap-2.5"
+            className="mb-6 p-4 rounded-xl bg-[#D4FF00]/10 border border-[#D4FF00]/40 text-xs font-mono text-[#F8FAFC] flex items-center gap-2.5"
           >
-            <AlertTriangle className="w-4 h-4 text-[#F04820] shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-[#D4FF00] shrink-0" />
             <span>{formError}</span>
           </motion.div>
         )}
@@ -465,7 +465,7 @@ export default function RegisterPage() {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-6"
             >
-              <div className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#D4FF00] font-bold">
                 1. Institutional Track Selection & Team Structure
               </div>
 
@@ -507,7 +507,7 @@ export default function RegisterPage() {
                       }}
                       className={`clay-inset p-4 cursor-pointer border-2 transition-all flex flex-col justify-between ${
                         isSelected
-                          ? '!border-[#0A9574] bg-[#0E1714] shadow-[3px_3px_0px_#0A9574]'
+                          ? '!border-[#D4FF00] bg-[#16200F] shadow-[3px_3px_0px_#D4FF00]'
                           : 'border-white/10 hover:border-white/30 shadow-[2px_2px_0px_#000000]'
                       }`}
                     >
@@ -516,7 +516,7 @@ export default function RegisterPage() {
                           <span className="font-serif font-bold text-base text-[#F8FAFC]">
                             {trk.name}
                           </span>
-                          <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#0A9574]/20 text-[#0A9574] font-bold">
+                          <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#D4FF00]/15 text-[#D4FF00] font-bold">
                             {trk.badge}
                           </span>
                         </div>
@@ -546,7 +546,7 @@ export default function RegisterPage() {
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
                       placeholder="e.g. Hyderabad Institute of Technology & Management"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#D4FF00]"
                     />
                   </div>
                 </div>
@@ -564,7 +564,7 @@ export default function RegisterPage() {
                         value={teamName}
                         onChange={(e) => setTeamName(e.target.value)}
                         placeholder="e.g. ApexInnovators / GreenMinds"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#D4FF00]"
                       />
                     </div>
                   </div>
@@ -578,7 +578,7 @@ export default function RegisterPage() {
                       value={institutionCity}
                       onChange={(e) => setInstitutionCity(e.target.value)}
                       placeholder="e.g. Hyderabad, Telangana"
-                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#F04820]"
+                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-base sm:text-sm focus:outline-none focus:border-[#D4FF00]"
                     />
                   </div>
                 )}
@@ -601,7 +601,7 @@ export default function RegisterPage() {
                         }}
                         className={`px-4 py-1.5 rounded font-mono text-xs font-bold transition-all cursor-pointer border ${
                           teamSize === size
-                            ? 'bg-[#F04820] text-white border-white shadow-[2px_2px_0px_#000000]'
+                            ? 'bg-[#D4FF00] text-[#0B0C10] border-[#D4FF00] shadow-[2px_2px_0px_#000000]'
                             : 'clay-inset text-[#94A3B8] hover:text-[#F8FAFC]'
                         }`}
                       >
@@ -623,7 +623,7 @@ export default function RegisterPage() {
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-[#0A9574] font-bold">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#D4FF00] font-bold">
                     2. Individual Teammate Accreditation Dossiers
                   </div>
                   <h3 className="font-serif font-black text-xl text-[#F8FAFC] mt-0.5">
@@ -637,7 +637,7 @@ export default function RegisterPage() {
                 </div>
 
                 {regMode === 'TEAM' && (
-                  <span className="font-mono text-xs text-[#0A9574] px-3 py-1 rounded bg-[#0A9574]/20 border border-[#0A9574] font-bold self-start sm:self-auto shadow-[2px_2px_0px_#000000]">
+                  <span className="font-mono text-xs text-[#D4FF00] px-3 py-1 rounded bg-[#D4FF00]/15 border border-[#D4FF00] font-bold self-start sm:self-auto shadow-[2px_2px_0px_#000000]">
                     {teamSize} Distinct Passes Issued
                   </span>
                 )}
@@ -656,14 +656,14 @@ export default function RegisterPage() {
                         onClick={() => setActiveTeammateTab(idx)}
                         className={`flex items-center gap-2 px-4 py-2 rounded font-mono text-xs whitespace-nowrap transition-all cursor-pointer border ${
                           isActive
-                            ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                            ? 'bg-[#D4FF00] text-[#0B0C10] font-bold border-[#D4FF00] shadow-[2px_2px_0px_#000000]'
                             : 'border-transparent text-[#94A3B8] hover:text-[#F8FAFC]'
                         }`}
                       >
                         <span>
                           {idx === 0 ? 'Lead Delegate' : `Teammate #${idx + 1}`}
                         </span>
-                        {isFilled && <span className="text-[10px] text-[#0A9574]">●</span>}
+                        {isFilled && <span className="text-[10px] text-[#D4FF00]">●</span>}
                       </button>
                     );
                   })}
@@ -683,12 +683,12 @@ export default function RegisterPage() {
                   <div className="space-y-6 pt-2">
                     {/* Role Header */}
                     <div className="flex items-center justify-between bg-[#14131B] p-3 rounded-xl border border-white/5">
-                      <div className="font-mono text-xs text-[#F04820] font-bold">
+                      <div className="font-mono text-xs text-[#D4FF00] font-bold">
                         {regMode === 'SOLO'
                           ? 'Solo Orator & Primary Delegate'
                           : `Role: ${currentMember.role} (${activeTeammateTab === 0 ? 'Primary Contact' : 'Registered Co-Delegate'})`}
                       </div>
-                      <div className="font-mono text-xs text-[#0A9574]">
+                      <div className="font-mono text-xs text-[#D4FF00]">
                         Fee Subtotal: <strong>₹{currentFee.total}</strong>
                       </div>
                     </div>
@@ -707,7 +707,7 @@ export default function RegisterPage() {
                             value={currentMember.fullName}
                             onChange={(e) => updateCurrent('fullName', e.target.value)}
                             placeholder="e.g. Aarav Nambiar"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
                           />
                         </div>
                       </div>
@@ -724,7 +724,7 @@ export default function RegisterPage() {
                             value={currentMember.rollNumber}
                             onChange={(e) => updateCurrent('rollNumber', e.target.value.toUpperCase())}
                             placeholder="e.g. 23M41A0501 or 2023CSE089"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset font-mono text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset font-mono text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
                           />
                         </div>
                       </div>
@@ -736,7 +736,7 @@ export default function RegisterPage() {
                         <select
                           value={currentMember.department}
                           onChange={(e) => updateCurrent('department', e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
+                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#D4FF00]"
                         >
                           {DEPARTMENTS.map((dept) => (
                             <option key={dept} value={dept}>
@@ -753,7 +753,7 @@ export default function RegisterPage() {
                         <select
                           value={currentMember.yearOfStudy}
                           onChange={(e) => updateCurrent('yearOfStudy', e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F04820]"
+                          className="w-full px-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#D4FF00]"
                         >
                           {YEARS.map((yr) => (
                             <option key={yr} value={yr}>
@@ -775,7 +775,7 @@ export default function RegisterPage() {
                             value={currentMember.email}
                             onChange={(e) => updateCurrent('email', e.target.value)}
                             placeholder="delegate@college.edu"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
                           />
                         </div>
                       </div>
@@ -792,7 +792,7 @@ export default function RegisterPage() {
                             value={currentMember.phone}
                             onChange={(e) => updateCurrent('phone', e.target.value)}
                             placeholder="+91 98765 43210"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl clay-inset text-base sm:text-sm text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
                           />
                         </div>
                       </div>
@@ -801,7 +801,7 @@ export default function RegisterPage() {
                     {/* Member Pricing Tier */}
                     <div>
                       <label className="block text-xs font-mono text-[#F8FAFC] mb-1.5 font-bold">
-                        Delegate Delegate Category for this Teammate *
+                        Delegate Category for this Teammate *
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {[
@@ -816,11 +816,11 @@ export default function RegisterPage() {
                             onClick={() => updateCurrent('participantType', cat.id)}
                             className={`p-2.5 rounded clay-inset text-left border-2 transition-all cursor-pointer ${
                               currentMember.participantType === cat.id
-                                ? '!border-[#F04820] bg-[#1E1726] shadow-[2px_2px_0px_#F04820]'
+                                ? '!border-[#D4FF00] bg-[#16200F] shadow-[2px_2px_0px_#D4FF00]'
                                 : 'border-white/10 hover:border-white/25 shadow-[2px_2px_0px_#000000]'
                             }`}
                           >
-                            <span className="font-mono font-bold text-xs text-[#F04820] block">
+                            <span className="font-mono font-bold text-xs text-[#D4FF00] block">
                               {cat.fee}
                             </span>
                             <span className="text-[11px] text-[#F8FAFC] font-semibold block truncate">
@@ -850,7 +850,7 @@ export default function RegisterPage() {
                               onClick={() => updateCurrent('needsAccommodation', false)}
                               className={`px-3 py-1 rounded font-mono text-xs cursor-pointer border ${
                                 !currentMember.needsAccommodation
-                                  ? 'bg-[#F04820] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                                  ? 'bg-[#D4FF00] text-[#0B0C10] font-bold border-[#D4FF00] shadow-[2px_2px_0px_#000000]'
                                   : 'text-[#94A3B8] border-transparent'
                               }`}
                             >
@@ -861,7 +861,7 @@ export default function RegisterPage() {
                               onClick={() => updateCurrent('needsAccommodation', true)}
                               className={`px-3 py-1 rounded font-mono text-xs cursor-pointer border ${
                                 currentMember.needsAccommodation
-                                  ? 'bg-[#0A9574] text-white font-bold border-white shadow-[2px_2px_0px_#000000]'
+                                  ? 'bg-white text-[#0B0C10] font-bold border-white shadow-[2px_2px_0px_#000000]'
                                   : 'text-[#94A3B8] border-transparent'
                               }`}
                             >
@@ -876,13 +876,13 @@ export default function RegisterPage() {
                               onClick={() => updateCurrent('accommodationCategory', 'HOSTEL')}
                               className={`clay-inset p-3 rounded cursor-pointer border-2 transition-all ${
                                 currentMember.accommodationCategory === 'HOSTEL'
-                                  ? '!border-[#0A9574] bg-[#0E1714] shadow-[3px_3px_0px_#0A9574]'
+                                  ? '!border-[#D4FF00] bg-[#16200F] shadow-[3px_3px_0px_#D4FF00]'
                                   : 'border-white/10 shadow-[2px_2px_0px_#000000]'
                               }`}
                             >
                               <div className="flex items-center justify-between text-xs font-bold text-[#F8FAFC]">
                                 <span>Hostel (Shared)</span>
-                                <span className="text-[#0A9574]">₹{HOSTEL_RATE_PER_NIGHT}/night</span>
+                                <span className="text-[#D4FF00]">₹{HOSTEL_RATE_PER_NIGHT}/night</span>
                               </div>
                               <span className="text-[10px] text-[#94A3B8]">Campus residency with Wi-Fi & security</span>
                             </div>
@@ -891,13 +891,13 @@ export default function RegisterPage() {
                               onClick={() => updateCurrent('accommodationCategory', 'HOTEL')}
                               className={`clay-inset p-3 rounded cursor-pointer border-2 transition-all ${
                                 currentMember.accommodationCategory === 'HOTEL'
-                                  ? '!border-[#F04820] bg-[#1E1726] shadow-[3px_3px_0px_#F04820]'
+                                  ? '!border-[#D4FF00] bg-[#16200F] shadow-[3px_3px_0px_#D4FF00]'
                                   : 'border-white/10 shadow-[2px_2px_0px_#000000]'
                               }`}
                             >
                               <div className="flex items-center justify-between text-xs font-bold text-[#F8FAFC]">
                                 <span>Comfort Hotel (AC)</span>
-                                <span className="text-[#F04820]">₹{HOTEL_RATE_PER_NIGHT}/night</span>
+                                <span className="text-[#D4FF00]">₹{HOTEL_RATE_PER_NIGHT}/night</span>
                               </div>
                               <span className="text-[10px] text-[#94A3B8]">Private AC occupancy near campus</span>
                             </div>
@@ -915,7 +915,7 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTeammateTab(activeTeammateTab + 1)}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0A9574] hover:text-[#F8FAFC] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#D4FF00] hover:text-[#FFFFFF] cursor-pointer"
                   >
                     <span>Proceed to Teammate #{activeTeammateTab + 2} Dossier</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -936,7 +936,7 @@ export default function RegisterPage() {
                 <div className="font-mono text-xs text-[#94A3B8]">
                   Consolidated Fee for {activeMembers.length} Registered Delegate{activeMembers.length > 1 ? 's' : ''}:
                 </div>
-                <div className="font-mono font-black text-2xl text-[#F04820]">
+                <div className="font-mono font-black text-2xl text-[#D4FF00]">
                   ₹{grandTotal}
                 </div>
               </div>
@@ -959,20 +959,20 @@ export default function RegisterPage() {
         {/* ------------------------------------------------------------- */}
         {currentStep === 2 && (
           <div className="space-y-6">
-            <div className="clay-card !p-6 sm:!p-8 border-2 border-[#F04820]">
+            <div className="clay-card !p-6 sm:!p-8 border-2 border-[#D4FF00]">
               <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold">
+                  <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] font-bold">
                     IUCEE-EWB HITAM // FINANCIAL AUDIT LEDGER
                   </div>
                   <h3 className="font-serif font-black text-2xl text-[#F8FAFC] mt-0.5">
                     Consolidated Team Credentials Breakdown
                   </h3>
                   <p className="text-xs text-[#94A3B8] font-mono">
-                    Institution: <strong className="text-[#F8FAFC]">{institution}</strong> • Track: <strong className="text-[#0A9574]">{track}</strong> {teamName ? `• Team: ${teamName}` : ''}
+                    Institution: <strong className="text-[#F8FAFC]">{institution}</strong> • Track: <strong className="text-[#D4FF00]">{track}</strong> {teamName ? `• Team: ${teamName}` : ''}
                   </p>
                 </div>
-                <div className="font-mono text-xs px-3 py-1 rounded bg-[#0A9574]/20 border border-[#0A9574] text-[#0A9574] font-bold shadow-[2px_2px_0px_#000000]">
+                <div className="font-mono text-xs px-3 py-1 rounded bg-[#D4FF00]/15 border border-[#D4FF00] text-[#D4FF00] font-bold shadow-[2px_2px_0px_#000000]">
                   {activeMembers.length} Credential Passes
                 </div>
               </div>
@@ -988,7 +988,7 @@ export default function RegisterPage() {
                           <strong className="text-[#F8FAFC] text-sm block">{member.fullName}</strong>
                           <span className="text-[10px] text-[#94A3B8] font-mono">{member.role}</span>
                         </div>
-                        <span className="font-mono text-xs text-[#F04820] font-bold px-2 py-0.5 rounded bg-[#F04820]/15 border border-[#F04820]/40 whitespace-nowrap">
+                        <span className="font-mono text-xs text-[#D4FF00] font-bold px-2 py-0.5 rounded bg-[#D4FF00]/15 border border-[#D4FF00]/40 whitespace-nowrap">
                           {member.rollNumber}
                         </span>
                       </div>
@@ -1002,7 +1002,7 @@ export default function RegisterPage() {
                         <div>
                           <span className="text-[10px] text-[#94A3B8] block">Accommodation</span>
                           {member.needsAccommodation ? (
-                            <span className="text-[#0A9574] font-semibold">
+                            <span className="text-[#D4FF00] font-semibold">
                               {member.accommodationCategory} ({fin.nights}N • ₹{fin.stayFee})
                             </span>
                           ) : (
@@ -1020,11 +1020,11 @@ export default function RegisterPage() {
                 })}
 
                 {/* Mobile Grand Total Summary Banner */}
-                <div className="p-3.5 rounded bg-[#0B0D14] border-2 border-[#F04820] shadow-[3px_3px_0px_#000000] flex items-center justify-between">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#F04820] font-bold">
+                <div className="p-3.5 rounded bg-[#0B0D14] border-2 border-[#D4FF00] shadow-[3px_3px_0px_#000000] flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#D4FF00] font-bold">
                     Consolidated Total
                   </span>
-                  <span className="font-mono font-black text-2xl text-[#F04820]">
+                  <span className="font-mono font-black text-2xl text-[#D4FF00]">
                     ₹{grandTotal}
                   </span>
                 </div>
@@ -1051,7 +1051,7 @@ export default function RegisterPage() {
                             <strong className="text-[#F8FAFC] block">{member.fullName}</strong>
                             <span className="text-[10px] text-[#94A3B8] font-sans">{member.role}</span>
                           </td>
-                          <td className="py-3 px-3 text-[#F04820] font-bold">
+                          <td className="py-3 px-3 text-[#D4FF00] font-bold">
                             {member.rollNumber}
                           </td>
                           <td className="py-3 px-3">
@@ -1060,7 +1060,7 @@ export default function RegisterPage() {
                           </td>
                           <td className="py-3 px-3">
                             {member.needsAccommodation ? (
-                              <span className="text-[#0A9574]">
+                              <span className="text-[#D4FF00]">
                                 {member.accommodationCategory} ({fin.nights}N • ₹{fin.stayFee})
                               </span>
                             ) : (
@@ -1076,10 +1076,10 @@ export default function RegisterPage() {
                   </tbody>
                   <tfoot>
                     <tr className="border-t-2 border-white/10">
-                      <td colSpan="4" className="py-4 px-3 uppercase tracking-wider text-sm font-bold text-[#F04820]">
+                      <td colSpan="4" className="py-4 px-3 uppercase tracking-wider text-sm font-bold text-[#D4FF00]">
                         Grand Consolidated Total Payable
                       </td>
-                      <td className="py-4 px-3 text-right font-mono font-black text-2xl text-[#F04820]">
+                      <td className="py-4 px-3 text-right font-mono font-black text-2xl text-[#D4FF00]">
                         ₹{grandTotal}
                       </td>
                     </tr>
@@ -1128,7 +1128,7 @@ export default function RegisterPage() {
               {/* Right Column: UTR Input, Screenshot Upload & Undertaking */}
               <div className="lg:col-span-7 clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-5">
                 <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                  <CreditCard className="w-5 h-5 text-[#0A9574]" />
+                  <CreditCard className="w-5 h-5 text-[#D4FF00]" />
                   <div>
                     <h4 className="font-serif font-bold text-base text-[#F8FAFC]">
                       Bank Remittance Audit & Receipt Upload
@@ -1142,7 +1142,7 @@ export default function RegisterPage() {
                 {/* Amount Confirmation Pill */}
                 <div className="p-3 rounded-xl clay-inset flex items-center justify-between font-mono text-xs">
                   <span className="text-[#94A3B8]">Consolidated Remittance Amount:</span>
-                  <strong className="text-[#F04820] text-base">₹{grandTotal}</strong>
+                  <strong className="text-[#D4FF00] text-base">₹{grandTotal}</strong>
                 </div>
 
                 {/* 12-Digit Bank UTR / Transaction ID */}
@@ -1156,7 +1156,7 @@ export default function RegisterPage() {
                     value={transactionId}
                     onChange={(e) => setTransactionId(e.target.value)}
                     placeholder="e.g. 434982736182 or T241218..."
-                    className="w-full px-4 py-3 rounded-xl clay-inset font-mono text-base sm:text-sm tracking-wider text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#F04820]"
+                    className="w-full px-4 py-3 rounded-xl clay-inset font-mono text-base sm:text-sm tracking-wider text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
                   />
                   <span className="text-[10px] text-[#94A3B8] font-mono mt-1 block">
                     Locate this 12-digit reference number on your GPay / PhonePe / Paytm payment slip.
@@ -1171,7 +1171,7 @@ export default function RegisterPage() {
 
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="clay-inset p-5 !rounded-2xl border-2 border-dashed border-white/15 hover:border-[#F04820]/60 transition-all cursor-pointer flex flex-col items-center justify-center text-center group"
+                    className="clay-inset p-5 !rounded-2xl border-2 border-dashed border-white/15 hover:border-[#D4FF00]/60 transition-all cursor-pointer flex flex-col items-center justify-center text-center group"
                   >
                     <input
                       type="file"
@@ -1188,7 +1188,7 @@ export default function RegisterPage() {
                           alt="Remittance proof preview"
                           className="max-h-40 object-contain rounded-lg border border-white/20 shadow-md mb-2"
                         />
-                        <span className="font-mono text-xs text-[#0A9574] flex items-center gap-1 font-bold">
+                        <span className="font-mono text-xs text-[#D4FF00] flex items-center gap-1 font-bold">
                           <CheckCircle className="w-3.5 h-3.5" />
                           <span>Remittance Voucher Attached</span>
                         </span>
@@ -1196,13 +1196,13 @@ export default function RegisterPage() {
                       </div>
                     ) : receiptFile ? (
                       <div className="flex flex-col items-center">
-                        <FileCheck className="w-8 h-8 text-[#0A9574] mb-2" />
+                        <FileCheck className="w-8 h-8 text-[#D4FF00] mb-2" />
                         <span className="font-mono text-xs text-[#F8FAFC]">{receiptFile.name}</span>
                         <span className="text-[10px] text-[#94A3B8]">({Math.round(receiptFile.size / 1024)} KB) • Click to change</span>
                       </div>
                     ) : (
                       <>
-                        <div className="w-12 h-12 rounded-full bg-[#1E1726] border border-white/10 flex items-center justify-center text-[#F04820] mb-2 group-hover:scale-105 transition-transform">
+                        <div className="w-12 h-12 rounded-full bg-[#182010] border border-white/10 flex items-center justify-center text-[#D4FF00] mb-2 group-hover:scale-105 transition-transform">
                           <Upload className="w-6 h-6" />
                         </div>
                         <span className="font-serif font-bold text-sm text-[#F8FAFC]">
@@ -1223,7 +1223,7 @@ export default function RegisterPage() {
                     id="bonafideCheck"
                     checked={bonafideDeclaration}
                     onChange={(e) => setBonafideDeclaration(e.target.checked)}
-                    className="mt-0.5 cursor-pointer accent-[#F04820]"
+                    className="mt-0.5 cursor-pointer accent-[#D4FF00]"
                   />
                   <label htmlFor="bonafideCheck" className="text-xs text-[#94A3B8] leading-snug cursor-pointer font-sans">
                     <strong className="text-[#F8FAFC]">Institutional Undertaking:</strong> I hereby certify that all enrolled team members are bonafide students with valid institutional ID cards and will abide by the IUCEE-EWB Academic Honor Code.
@@ -1272,13 +1272,13 @@ export default function RegisterPage() {
         {currentStep === 4 && stampedResult && (
           <div className="space-y-8">
             {/* Confirmation Banner */}
-            <div className="clay-card !p-8 border-2 border-[#0A9574] text-center space-y-4 shadow-[6px_6px_0px_#0A9574]">
-              <div className="w-16 h-16 rounded bg-[#0A9574]/20 border-2 border-[#0A9574] flex items-center justify-center text-[#0A9574] mx-auto shadow-[3px_3px_0px_#000000]">
+            <div className="clay-card !p-8 border-2 border-[#D4FF00] text-center space-y-4 shadow-[6px_6px_0px_#D4FF00]">
+              <div className="w-16 h-16 rounded bg-[#D4FF00]/20 border-2 border-[#D4FF00] flex items-center justify-center text-[#D4FF00] mx-auto shadow-[3px_3px_0px_#000000]">
                 <CheckCircle className="w-9 h-9" />
               </div>
 
               <div>
-                <div className="font-mono text-xs uppercase tracking-widest text-[#0A9574] font-bold">
+                <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] font-bold">
                   Accreditation Confirmed // IUCEE-EWB HITAM
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-serif font-black text-[#F8FAFC] mt-1">
@@ -1291,20 +1291,20 @@ export default function RegisterPage() {
               </div>
 
               {/* Master Team Credential Bar */}
-              <div className="inline-block p-4 rounded clay-inset border-2 border-[#C82038] shadow-[3px_3px_0px_#000000]">
+              <div className="inline-block p-4 rounded clay-inset border-2 border-[#D4FF00] shadow-[3px_3px_0px_#000000]">
                 <div className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-widest">
                   MASTER TEAM REGISTRATION CREDENTIAL:
                 </div>
-                <div className="font-mono font-black text-2xl sm:text-3xl text-[#F04820] tracking-wider mt-0.5">
+                <div className="font-mono font-black text-2xl sm:text-3xl text-[#D4FF00] tracking-wider mt-0.5">
                   {stampedResult.master.credentialId}
                 </div>
                 <div className="text-[11px] font-mono text-[#94A3B8] mt-1">
-                  Bank Remittance UTR: <strong className="text-[#F8FAFC]">{stampedResult.utr}</strong> • Amount: <strong className="text-[#0A9574]">₹{stampedResult.grandTotal}</strong>
+                  Bank Remittance UTR: <strong className="text-[#F8FAFC]">{stampedResult.utr}</strong> • Amount: <strong className="text-[#D4FF00]">₹{stampedResult.grandTotal}</strong>
                 </div>
               </div>
 
               {/* Email Dispatch Notice */}
-              <div className="p-3.5 rounded bg-[#0A9574]/15 border-2 border-[#0A9574] max-w-xl mx-auto text-xs text-[#F8FAFC] font-mono shadow-[2px_2px_0px_#000000]">
+              <div className="p-3.5 rounded bg-[#D4FF00]/15 border-2 border-[#D4FF00] max-w-xl mx-auto text-xs text-[#F8FAFC] font-mono shadow-[2px_2px_0px_#000000]">
                 <strong>Individual Emails Dispatched:</strong> Official confirmation tickets with entrance barcodes have been dispatched separately to each registered teammate's email address.
               </div>
 
@@ -1313,9 +1313,9 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded clay-inset text-xs font-mono text-[#F8FAFC] border-2 border-white/20 hover:border-[#F04820] transition-colors cursor-pointer shadow-[3px_3px_0px_#000000]"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded clay-inset text-xs font-mono text-[#F8FAFC] border-2 border-white/20 hover:border-[#D4FF00] transition-colors cursor-pointer shadow-[3px_3px_0px_#000000]"
                 >
-                  <Printer className="w-4 h-4 text-[#F04820]" />
+                  <Printer className="w-4 h-4 text-[#D4FF00]" />
                   <span>Print All Team Passes (PDF)</span>
                 </button>
               </div>
@@ -1324,7 +1324,7 @@ export default function RegisterPage() {
             {/* SEPARATE FORMAL ADMIT PASS FOR EACH TEAMMATE */}
             <div className="space-y-4">
               <h3 className="font-serif font-black text-xl text-[#F8FAFC] flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#F04820]" />
+                <Award className="w-5 h-5 text-[#D4FF00]" />
                 <span>Individual Delegate Accreditation Passes ({stampedResult.members.length})</span>
               </h3>
 
@@ -1345,7 +1345,7 @@ export default function RegisterPage() {
                         <div className="font-serif font-black text-sm text-[#F8FAFC]">
                           INNOFIESTA 2026 ADMIT PASS
                         </div>
-                        <div className="font-mono text-[9px] text-[#0A9574] uppercase">
+                        <div className="font-mono text-[9px] text-[#D4FF00] uppercase font-bold">
                           IUCEE-EWB HITAM GREEN CAMPUS
                         </div>
                       </div>
@@ -1353,7 +1353,7 @@ export default function RegisterPage() {
                         <div className="font-mono text-[9px] text-[#94A3B8] uppercase">
                           DELEGATE ID:
                         </div>
-                        <div className="font-mono font-bold text-xs text-[#F04820]">
+                        <div className="font-mono font-bold text-xs text-[#D4FF00]">
                           {member.individualCredentialId}
                         </div>
                       </div>
@@ -1369,11 +1369,11 @@ export default function RegisterPage() {
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <div>
                           <span className="text-[10px] text-[#94A3B8] uppercase block">Roll Number</span>
-                          <strong className="text-[#F04820] text-xs">{member.rollNumber}</strong>
+                          <strong className="text-[#D4FF00] text-xs">{member.rollNumber}</strong>
                         </div>
                         <div>
                           <span className="text-[10px] text-[#94A3B8] uppercase block">Track</span>
-                          <strong className="text-[#0A9574] text-xs">{member.track}</strong>
+                          <strong className="text-white text-xs">{member.track}</strong>
                         </div>
                       </div>
 
@@ -1398,7 +1398,7 @@ export default function RegisterPage() {
                         <span>Convenor, IUCEE-EWB</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[#0A9574] font-bold block">VERIFIED ENTRY</span>
+                        <span className="text-[#D4FF00] font-bold block">VERIFIED ENTRY</span>
                         <span>Medchal, Hyderabad</span>
                       </div>
                     </div>

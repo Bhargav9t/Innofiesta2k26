@@ -24,8 +24,8 @@ function SiteExperience() {
   const currentIntensity = isLampOn ? 1 : Math.max(0.25, pullProgress);
 
   return (
-    <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#C82038] selection:text-[#FFF1F2] overflow-x-hidden">
-      {/* 1. React Bits LightRays Background (Radiates in Innofiesta Brand Color Palette from overhead lamp) */}
+    <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#D4FF00] selection:text-[#0B0C10] overflow-x-hidden">
+      {/* 1. React Bits LightRays Background (Radiates White & Acid Lime from overhead lamp) */}
       <div
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700"
         style={{ opacity: isRaysActive ? currentIntensity : 0 }}
@@ -33,16 +33,16 @@ function SiteExperience() {
         <LightRays
           raysOrigin="top-center"
           useBrandColors={true}
-          raysColor="#F04820"
+          raysColor="#FFFFFF"
           raysSpeed={0.9}
           lightSpread={0.6}
           rayLength={3.2}
           rayDensity={1.2}
           raySharpness={0.45}
-          glow={0.05}
+          glow={0.08}
           haze={0.16}
           intensity={0.95}
-          saturation={1.3}
+          saturation={1.2}
           followMouse={true}
           mouseInfluence={0.12}
           cursorShadow={true}
@@ -53,9 +53,9 @@ function SiteExperience() {
 
       {/* Subtle Ambient Background Gradients */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
-        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#F04820]/10 blur-[120px]" />
-        <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#C82038]/10 blur-[140px]" />
-        <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#0A9574]/8 blur-[130px]" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-white/5 blur-[120px]" />
+        <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#D4FF00]/8 blur-[140px]" />
+        <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#D4FF00]/5 blur-[130px]" />
       </div>
 
       {/* 2. Interactive Overhead Hanging Lamp with Draggable Pull String */}
@@ -102,7 +102,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Crosshair
-        color="#ffffff"
+        color="#D4FF00"
         targetEffect="lock"
         thickness={1}
         opacity={0.85}

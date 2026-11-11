@@ -11,7 +11,7 @@ const CHAPTERS = [
     subtitle: 'Hero Stage & Perimeter Overview',
     sectionId: 'hero',
     room: 'Overhead Soundstage',
-    color: '#F04820',
+    color: '#D4FF00',
   },
   {
     id: 1,
@@ -20,7 +20,7 @@ const CHAPTERS = [
     subtitle: 'AB Ground 6m×6m Canvas & SDGs',
     sectionId: 'rolex',
     room: 'AB Ground Arena',
-    color: '#C82038',
+    color: '#D4FF00',
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ const CHAPTERS = [
     subtitle: 'The Final Word Debate Arena',
     sectionId: 'final-word',
     room: 'F04 / G04 Parlor',
-    color: '#9F1239',
+    color: '#FFFFFF',
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const CHAPTERS = [
     subtitle: 'SIM-CRASH State Machines & Hazards',
     sectionId: 'simcrash',
     room: 'F09 Subterranean Bunker',
-    color: '#0A9574',
+    color: '#D4FF00',
   },
   {
     id: 4,
@@ -47,7 +47,7 @@ const CHAPTERS = [
     subtitle: 'Two-Day Schedule & Grand Rewards',
     sectionId: 'schedule',
     room: 'Theatrical Pull-Back',
-    color: '#F04820',
+    color: '#D4FF00',
   },
 ];
 
@@ -75,14 +75,14 @@ export default function StoryChapterHUD() {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: 0.3 }}
-        className="diorama-card !p-3 sm:!p-4 !bg-[#14131B]/90 backdrop-blur-md border border-dashed border-[#C82038]/50 shadow-[5px_5px_0px_#0B0C10] max-w-[260px]"
+        className="diorama-card !p-3 sm:!p-4 !bg-[#14131B]/90 backdrop-blur-md border border-dashed border-[#D4FF00]/50 shadow-[5px_5px_0px_#0B0C10] max-w-[260px]"
       >
         {/* Top Header Plaque */}
         <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#25202B]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
+            <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
             <div className="flex flex-col">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#F04820] font-bold">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#D4FF00] font-bold">
                 Story Chapter
               </span>
               <span className="font-serif font-black text-xs text-[#F8FAFC]">
@@ -97,14 +97,14 @@ export default function StoryChapterHUD() {
             title="Toggle Chapter Strip"
             className="sm:hidden p-1 rounded bg-[#0B0C10] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#25202B]"
           >
-            <Compass className="w-3.5 h-3.5 text-[#F04820]" />
+            <Compass className="w-3.5 h-3.5 text-[#D4FF00]" />
           </button>
         </div>
 
         {/* Vertical Stepped Chapter Nodes */}
         <div className={`flex flex-col space-y-3 relative ${isExpanded ? 'block' : 'hidden sm:flex'}`}>
           {/* Vertical dashed thread connecting nodes */}
-          <div className="absolute left-[11px] top-2 bottom-2 w-[1px] border-l border-dashed border-[#C82038]/40 z-0" />
+          <div className="absolute left-[11px] top-2 bottom-2 w-[1px] border-l border-dashed border-[#D4FF00]/40 z-0" />
 
           {CHAPTERS.map((chap) => {
             const isActive = activeSection === chap.id;
@@ -115,7 +115,7 @@ export default function StoryChapterHUD() {
                 onClick={() => handleChapterClick(chap.sectionId)}
                 className={`relative z-10 flex items-center gap-3 text-left group transition-all cursor-pointer p-1 rounded-md ${
                   isActive
-                    ? 'bg-[#12131A]/95 border border-[#C82038]/50 shadow-[2px_2px_0px_#0B0C10]'
+                    ? 'bg-[#12131A]/95 border border-[#D4FF00]/50 shadow-[2px_2px_0px_#0B0C10]'
                     : 'hover:bg-[#12131A]/60'
                 }`}
               >
@@ -123,13 +123,13 @@ export default function StoryChapterHUD() {
                 <div
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-all ${
                     isActive
-                      ? 'bg-[#F04820] border-[#F8FAFC] shadow-[0_0_10px_rgba(240,72,32,0.85)]'
-                      : 'bg-[#0B0C10] border-[#3F3F46] group-hover:border-[#F04820]/60'
+                      ? 'bg-[#D4FF00] border-[#0B0C10] shadow-[0_0_10px_rgba(212,255,0,0.85)]'
+                      : 'bg-[#0B0C10] border-[#3F3F46] group-hover:border-[#D4FF00]/60'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isActive ? 'bg-[#F8FAFC]' : 'bg-[#52525B]'
+                      isActive ? 'bg-[#0B0C10]' : 'bg-[#52525B]'
                     }`}
                   />
                 </div>
@@ -139,7 +139,7 @@ export default function StoryChapterHUD() {
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`font-mono text-[10px] font-bold ${
-                        isActive ? 'text-[#F04820]' : 'text-[#71717A] group-hover:text-[#94A3B8]'
+                        isActive ? 'text-[#D4FF00]' : 'text-[#71717A] group-hover:text-[#94A3B8]'
                       }`}
                     >
                       {chap.number}
@@ -164,10 +164,10 @@ export default function StoryChapterHUD() {
         {/* Bottom Quick Look Tip */}
         <div className="mt-3 pt-2 border-t border-[#25202B] hidden sm:flex items-center justify-between text-[9px] font-mono text-[#71717A]">
           <span className="flex items-center gap-1">
-            <Eye className="w-3 h-3 text-[#F04820]" />
+            <Eye className="w-3 h-3 text-[#D4FF00]" />
             <span>Scrolls Inside House</span>
           </span>
-          <span className="text-[#F04820] font-bold">12 FPS</span>
+          <span className="text-[#D4FF00] font-bold">12 FPS</span>
         </div>
       </motion.div>
     </aside>

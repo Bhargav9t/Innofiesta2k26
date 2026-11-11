@@ -44,12 +44,12 @@ export default function MonopolySection() {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#D4FF00] font-mono text-xs uppercase tracking-widest mb-3 border border-[#D4FF00]/30">
+            <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
             <span>Act I & II // AB Ground 6m×6m Canvas</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F8FAFC] leading-tight">
-            RO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">LEX</span>
+            RO<span className="text-[#D4FF00]">LEX</span>
             <span className="ml-3 text-sm sm:text-base font-mono font-normal text-[#94A3B8] block sm:inline">
               (Roll. Learn. Explore. — formerly Innovation Monopoly)
             </span>
@@ -67,8 +67,8 @@ export default function MonopolySection() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-3"
         >
-          <div className="clay-card !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               Venue
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -76,8 +76,8 @@ export default function MonopolySection() {
             </div>
           </div>
 
-          <div className="clay-card-teal !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               Cohort Model
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -105,14 +105,14 @@ export default function MonopolySection() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                  : 'text-[#94A3B8] hover:text-[#FFFFFF]'
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="rolex-active-tab"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F04820] to-[#C82038] -z-10 shadow-[0_2px_12px_rgba(240,72,32,0.3)]"
+                  className="absolute inset-0 rounded-xl bg-[#D4FF00] -z-10 shadow-[0_2px_12px_rgba(212,255,0,0.35)]"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                 />
               )}
@@ -150,10 +150,10 @@ export default function MonopolySection() {
                   <div>
                     {/* Header */}
                     <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
-                      <span className="font-mono text-xs font-bold text-[#F04820] uppercase tracking-wider">
+                      <span className="font-mono text-xs font-bold text-[#D4FF00] uppercase tracking-wider">
                         Round 0{rnd.roundNumber} //
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#F04820] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#F04820]/40">
+                      <span className="font-mono text-xs font-bold text-[#D4FF00] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#D4FF00]/40">
                         {rnd.points} PTS
                       </span>
                     </div>
@@ -172,12 +172,12 @@ export default function MonopolySection() {
 
                   {/* Rubric Points */}
                   <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#F04820] block mb-1">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#D4FF00] block mb-1">
                       Deliverable & Scoring Breakdown:
                     </span>
                     {rnd.rubric.map((r, subIdx) => (
                       <div key={subIdx} className="text-[11px] text-[#F8FAFC]/85 flex items-center gap-1.5">
-                        <span className="text-[#C82038]">▸</span> {r}
+                        <span className="text-[#D4FF00]">▸</span> {r}
                       </div>
                     ))}
                   </div>
@@ -194,9 +194,9 @@ export default function MonopolySection() {
               className="clay-card !p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3">
-                <Sparkles className="w-5 h-5 text-[#F04820] shrink-0" />
+                <Sparkles className="w-5 h-5 text-[#D4FF00] shrink-0" />
                 <div className="text-xs text-[#F8FAFC]/90 leading-relaxed font-sans">
-                  <strong className="text-[#F04820] uppercase font-mono block">Zero Virtual Money & 100% Non-Elimination:</strong>
+                  <strong className="text-[#D4FF00] uppercase font-mono block">Zero Virtual Money & 100% Non-Elimination:</strong>
                   Points are awarded for stakeholder empathy, verified real-world data proof, Wheel of Chaos adaptation, and technical architecture defense.
                 </div>
               </div>
@@ -224,11 +224,11 @@ export default function MonopolySection() {
                     onClick={() => setSelectedSdg(sdg.id)}
                     className={`p-2.5 rounded-xl diorama-card text-center transition-all cursor-pointer ${
                       isSelected
-                        ? '!bg-[#1E1724]/90 border-2 border-[#F04820] shadow-[3px_3px_0px_#0B0C10] -translate-y-0.5'
-                        : '!bg-[#14131B]/70 border border-white/10 hover:border-[#C82038]/60'
+                        ? '!bg-[#161F0F]/90 border-2 border-[#D4FF00] shadow-[3px_3px_0px_#0B0C10] -translate-y-0.5'
+                        : '!bg-[#14131B]/70 border border-white/10 hover:border-[#D4FF00]/60'
                     }`}
                   >
-                    <div className="font-mono text-xs font-bold text-[#F04820]">
+                    <div className="font-mono text-xs font-bold text-[#D4FF00]">
                       SDG {sdg.sdgNumber}
                     </div>
                     <div className="font-serif text-[10px] font-black text-[#F8FAFC] truncate mt-0.5">
@@ -244,7 +244,7 @@ export default function MonopolySection() {
               <div className="clay-card !p-6 sm:!p-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded bg-[#C82038] text-[#FFF1F2] font-mono text-xs font-bold shadow-[2px_2px_0px_#0B0C10]">
+                    <span className="px-3 py-1 rounded bg-[#D4FF00] text-[#0B0C10] font-mono text-xs font-bold shadow-[2px_2px_0px_#0B0C10]">
                       UN SDG {activeSdgData.sdgNumber}: {activeSdgData.sdgName}
                     </span>
                     <span className="font-serif font-black text-lg text-[#F8FAFC]">
@@ -258,8 +258,8 @@ export default function MonopolySection() {
                       onClick={() => setActiveStakeholderTab('A')}
                       className={`px-3 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                         activeStakeholderTab === 'A'
-                          ? 'bg-[#F04820] text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                          : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                          ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                          : 'text-[#94A3B8] hover:text-[#FFFFFF]'
                       }`}
                     >
                       Stakeholder A: {activeSdgData.stakeholderA.name}
@@ -268,8 +268,8 @@ export default function MonopolySection() {
                       onClick={() => setActiveStakeholderTab('B')}
                       className={`px-3 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                         activeStakeholderTab === 'B'
-                          ? 'bg-[#F04820] text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                          : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                          ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                          : 'text-[#94A3B8] hover:text-[#FFFFFF]'
                       }`}
                     >
                       Stakeholder B: {activeSdgData.stakeholderB.name}
@@ -281,8 +281,8 @@ export default function MonopolySection() {
                 <div className="p-5 rounded-xl bg-[#0B0C10]/70 border border-white/10 space-y-3">
                   {activeStakeholderTab === 'A' ? (
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-xs text-[#F04820] mb-1">
-                        <Users className="w-4 h-4 text-[#F04820]" />
+                      <div className="flex items-center gap-2 font-mono text-xs text-[#D4FF00] mb-1">
+                        <Users className="w-4 h-4 text-[#D4FF00]" />
                         <span className="font-bold">{activeSdgData.stakeholderA.role} — {activeSdgData.stakeholderA.name}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-[#F8FAFC]/90 leading-relaxed font-sans">
@@ -291,8 +291,8 @@ export default function MonopolySection() {
                     </div>
                   ) : (
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-xs text-[#F04820] mb-1">
-                        <Users className="w-4 h-4 text-[#F04820]" />
+                      <div className="flex items-center gap-2 font-mono text-xs text-[#D4FF00] mb-1">
+                        <Users className="w-4 h-4 text-[#D4FF00]" />
                         <span className="font-bold">{activeSdgData.stakeholderB.role} — {activeSdgData.stakeholderB.name}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-[#F8FAFC]/90 leading-relaxed font-sans">
@@ -303,7 +303,7 @@ export default function MonopolySection() {
 
                   <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-[#94A3B8] font-mono">
                     <span>Deliverable: Project Passport Section 1 Verification</span>
-                    <span className="text-[#0A9574] font-semibold">● Validated Real-World Case Study</span>
+                    <span className="text-[#D4FF00] font-semibold">● Validated Real-World Case Study</span>
                   </div>
                 </div>
               </div>
@@ -329,8 +329,8 @@ export default function MonopolySection() {
                   onClick={() => setSelectedConstraintIdx(idx)}
                   className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                     selectedConstraintIdx === idx
-                      ? 'bg-gradient-to-r from-[#F04820] to-[#C82038] text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                      : 'bg-[#14131B]/70 text-[#94A3B8] hover:text-[#F8FAFC] border border-white/5'
+                      ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                      : 'bg-[#14131B]/70 text-[#94A3B8] hover:text-[#FFFFFF] border border-white/5'
                   }`}
                 >
                   Spin #{c.number}: {c.title.split('/')[0].trim()}
@@ -342,11 +342,11 @@ export default function MonopolySection() {
             {activeConstraint && (
               <div className="clay-card !p-6 sm:!p-8">
                 <div className="flex items-center gap-3 border-b border-white/10 pb-4 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#F04820]/15 border border-[#F04820]/40 flex items-center justify-center text-[#F04820] font-mono font-bold text-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#D4FF00]/15 border border-[#D4FF00]/40 flex items-center justify-center text-[#D4FF00] font-mono font-bold text-sm">
                     #{activeConstraint.number}
                   </div>
                   <div>
-                    <span className="font-mono text-xs text-[#F04820] uppercase tracking-wider block font-semibold">
+                    <span className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider block font-semibold">
                       Wheel of Chaos Constraint // Round 2 Compounding Injection
                     </span>
                     <h4 className="font-serif font-black text-xl text-[#F8FAFC]">
@@ -361,9 +361,9 @@ export default function MonopolySection() {
 
                 <div className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-[#94A3B8]">
                   <div>
-                    <strong className="text-[#F04820]">Round 2 Protocol:</strong> Spin #1 occurs in Hour 1; Spin #2 occurs in Hour 2.
+                    <strong className="text-[#D4FF00]">Round 2 Protocol:</strong> Spin #1 occurs in Hour 1; Spin #2 occurs in Hour 2.
                   </div>
-                  <div className="text-[#0A9574] font-semibold">
+                  <div className="text-[#D4FF00] font-semibold">
                     Includes 90-Second Bazaar Speed Trades
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function MonopolySection() {
                   Structured transparent scoring: Round 1 (20 Pts) + Round 2 (40 Pts) + Round 3 (40 Pts)
                 </span>
               </div>
-              <div className="font-mono font-bold text-sm text-[#F04820] px-3 py-1 rounded-lg bg-[#0B0C10]/80 border border-[#C82038]/40">
+              <div className="font-mono font-bold text-sm text-[#D4FF00] px-3 py-1 rounded-lg bg-[#0B0C10]/80 border border-[#D4FF00]/40">
                 TOTAL: 100 POINTS
               </div>
             </div>
@@ -404,7 +404,7 @@ export default function MonopolySection() {
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[#F04820] font-bold">
+                      <span className="font-mono text-[10px] text-[#D4FF00] font-bold">
                         {rubric.phase}
                       </span>
                     </div>
@@ -412,7 +412,7 @@ export default function MonopolySection() {
                     <p className="text-[11px] text-[#94A3B8]">{rubric.description}</p>
                   </div>
 
-                  <div className="font-mono font-black text-xl text-[#F04820] shrink-0 self-end sm:self-center">
+                  <div className="font-mono font-black text-xl text-[#D4FF00] shrink-0 self-end sm:self-center">
                     {rubric.points} <span className="text-xs text-[#94A3B8] font-normal">pts</span>
                   </div>
                 </div>
@@ -421,8 +421,8 @@ export default function MonopolySection() {
 
             {/* Awards Callout */}
             <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#F04820]">
-                <Award className="w-4 h-4 text-[#F04820]" />
+              <div className="flex items-center gap-2 font-mono text-xs text-[#D4FF00]">
+                <Award className="w-4 h-4 text-[#D4FF00]" />
                 <span>Honors: Overall Winner & Runners-up, Best Chaos Wheel Adaptation, Best Collaborators, Most Creative Commercial Skit</span>
               </div>
 

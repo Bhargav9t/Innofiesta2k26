@@ -43,12 +43,12 @@ export default function FinalWordSection() {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#F04820] font-mono text-xs uppercase tracking-widest mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#D4FF00] font-mono text-xs uppercase tracking-widest mb-3 border border-[#D4FF00]/30">
+            <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
             <span>Act III // F04 / G04 Solo Parlor</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F8FAFC] leading-tight">
-            The Final <span className="bg-gradient-to-r from-[#C82038] via-[#9F1239] to-[#881337] bg-clip-text text-transparent">Word</span>
+            The Final <span className="text-[#D4FF00]">Word</span>
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-xl font-sans">
             Speak. Challenge. Create. A rising individual rhetorical arc from prepared speeches, to solo debate cross-examinations, to improvised crisis narratives.
@@ -63,8 +63,8 @@ export default function FinalWordSection() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-3"
         >
-          <div className="clay-card !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               Individual Track
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -72,8 +72,8 @@ export default function FinalWordSection() {
             </div>
           </div>
 
-          <div className="clay-card-teal !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               Non-Elimination
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -101,14 +101,14 @@ export default function FinalWordSection() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                  : 'text-[#94A3B8] hover:text-[#FFFFFF]'
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="finalword-active-tab"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#C82038] to-[#9F1239] -z-10 shadow-[0_2px_12px_rgba(200,32,56,0.3)]"
+                  className="absolute inset-0 rounded-xl bg-[#D4FF00] -z-10 shadow-[0_2px_12px_rgba(212,255,0,0.35)]"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                 />
               )}
@@ -150,10 +150,10 @@ export default function FinalWordSection() {
                     <div>
                       {/* Round Header Badge */}
                       <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
-                        <span className="font-mono text-xs font-bold text-[#F04820] uppercase tracking-wider">
+                        <span className="font-mono text-xs font-bold text-[#D4FF00] uppercase tracking-wider">
                           Round 0{rnd.roundNumber} //
                         </span>
-                        <span className="font-mono text-xs font-bold text-[#F04820] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#C82038]/40">
+                        <span className="font-mono text-xs font-bold text-[#D4FF00] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#D4FF00]/40">
                           {rnd.points} PTS
                         </span>
                       </div>
@@ -171,8 +171,8 @@ export default function FinalWordSection() {
 
                       {/* Strict No-Aid Alert Callout for Round 3 */}
                       {isRound3 && (
-                        <div className="p-3 rounded-lg bg-[#0B0C10]/80 border-l-2 border-[#F04820] text-[11px] text-[#F04820] flex items-start gap-2 mb-3">
-                          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#F04820]" />
+                        <div className="p-3 rounded-lg bg-[#0B0C10]/80 border-l-2 border-[#D4FF00] text-[11px] text-[#D4FF00] flex items-start gap-2 mb-3">
+                          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#D4FF00]" />
                           <span>
                             <strong>Strict Arena Rule:</strong> Strictly no PowerPoint, written notes, or internet access.
                           </span>
@@ -183,12 +183,12 @@ export default function FinalWordSection() {
                     {/* Criteria Checklist */}
                     {criteriaList.length > 0 && (
                       <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#C82038] block mb-1">
+                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#D4FF00] block mb-1">
                           Scoring Focus:
                         </span>
                         {criteriaList.map((crit, cIdx) => (
                           <div key={cIdx} className="text-[11px] text-[#F8FAFC]/85 flex items-center gap-1.5">
-                            <span className="text-[#C82038]">▸</span> {crit}
+                            <span className="text-[#D4FF00]">▸</span> {crit}
                           </div>
                         ))}
                       </div>
@@ -212,7 +212,7 @@ export default function FinalWordSection() {
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
               <div>
-                <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] mb-1">
+                <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] mb-1 font-bold">
                   Cross-Examination Motion Deck
                 </div>
                 <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
@@ -226,8 +226,8 @@ export default function FinalWordSection() {
                   onClick={() => setMotionStance('FOR')}
                   className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
                     motionStance === 'FOR'
-                      ? 'bg-[#0A9574] text-[#FFF1F2] shadow-[2px_2px_0px_#0B0C10]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'bg-[#D4FF00] text-[#0B0C10] shadow-[2px_2px_0px_#0B0C10]'
+                      : 'text-[#94A3B8] hover:text-[#FFFFFF]'
                   }`}
                 >
                   Speaking FOR (Affirmative)
@@ -236,8 +236,8 @@ export default function FinalWordSection() {
                   onClick={() => setMotionStance('AGAINST')}
                   className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
                     motionStance === 'AGAINST'
-                      ? 'bg-[#C82038] text-[#FFF1F2] shadow-[2px_2px_0px_#0B0C10]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'bg-white text-[#0B0C10] shadow-[2px_2px_0px_#0B0C10]'
+                      : 'text-[#94A3B8] hover:text-[#FFFFFF]'
                   }`}
                 >
                   Speaking AGAINST (Opposition)
@@ -253,8 +253,8 @@ export default function FinalWordSection() {
                   onClick={() => setSelectedMotionIdx(idx)}
                   className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                     selectedMotionIdx === idx
-                      ? 'bg-gradient-to-r from-[#C82038] to-[#9F1239] text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                      : 'bg-[#0B0C10]/70 text-[#94A3B8] hover:text-[#F8FAFC] border border-white/5'
+                      ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                      : 'bg-[#0B0C10]/70 text-[#94A3B8] hover:text-[#FFFFFF] border border-white/5'
                   }`}
                 >
                   Motion 0{idx + 1}
@@ -265,9 +265,9 @@ export default function FinalWordSection() {
             {/* Selected Motion Card */}
             <div className="p-5 rounded-xl bg-[#0B0C10]/70 border border-white/10 space-y-4">
               <div className="flex items-start gap-3">
-                <Flame className="w-5 h-5 text-[#F04820] shrink-0 mt-0.5" />
+                <Flame className="w-5 h-5 text-[#D4FF00] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-mono text-xs text-[#F04820] uppercase tracking-wider block mb-1">
+                  <span className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider block mb-1">
                     Official House Motion 0{selectedMotionIdx + 1} //
                   </span>
                   <h4 className="font-serif font-black text-lg sm:text-xl text-[#F8FAFC] leading-snug">
@@ -276,7 +276,7 @@ export default function FinalWordSection() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-lg bg-[#14131B]/80 border-l-4 border-[#C82038] text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+              <div className="p-4 rounded-lg bg-[#14131B]/80 border-l-4 border-[#D4FF00] text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
                 <strong className="text-[#F8FAFC] font-mono text-xs uppercase block mb-1">
                   {motionStance === 'FOR' ? 'Affirmative Stance Key Thrust:' : 'Opposition Stance Counter-Challenge:'}
                 </strong>
@@ -299,7 +299,7 @@ export default function FinalWordSection() {
             className="clay-card !p-6 sm:!p-8"
           >
             <div className="flex items-center gap-2 mb-6">
-              <Award className="w-5 h-5 text-[#F04820]" />
+              <Award className="w-5 h-5 text-[#D4FF00]" />
               <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
                 Distinguished Rhetorical Citations
               </h3>
@@ -311,7 +311,7 @@ export default function FinalWordSection() {
                   key={aIdx}
                   className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-2"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#9F1239]/20 border border-[#9F1239]/40 flex items-center justify-center text-[#F04820]">
+                  <div className="w-8 h-8 rounded-lg bg-[#D4FF00]/15 border border-[#D4FF00]/40 flex items-center justify-center text-[#D4FF00]">
                     <Award className="w-4 h-4" />
                   </div>
                   <h4 className="font-serif font-black text-base text-[#F8FAFC]">
@@ -325,7 +325,7 @@ export default function FinalWordSection() {
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="font-mono text-xs text-[#C82038]">
+              <div className="font-mono text-xs text-[#D4FF00]">
                 Solo track • No prior debate credentials required • Open to all college years
               </div>
               <a

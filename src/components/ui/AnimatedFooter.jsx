@@ -218,9 +218,9 @@ export default function AnimatedFooter({
   const leftCanvasRef = useRef(null);
   const rightCanvasRef = useRef(null);
 
-  const charColor = '#C2410C';
-  const hoverColor = '#EA580C';
-  const hoverCharColor = '#0D0E11';
+  const charColor = '#94A3B8';
+  const hoverColor = '#D4FF00';
+  const hoverCharColor = '#0B0C10';
 
   // Live tunable values for animation loop
   const liveRef = useRef({ charColor, hoverColor, hoverCharColor, parallaxStrength, hoverRadius });
@@ -458,7 +458,7 @@ export default function AnimatedFooter({
       </div>
 
       {/* ── Ambient Radial Glow ────────────────────────────────────── */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-[#C82038]/20 via-[#F04820]/10 to-transparent blur-3xl -z-10" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-white/10 via-[#D4FF00]/15 to-transparent blur-3xl -z-10" />
 
       {/* ── Structured Footer Content ──────────────────────────────── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
@@ -472,21 +472,21 @@ export default function AnimatedFooter({
         >
           {/* Brand & Mission */}
           <div className="md:col-span-2 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/90 border border-[#C82038]/40 text-[#F04820] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0B0C10]">
-              <span className="w-2 h-2 rounded-full bg-[#F04820] lamp-filament-flicker" />
-              <span>Where Ideas Get <strong className="text-[#0A9574]">Real</strong>.</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/90 border border-[#D4FF00]/40 text-[#D4FF00] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0B0C10]">
+              <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
+              <span>Where Ideas Get <strong className="text-white">Real</strong>.</span>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#14131B] border border-[#C82038]/50 p-1 flex items-center justify-center shadow-[2px_2px_0px_#0B0C10]">
+              <div className="w-10 h-10 rounded-xl bg-[#14131B] border border-[#D4FF00]/50 p-1 flex items-center justify-center shadow-[2px_2px_0px_#0B0C10]">
                 <img
                   src="/images/bulb-icon.png"
                   alt="Innofiesta Bulb Logo"
-                  className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(240,72,32,0.85)]"
+                  className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(212,255,0,0.85)]"
                 />
               </div>
               <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F8FAFC] tracking-tight">
-                INNO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">FIESTA</span> <span className="text-[#F04820]">'26</span>
+                INNO<span className="text-[#D4FF00]">FIESTA</span> <span className="text-white">'26</span>
               </h3>
             </div>
 
@@ -501,40 +501,40 @@ export default function AnimatedFooter({
                 href={festMeta.organizer.parentChapterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14131B]/85 border border-[#C82038]/40 hover:border-[#F04820] text-[#F8FAFC] font-mono text-xs shadow-[3px_3px_0px_#0B0C10] transition-all group backdrop-blur-md"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14131B]/85 border border-[#D4FF00]/40 hover:border-[#D4FF00] text-[#F8FAFC] font-mono text-xs shadow-[3px_3px_0px_#0B0C10] transition-all group backdrop-blur-md"
               >
-                <ShieldCheck className="w-4 h-4 text-[#0A9574]" />
+                <ShieldCheck className="w-4 h-4 text-[#D4FF00]" />
                 <span>Visit Official IUCEE HITAM Chapter</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#F04820] group-hover:translate-x-0.5 transition-transform" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#D4FF00] group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#F04820] flex items-center gap-1.5">
-              <Trophy className="w-3.5 h-3.5 text-[#F04820]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4FF00] flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-[#D4FF00]" />
               <span>Flagship Tracks</span>
             </h4>
             <ul className="space-y-2 text-[#94A3B8]">
               <li>
-                <a href="#rolex" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#F04820]">▸</span> Rolex (AB Ground)
+                <a href="#rolex" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#D4FF00]">▸</span> Rolex (AB Ground)
                 </a>
               </li>
               <li>
-                <a href="#final-word" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#C82038]">▸</span> The Final Word (F04/G04)
+                <a href="#final-word" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
+                  <span className="text-white">▸</span> The Final Word (F04/G04)
                 </a>
               </li>
               <li>
-                <a href="#simcrash" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#0A9574]">▸</span> SIM-CRASH (F09)
+                <a href="#simcrash" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#D4FF00]">▸</span> SIM-CRASH (F09)
                 </a>
               </li>
               <li>
-                <a href="#schedule" className="hover:text-[#F04820] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#F04820]">▸</span> Master Timeline
+                <a href="#schedule" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
+                  <span className="text-[#D4FF00]">▸</span> Master Timeline
                 </a>
               </li>
             </ul>
@@ -542,8 +542,8 @@ export default function AnimatedFooter({
 
           {/* Venue & Coordinates */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#F04820] flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#F04820]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4FF00] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#D4FF00]" />
               <span>Campus Venue</span>
             </h4>
             <div className="text-[#94A3B8] leading-relaxed">
@@ -551,11 +551,11 @@ export default function AnimatedFooter({
               <br />
               {festMeta.venue.location}
             </div>
-            <div className="text-[11px] text-[#0A9574] font-semibold pt-1">
+            <div className="text-[11px] text-[#D4FF00] font-semibold pt-1">
               ● India's First Green Campus (LEED & IGBC Gold)
             </div>
             <div className="flex items-center gap-2 pt-2 text-[#94A3B8]">
-              <Mail className="w-3.5 h-3.5 text-[#F04820]" />
+              <Mail className="w-3.5 h-3.5 text-[#D4FF00]" />
               <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F8FAFC]">
                 {festMeta.organizer.email}
               </a>
@@ -573,12 +573,12 @@ export default function AnimatedFooter({
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#0A9574]/40 text-[#0A9574] font-mono text-[10px] uppercase tracking-widest mb-2 shadow-[2px_2px_0px_#0B0C10]">
-                <Phone className="w-3 h-3 text-[#0A9574]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#D4FF00]/40 text-[#D4FF00] font-mono text-[10px] uppercase tracking-widest mb-2 shadow-[2px_2px_0px_#0B0C10]">
+                <Phone className="w-3 h-3 text-[#D4FF00]" />
                 <span>Chapter Secretariat // IUCEE-EWB HITAM</span>
               </div>
               <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F8FAFC]">
-                Contact <span className="bg-gradient-to-r from-[#F04820] to-[#C82038] bg-clip-text text-transparent">Us</span>
+                Contact <span className="text-[#D4FF00]">Us</span>
               </h3>
             </div>
             <p className="font-mono text-xs text-[#94A3B8] max-w-sm sm:text-right">
@@ -594,13 +594,13 @@ export default function AnimatedFooter({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="clay-card !p-5 border border-white/10 flex flex-col justify-between group hover:border-[#0A9574]/60 transition-colors"
+                className="clay-card !p-5 border border-white/10 flex flex-col justify-between group hover:border-[#D4FF00]/60 transition-colors"
               >
                 <div>
-                  <span className="font-mono text-[10px] text-[#0A9574] font-bold uppercase tracking-wider block mb-1.5">
+                  <span className="font-mono text-[10px] text-[#D4FF00] font-bold uppercase tracking-wider block mb-1.5">
                     {contact.role}
                   </span>
-                  <h4 className="font-serif font-bold text-base text-[#F8FAFC] leading-snug group-hover:text-[#F04820] transition-colors">
+                  <h4 className="font-serif font-bold text-base text-[#F8FAFC] leading-snug group-hover:text-[#D4FF00] transition-colors">
                     {contact.name}
                   </h4>
                 </div>
@@ -610,7 +610,7 @@ export default function AnimatedFooter({
                     href={`tel:${contact.tel}`}
                     className="flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#0A9574] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
                     <span>{contact.phone}</span>
                   </a>
 
@@ -619,9 +619,9 @@ export default function AnimatedFooter({
                       href={contact.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#0A9574] transition-colors"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#D4FF00] transition-colors"
                     >
-                      <LinkedinIcon className="w-3.5 h-3.5 text-[#0A9574] shrink-0" />
+                      <LinkedinIcon className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
                       <span>LinkedIn Profile</span>
                     </a>
                   ) : (
@@ -658,9 +658,9 @@ export default function AnimatedFooter({
               idle="wave"
               idleSpeed={1.2}
               clickRipple={true}
-              textColor="#F8FAFC"
-              pressureColor="#F04820"
-              strokeColor="#C82038"
+              textColor="#FFFFFF"
+              pressureColor="#D4FF00"
+              strokeColor="#D4FF00"
               strokeWidth={2}
               minFontSize={32}
             />
@@ -679,9 +679,9 @@ export default function AnimatedFooter({
             © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[#F04820]">Official Innofiesta Palette</span>
+            <span className="text-[#D4FF00]">White & Acid Lime Palette</span>
             <span>•</span>
-            <span className="text-[#0A9574]">Where Ideas Get Real</span>
+            <span className="text-white">Where Ideas Get Real</span>
           </div>
         </motion.div>
       </div>

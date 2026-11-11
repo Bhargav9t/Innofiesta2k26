@@ -286,23 +286,23 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 <stop offset="100%" stopColor="#374151" />
               </linearGradient>
 
-              {/* Socket Knurled Collar Brass Accent */}
+              {/* Socket Knurled Collar Accent */}
               <linearGradient id="brassCollarGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#9F1239" />
-                <stop offset="50%" stopColor="#F04820" />
-                <stop offset="100%" stopColor="#C82038" />
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="50%" stopColor="#D4FF00" />
+                <stop offset="100%" stopColor="#FFFFFF" />
               </linearGradient>
 
               {/* Interior Reflector Mirror Gradient */}
               <linearGradient id="interiorReflectorGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor={isLit ? '#F04820' : '#334155'}
-                  stopOpacity="0.85"
+                  stopColor={isLit ? '#FFFFFF' : '#334155'}
+                  stopOpacity="0.9"
                 />
                 <stop
                   offset="100%"
-                  stopColor={isLit ? '#C82038' : '#1E293B'}
+                  stopColor={isLit ? '#D4FF00' : '#1E293B'}
                   stopOpacity="0.4"
                 />
               </linearGradient>
@@ -372,8 +372,8 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 cy="158"
                 rx="36"
                 ry="30"
-                fill={isLit ? 'rgba(240, 72, 32, 0.22)' : 'rgba(255, 255, 255, 0.05)'}
-                stroke={isLit ? 'rgba(240, 72, 32, 0.9)' : 'rgba(148, 163, 184, 0.35)'}
+                fill={isLit ? 'rgba(212, 255, 0, 0.15)' : 'rgba(255, 255, 255, 0.05)'}
+                stroke={isLit ? 'rgba(212, 255, 0, 0.95)' : 'rgba(148, 163, 184, 0.35)'}
                 strokeWidth="2"
                 className="transition-all duration-300"
               />
@@ -382,7 +382,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               <path
                 ref={filamentRef}
                 d="M 256 150 Q 263 170 270 150 Q 277 170 284 150"
-                stroke={isLit ? '#F04820' : '#B45309'}
+                stroke={isLit ? '#D4FF00' : '#475569'}
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 fill="none"
@@ -394,14 +394,14 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               <line x1="256" y1="142" x2="256" y2="150" stroke="#64748B" strokeWidth="1.5" />
               <line x1="284" y1="142" x2="284" y2="150" stroke="#64748B" strokeWidth="1.5" />
 
-              {/* Blazing Center Hotspot when Lit */}
+              {/* Blazing Center Hotspot when Lit (Crisp White + Acid Lime Glow) */}
               {isLit && (
                 <circle
                   cx="270"
                   cy="156"
                   r="8"
-                  fill="#F04820"
-                  filter="drop-shadow(0 0 20px #F04820)"
+                  fill="#FFFFFF"
+                  filter="drop-shadow(0 0 20px #D4FF00)"
                 />
               )}
             </g>
@@ -416,7 +416,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 opacity: Math.max(0.3, dragProgress),
               }}
             >
-              <div className="w-48 h-32 -mt-8 rounded-full bg-gradient-to-b from-[#F04820]/40 via-[#C82038]/20 to-transparent blur-2xl" />
+              <div className="w-48 h-32 -mt-8 rounded-full bg-gradient-to-b from-white/40 via-[#D4FF00]/25 to-transparent blur-2xl" />
             </div>
           )}
 
@@ -464,15 +464,15 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               {/* Eyelet Connector Ring */}
               <div className="w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] bg-[#1E293B]" />
 
-              {/* Heavy Turned Brass / Charcoal Metal Weighted Cylinder */}
-              <div className="w-4.5 h-10 bg-gradient-to-r from-[#1E222D] via-[#42485C] to-[#1E222D] border border-[#64748B]/60 rounded-sm shadow-[0_4px_8px_rgba(0,0,0,0.85)] flex flex-col justify-around py-1.5 my-0.5 group-hover:border-[#F04820] transition-colors">
+              {/* Heavy Turned Metal Weighted Cylinder */}
+              <div className="w-4.5 h-10 bg-gradient-to-r from-[#1E222D] via-[#42485C] to-[#1E222D] border border-[#64748B]/60 rounded-sm shadow-[0_4px_8px_rgba(0,0,0,0.85)] flex flex-col justify-around py-1.5 my-0.5 group-hover:border-[#D4FF00] transition-colors">
                 <div className="w-full h-[1px] bg-[#94A3B8]/40" />
                 <div className="w-full h-[1px] bg-[#94A3B8]/40" />
                 <div className="w-full h-[1px] bg-[#94A3B8]/40" />
               </div>
 
               {/* Bottom Polished Chrome Weighted Bead */}
-              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#334155] via-[#E2E8F0] to-[#FFFFFF] shadow-[0_5px_10px_rgba(0,0,0,0.8)] group-hover:shadow-[0_0_16px_rgba(240,72,32,0.9)] transition-all" />
+              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#334155] via-[#E2E8F0] to-[#FFFFFF] shadow-[0_5px_10px_rgba(0,0,0,0.8)] group-hover:shadow-[0_0_16px_rgba(212,255,0,0.9)] transition-all" />
 
               {/* Floating Tactile Helper Prompter */}
               <div
@@ -483,7 +483,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 }`}
               >
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full clay-pill text-[#F8FAFC]">
-                  <span className="w-2 h-2 rounded-full bg-[#F04820] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse" />
                   <span className="font-mono text-xs uppercase tracking-wider text-[#F8FAFC] font-semibold">
                     {dragProgress > 0.35 ? 'RELEASE TO ENTER!' : 'DRAG STRING ↓'}
                   </span>
@@ -500,19 +500,19 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
         >
           {/* College & Fest Badging */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clay-pill">
-            <span className="w-2 h-2 rounded-full bg-[#F04820] animate-ping" />
-            <span className="font-mono text-[11px] sm:text-xs text-[#0A9574] tracking-widest uppercase font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-ping" />
+            <span className="font-mono text-[11px] sm:text-xs text-[#D4FF00] tracking-widest uppercase font-semibold">
               HITAM • IUCEE-EWB
             </span>
           </div>
 
-          {/* Title Wordmark */}
-          <h1 className="font-serif font-black text-4xl sm:text-6xl text-[#F8FAFC] tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]">
-            INNO<span className="bg-gradient-to-r from-[#F04820] via-[#C82038] to-[#9F1239] bg-clip-text text-transparent">FIESTA</span> <span className="text-[#0A9574]">2026</span>
+          {/* Title Wordmark (White Primary & Acid Lime Secondary) */}
+          <h1 className="font-serif font-black text-4xl sm:text-6xl text-[#FFFFFF] tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]">
+            INNO<span className="text-[#D4FF00]">FIESTA</span> <span className="text-[#FFFFFF]">2026</span>
           </h1>
 
           <p className="font-mono text-xs sm:text-sm text-[#94A3B8] tracking-widest uppercase">
-            Where Ideas Get Real.
+            Where Ideas Get <span className="text-[#D4FF00] font-bold">Real</span>.
           </p>
         </div>
       </div>

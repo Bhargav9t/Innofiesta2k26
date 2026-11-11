@@ -21,10 +21,10 @@ export default function SimCrashSection() {
   const activeSystem = simCrashData.problemStatements[selectedSystemIdx];
 
   const crashScenarios = [
-    { name: 'Simultaneous Hazards', icon: <Zap className="w-4 h-4 text-[#EF4444]" />, desc: 'Multiple concurrent failure states triggered across physical zones.' },
-    { name: 'Sensor Telemetry Failure', icon: <Radio className="w-4 h-4 text-[#EA580C]" />, desc: 'Sensors dropping offline, open-circuit faults, or stuck high/low.' },
-    { name: 'Sudden Power Grid Glitch', icon: <Activity className="w-4 h-4 text-[#D97706]" />, desc: 'Instantaneous drop to battery backup while actuators are under mechanical load.' },
-    { name: 'Abnormal / Conflicting Inputs', icon: <Sliders className="w-4 h-4 text-[#48A842]" />, desc: 'Conflicting sensor readings (e.g. high thermal spike vs clean optical sensor).' },
+    { name: 'Simultaneous Hazards', icon: <Zap className="w-4 h-4 text-[#D4FF00]" />, desc: 'Multiple concurrent failure states triggered across physical zones.' },
+    { name: 'Sensor Telemetry Failure', icon: <Radio className="w-4 h-4 text-[#D4FF00]" />, desc: 'Sensors dropping offline, open-circuit faults, or stuck high/low.' },
+    { name: 'Sudden Power Grid Glitch', icon: <Activity className="w-4 h-4 text-[#D4FF00]" />, desc: 'Instantaneous drop to battery backup while actuators are under mechanical load.' },
+    { name: 'Abnormal / Conflicting Inputs', icon: <Sliders className="w-4 h-4 text-[#D4FF00]" />, desc: 'Conflicting sensor readings (e.g. high thermal spike vs clean optical sensor).' },
   ];
 
   const tabs = [
@@ -45,12 +45,12 @@ export default function SimCrashSection() {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#0A9574] font-mono text-xs uppercase tracking-widest mb-3">
-            <Terminal className="w-3.5 h-3.5 text-[#0A9574]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#D4FF00] font-mono text-xs uppercase tracking-widest mb-3 border border-[#D4FF00]/30">
+            <Terminal className="w-3.5 h-3.5 text-[#D4FF00]" />
             <span>Act IV // F09 Subterranean Engineering Bunker</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F8FAFC] leading-tight">
-            SIM-CRASH <span className="text-[#0A9574]">Safety Control</span>
+            SIM-CRASH <span className="text-[#D4FF00]">Safety Control</span>
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-xl font-sans">
             Design. Simulate. Survive. Code state-machine logic for mission-critical safety automation across Mech, EEE, ECE & CSE, and survive real-time disaster crash injections.
@@ -65,8 +65,8 @@ export default function SimCrashSection() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-3"
         >
-          <div className="clay-card-teal !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#0A9574] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               100% Simulation
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -74,8 +74,8 @@ export default function SimCrashSection() {
             </div>
           </div>
 
-          <div className="clay-card !py-2.5 !px-4">
-            <div className="font-mono text-[9px] text-[#F04820] uppercase tracking-wider font-bold">
+          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
+            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
               Team Size
             </div>
             <div className="font-mono text-xs text-[#F8FAFC]">
@@ -103,14 +103,14 @@ export default function SimCrashSection() {
               onClick={() => setActiveTab(tab.id)}
               className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
                 isActive
-                  ? 'text-[#FFF1F2] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                  : 'text-[#94A3B8] hover:text-[#FFFFFF]'
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="simcrash-active-tab"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#0A9574] to-[#0D9488] -z-10 shadow-[0_2px_12px_rgba(10,149,116,0.35)]"
+                  className="absolute inset-0 rounded-xl bg-[#D4FF00] -z-10 shadow-[0_2px_12px_rgba(212,255,0,0.35)]"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                 />
               )}
@@ -145,8 +145,8 @@ export default function SimCrashSection() {
                     onClick={() => setSelectedSystemIdx(sIdx)}
                     className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0A9574] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                        : 'bg-[#0E1714]/80 text-[#94A3B8] hover:text-[#F8FAFC] border border-[#0A9574]/20'
+                        ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
+                        : 'bg-[#141A10]/80 text-[#94A3B8] hover:text-[#FFFFFF] border border-[#D4FF00]/20'
                     }`}
                   >
                     Sys 0{sIdx + 1}: {sys.title?.split(' ')[0] || `Sys ${sIdx + 1}`}
@@ -157,17 +157,17 @@ export default function SimCrashSection() {
 
             {/* Selected System Blueprint Card */}
             {activeSystem && (
-              <div className="clay-card-teal !p-6 sm:!p-8">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#0A9574]/20 pb-4 mb-4">
+              <div className="clay-card !p-6 sm:!p-8 border border-[#D4FF00]/25">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
                   <div>
-                    <span className="font-mono text-xs text-[#0A9574] uppercase tracking-wider block mb-1">
+                    <span className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider block mb-1 font-bold">
                       Mission Blueprint 0{selectedSystemIdx + 1} // {activeSystem.domain}
                     </span>
                     <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
                       {activeSystem.title}
                     </h3>
                   </div>
-                  <span className="font-mono text-xs text-[#F04820] px-3 py-1 rounded bg-[#0B0C10]/80 border border-[#F04820]/30 w-fit">
+                  <span className="font-mono text-xs text-[#D4FF00] px-3 py-1 rounded bg-[#0B0C10]/80 border border-[#D4FF00]/30 w-fit">
                     Simulation Platform: Wokwi / Tinkercad
                   </span>
                 </div>
@@ -178,15 +178,15 @@ export default function SimCrashSection() {
 
                 {/* State Machine Transition Flow */}
                 {activeSystem.stateMachineStates && activeSystem.stateMachineStates.length > 0 && (
-                  <div className="p-4 rounded-xl bg-[#0B0C10]/80 border border-[#0A9574]/25 mb-6">
-                    <div className="font-mono text-xs text-[#0A9574] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <Activity className="w-3.5 h-3.5 text-[#0A9574]" />
+                  <div className="p-4 rounded-xl bg-[#0B0C10]/80 border border-[#D4FF00]/25 mb-6">
+                    <div className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider mb-2 flex items-center gap-1.5 font-bold">
+                      <Activity className="w-3.5 h-3.5 text-[#D4FF00]" />
                       <span>State Machine Transition Sequence:</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                       {activeSystem.stateMachineStates.map((st, i) => (
                         <React.Fragment key={st}>
-                          <span className="px-2.5 py-1 rounded-md bg-[#122019] border border-[#0A9574]/40 text-[#0A9574] font-bold">
+                          <span className="px-2.5 py-1 rounded-md bg-[#16200F] border border-[#D4FF00]/40 text-[#D4FF00] font-bold">
                             {st}
                           </span>
                           {i < activeSystem.stateMachineStates.length - 1 && (
@@ -202,7 +202,7 @@ export default function SimCrashSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {activeSystem.sensors && activeSystem.sensors.length > 0 && (
                     <div className="p-3.5 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-1.5">
-                      <strong className="font-mono text-xs uppercase text-[#0A9574] block">
+                      <strong className="font-mono text-xs uppercase text-[#D4FF00] block">
                         Required Sensor Inputs:
                       </strong>
                       <div className="flex flex-wrap gap-1.5">
@@ -217,7 +217,7 @@ export default function SimCrashSection() {
 
                   {activeSystem.actuators && activeSystem.actuators.length > 0 && (
                     <div className="p-3.5 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-1.5">
-                      <strong className="font-mono text-xs uppercase text-[#F04820] block">
+                      <strong className="font-mono text-xs uppercase text-[#D4FF00] block">
                         Target Actuators & Indicators:
                       </strong>
                       <div className="flex flex-wrap gap-1.5">
@@ -254,14 +254,14 @@ export default function SimCrashSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.55, delay: rIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="clay-card-teal !p-5 flex flex-col justify-between"
+                  className="clay-card !p-5 flex flex-col justify-between border border-[#D4FF00]/20"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
-                      <span className="font-mono text-xs font-bold text-[#0A9574] uppercase tracking-wider">
+                      <span className="font-mono text-xs font-bold text-[#D4FF00] uppercase tracking-wider">
                         Round 0{rnd.roundNumber} //
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#F04820] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#F04820]/30">
+                      <span className="font-mono text-xs font-bold text-[#D4FF00] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#D4FF00]/30">
                         {rnd.points} PTS
                       </span>
                     </div>
@@ -279,7 +279,7 @@ export default function SimCrashSection() {
                   </div>
 
                   <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#0A9574] block mb-1">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#D4FF00] block mb-1">
                       Milestone Focus:
                     </span>
                     <div className="font-mono text-xs text-[#F8FAFC]">
@@ -298,8 +298,8 @@ export default function SimCrashSection() {
               transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="clay-card !p-5"
             >
-              <div className="font-mono text-xs uppercase tracking-widest text-[#F04820] font-bold mb-3 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#F04820]" />
+              <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] font-bold mb-3 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-[#D4FF00]" />
                 <span>Round 03 Judge-Injected Crash Scenarios</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -334,10 +334,10 @@ export default function SimCrashSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3 }}
-            className="clay-card-teal !p-6 sm:!p-8"
+            className="clay-card !p-6 sm:!p-8 border border-[#D4FF00]/25"
           >
             <div className="flex items-center gap-2 mb-6">
-              <Award className="w-5 h-5 text-[#0A9574]" />
+              <Award className="w-5 h-5 text-[#D4FF00]" />
               <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
                 SIM-CRASH Hackathon Guidelines
               </h3>
@@ -345,7 +345,7 @@ export default function SimCrashSection() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               <div className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-2">
-                <div className="font-mono text-xs uppercase text-[#0A9574] font-bold">
+                <div className="font-mono text-xs uppercase text-[#D4FF00] font-bold">
                   01 // Simulation Environments
                 </div>
                 <p className="text-xs text-[#94A3B8] leading-relaxed">
@@ -354,7 +354,7 @@ export default function SimCrashSection() {
               </div>
 
               <div className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-2">
-                <div className="font-mono text-xs uppercase text-[#F04820] font-bold">
+                <div className="font-mono text-xs uppercase text-[#D4FF00] font-bold">
                   02 // Judge Crash Injection
                 </div>
                 <p className="text-xs text-[#94A3B8] leading-relaxed">
@@ -363,7 +363,7 @@ export default function SimCrashSection() {
               </div>
 
               <div className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-2">
-                <div className="font-mono text-xs uppercase text-[#0A9574] font-bold">
+                <div className="font-mono text-xs uppercase text-[#D4FF00] font-bold">
                   03 // Team Structure
                 </div>
                 <p className="text-xs text-[#94A3B8] leading-relaxed">
@@ -373,7 +373,7 @@ export default function SimCrashSection() {
             </div>
 
             <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="font-mono text-xs text-[#0A9574]">
+              <div className="font-mono text-xs text-[#D4FF00]">
                 100% Non-Elimination • Full mentoring and cloud compute sandbox access included
               </div>
               <a

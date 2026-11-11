@@ -21,8 +21,8 @@ export default function CollegeUpiQr({
   return (
     <div className="clay-card !p-5 sm:!p-6 w-full flex flex-col items-center text-center">
       {/* College & Fest Header Banner */}
-      <div className="flex items-center gap-2 mb-2 font-mono text-[11px] text-[#0A9574] uppercase tracking-wider font-semibold">
-        <ShieldCheck className="w-4 h-4 text-[#0A9574]" />
+      <div className="flex items-center gap-2 mb-2 font-mono text-[11px] text-[#D4FF00] uppercase tracking-wider font-semibold">
+        <ShieldCheck className="w-4 h-4 text-[#D4FF00]" />
         <span>Official College UPI Payment Portal</span>
       </div>
 
@@ -38,7 +38,7 @@ export default function CollegeUpiQr({
         <span className="font-mono text-xs uppercase tracking-widest text-[#94A3B8]">
           Exact Payable Amount:
         </span>
-        <span className="font-mono font-black text-2xl sm:text-3xl text-[#F04820]">
+        <span className="font-mono font-black text-2xl sm:text-3xl text-[#D4FF00]">
           ₹{amount}
         </span>
       </div>
@@ -56,24 +56,24 @@ export default function CollegeUpiQr({
           {/* Top Left */}
           <rect x="15" y="15" width="45" height="45" rx="6" fill="#0B0C10" />
           <rect x="23" y="23" width="29" height="29" rx="3" fill="#FFFFFF" />
-          <rect x="29" y="29" width="17" height="17" rx="2" fill="#F04820" />
+          <rect x="29" y="29" width="17" height="17" rx="2" fill="#D4FF00" />
 
           {/* Top Right */}
           <rect x="140" y="15" width="45" height="45" rx="6" fill="#0B0C10" />
           <rect x="148" y="23" width="29" height="29" rx="3" fill="#FFFFFF" />
-          <rect x="154" y="29" width="17" height="17" rx="2" fill="#F04820" />
+          <rect x="154" y="29" width="17" height="17" rx="2" fill="#D4FF00" />
 
           {/* Bottom Left */}
           <rect x="15" y="140" width="45" height="45" rx="6" fill="#0B0C10" />
           <rect x="23" y="148" width="29" height="29" rx="3" fill="#FFFFFF" />
-          <rect x="29" y="154" width="17" height="17" rx="2" fill="#F04820" />
+          <rect x="29" y="154" width="17" height="17" rx="2" fill="#D4FF00" />
 
           {/* Timing Tracks & Alignment Pattern */}
           <line x1="68" y1="37" x2="132" y2="37" stroke="#0B0C10" strokeWidth="4" strokeDasharray="6,6" />
           <line x1="37" y1="68" x2="37" y2="132" stroke="#0B0C10" strokeWidth="4" strokeDasharray="6,6" />
           <rect x="142" y="142" width="24" height="24" rx="3" fill="#0B0C10" />
           <rect x="148" y="148" width="12" height="12" rx="1.5" fill="#FFFFFF" />
-          <rect x="152" y="152" width="4" height="4" fill="#0A9574" />
+          <rect x="152" y="152" width="4" height="4" fill="#D4FF00" />
 
           {/* High Density Data Matrix Dots (Representative High-Resolution QR Pattern) */}
           <g fill="#0B0C10">
@@ -135,14 +135,14 @@ export default function CollegeUpiQr({
           {/* Center Brand Badge (HITAM Bulb & Shield) */}
           <rect x="73" y="73" width="54" height="54" rx="8" fill="#FFFFFF" stroke="#0B0C10" strokeWidth="2.5" />
           <rect x="77" y="77" width="46" height="46" rx="6" fill="#0B0C10" />
-          {/* Bulb filament glyph in orange/teal */}
-          <circle cx="100" cy="94" r="12" fill="#F04820" />
-          <path d="M96 104 L104 104 L102 110 L98 110 Z" fill="#0A9574" />
+          {/* Bulb filament glyph in acid lime & white */}
+          <circle cx="100" cy="94" r="12" fill="#D4FF00" />
+          <path d="M96 104 L104 104 L102 110 L98 110 Z" fill="#FFFFFF" />
           <circle cx="100" cy="94" r="5" fill="#FFFFFF" />
         </svg>
 
         {/* Floating Scan Label */}
-        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded bg-[#0B0C10] text-[#0A9574] border border-[#0A9574] font-mono text-[9px] uppercase tracking-wider font-bold whitespace-nowrap shadow-[2px_2px_0px_#000000]">
+        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded bg-[#0B0C10] text-[#D4FF00] border border-[#D4FF00] font-mono text-[9px] uppercase tracking-wider font-bold whitespace-nowrap shadow-[2px_2px_0px_#000000]">
           UPI ID: {upiId}
         </div>
       </div>
@@ -151,9 +151,9 @@ export default function CollegeUpiQr({
       <div className="w-full mt-4 sm:hidden">
         <a
           href={upiUri}
-          className="w-full py-3.5 px-4 rounded font-bold bg-[#F04820] text-white flex items-center justify-center gap-2 border-2 border-white shadow-[4px_4px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#000000] transition-all text-sm font-mono uppercase tracking-wider"
+          className="w-full py-3.5 px-4 rounded font-bold bg-white text-[#0B0C10] flex items-center justify-center gap-2 border-2 border-white shadow-[4px_4px_0px_#D4FF00] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#D4FF00] transition-all text-sm font-mono uppercase tracking-wider"
         >
-          <Smartphone className="w-4 h-4 text-white" />
+          <Smartphone className="w-4 h-4 text-[#0B0C10]" />
           <span>Tap to Pay ₹{amount} with UPI App</span>
         </a>
         <p className="text-[10px] font-mono text-[#94A3B8] mt-1.5">
@@ -166,16 +166,16 @@ export default function CollegeUpiQr({
         <button
           type="button"
           onClick={handleCopyUpi}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#F04820] hover:border-[#F04820]/40 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:text-[#D4FF00] hover:border-[#D4FF00]/40 transition-all cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#0A9574]" />
-              <span className="text-[#0A9574] font-bold">UPI ID Copied!</span>
+              <Check className="w-3.5 h-3.5 text-[#D4FF00]" />
+              <span className="text-[#D4FF00] font-bold">UPI ID Copied!</span>
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 text-[#F04820]" />
+              <Copy className="w-3.5 h-3.5 text-[#D4FF00]" />
               <span>Copy UPI ID: <strong>{upiId}</strong></span>
             </>
           )}

@@ -131,7 +131,7 @@ export async function saveRegistration(registrationPayload) {
 
     console.log(
       '%c[INNOFIESTA 2026] Registration Stored Locally:',
-      'color: #0A9574; font-weight: bold;',
+      'color: #D4FF00; font-weight: bold;',
       newRecord
     );
 
@@ -149,7 +149,7 @@ export async function triggerConfirmationEmail(record) {
   // Can connect to Resend API, Vercel Serverless Function, or Supabase Database Webhook
   console.log(
     `%c[EMAIL DISPATCHED] Soundstage credential sent to ${record.email} for ${record.fullName} (${record.credentialId})`,
-    'color: #F04820; font-weight: bold;'
+    'color: #D4FF00; font-weight: bold;'
   );
   return { delivered: true, recipient: record.email };
 }
