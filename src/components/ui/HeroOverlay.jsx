@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar, Layers } from 'lucide-react';
+import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
 import TechText from './TechText';
-import DitherVeil from './DitherVeil';
 
 // Target Fest Date: 18 December 2026
 const TARGET_DATE = new Date(festMeta.startDate).getTime();
@@ -16,16 +15,6 @@ export default function HeroOverlay() {
     minutes: 0,
     seconds: 0,
   });
-
-  // DitherVeil Pattern State
-  const [ditherPattern, setDitherPattern] = useState('floyd');
-  const PATTERNS = ['floyd', 'bayer', 'atkinson', 'noise'];
-  const togglePattern = () => {
-    setDitherPattern(prev => {
-      const idx = PATTERNS.indexOf(prev);
-      return PATTERNS[(idx + 1) % PATTERNS.length];
-    });
-  };
 
   useEffect(() => {
     const calculateTime = () => {
@@ -47,7 +36,7 @@ export default function HeroOverlay() {
 
   return (
     <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-36 sm:pt-40 md:pt-44 lg:pt-48 pb-20 max-w-7xl mx-auto">
-      {/* Top Hero Layout: Left Copy & Right DitherVeil Logo Diorama Display */}
+      {/* Top Hero Layout: Left Copy & Right Official Logo Display */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
         {/* Left Column: Headline, Narrative & CTAs (7 cols) */}
         <motion.div
@@ -133,7 +122,7 @@ export default function HeroOverlay() {
           </div>
         </motion.div>
 
-        {/* Right Column: Seamless DitherVeil Logo Blending Directly with the Site (5 cols) */}
+        {/* Right Column: Normal Official Festival Logo Emblem (5 cols) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -142,59 +131,21 @@ export default function HeroOverlay() {
           className="lg:col-span-5 flex flex-col items-center justify-center relative w-full mt-6 lg:mt-0"
         >
           {/* Subtle Ambient Radial Flame/Lime Glow underneath the emblem */}
-          <div className="absolute w-[320px] sm:w-[420px] h-[260px] sm:h-[320px] bg-gradient-to-tr from-white/10 via-[#D4FF00]/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute w-[320px] sm:w-[440px] h-[260px] sm:h-[340px] bg-gradient-to-tr from-white/10 via-[#D4FF00]/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
-          {/* Frameless DitherVeil Canvas Container blending seamlessly into the site */}
-          <div className="relative w-full max-w-[480px] h-[280px] sm:h-[330px] md:h-[360px] flex flex-col items-center justify-center">
-            {/* The DitherVeil WebGL Canvas with transparent background and soft feathered mask */}
-            <div
-              className="w-full h-full cursor-crosshair relative"
-              style={{
-                maskImage: 'radial-gradient(ellipse 96% 92% at 50% 50%, black 75%, transparent 100%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 96% 92% at 50% 50%, black 75%, transparent 100%)',
-              }}
-            >
-              <DitherVeil
-                src="/images/innofiesta-logo-dark.png"
-                fit="contain"
-                pattern={ditherPattern}
-                palette="rgb"
-                pixelSize={2}
-                levels={3}
-                inkColor="#0B0C10"
-                paperColor="#FFFFFF"
-                contrast={1.2}
-                brightness={0.05}
-                revealRadius={58}
-                softness={0.42}
-                linger={0.65}
-                rimColor="#D4FF00"
-                rim={0.16}
-                wander={false}
-                clickBurst={true}
-                transparent={true}
-              />
-            </div>
-
-            {/* Floating Minimal HUD Controls (Frameless & subtle) */}
-            <div className="w-full max-w-[420px] mt-2 flex items-center justify-between px-2 font-mono text-[10px] text-[#94A3B8]/80 select-none">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] animate-pulse" />
-                <span className="text-[11px] text-[#94A3B8]">Hover to dissolve • Click to ripple</span>
-              </span>
-
-              {/* Minimal Pattern Selector */}
-              <button
-                type="button"
-                onClick={togglePattern}
-                title="Click to cycle dither algorithm"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#14131B]/70 hover:bg-[#1C1D27] border border-white/10 hover:border-[#D4FF00]/50 text-[10px] uppercase text-[#F8FAFC] cursor-pointer transition-colors"
-              >
-                <Layers className="w-2.5 h-2.5 text-[#D4FF00]" />
-                <span>{ditherPattern}</span>
-              </button>
-            </div>
-          </div>
+          {/* Normal Logo Container with subtle hover float and clean drop shadow */}
+          <motion.div
+            whileHover={{ scale: 1.03, y: -4 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+            className="relative w-full max-w-[460px] flex flex-col items-center justify-center p-3 sm:p-5 select-none"
+          >
+            <img
+              src="/images/innofiesta-logo-clean.png"
+              alt="HITAM INNOFIESTA 2026 Official Logo"
+              className="w-full max-h-[300px] sm:max-h-[340px] md:max-h-[370px] object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.6)]"
+              draggable={false}
+            />
+          </motion.div>
         </motion.div>
       </div>
 
