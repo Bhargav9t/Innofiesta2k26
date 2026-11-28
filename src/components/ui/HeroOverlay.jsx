@@ -122,7 +122,7 @@ export default function HeroOverlay() {
           </div>
         </motion.div>
 
-        {/* Right Column: Normal Official Festival Logo Emblem (5 cols) */}
+        {/* Right Column: Official Festival Logo Exhibition Plaque (5 cols) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -131,18 +131,18 @@ export default function HeroOverlay() {
           className="lg:col-span-5 flex flex-col items-center justify-center relative w-full mt-6 lg:mt-0"
         >
           {/* Subtle Ambient Radial Flame/Lime Glow underneath the emblem */}
-          <div className="absolute w-[320px] sm:w-[440px] h-[260px] sm:h-[340px] bg-gradient-to-tr from-white/10 via-[#D4FF00]/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute w-[340px] sm:w-[460px] h-[280px] sm:h-[360px] bg-gradient-to-tr from-white/10 via-[#D4FF00]/20 to-transparent rounded-3xl blur-3xl pointer-events-none -z-10" />
 
-          {/* Normal Logo Container with subtle hover float and clean drop shadow */}
+          {/* Neo-Brutalist White Exhibition Card */}
           <motion.div
-            whileHover={{ scale: 1.03, y: -4 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            className="relative w-full max-w-[460px] flex flex-col items-center justify-center p-3 sm:p-5 select-none"
+            whileHover={{ scale: 1.025, y: -4 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+            className="relative w-full max-w-[460px] bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-white shadow-[8px_8px_0px_#D4FF00,0_20px_40px_rgba(0,0,0,0.7)] select-none group"
           >
             <img
-              src="/images/innofiesta-logo-dark.png"
+              src="/images/innofiesta-official-logo.png"
               alt="HITAM INNOFIESTA 2026 Official Logo"
-              className="w-full max-h-[300px] sm:max-h-[340px] md:max-h-[380px] object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(0,0,0,0.6)]"
+              className="w-full h-auto max-h-[320px] sm:max-h-[360px] object-contain rounded-xl"
               draggable={false}
             />
           </motion.div>
