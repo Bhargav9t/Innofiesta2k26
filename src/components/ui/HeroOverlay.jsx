@@ -140,9 +140,9 @@ export default function HeroOverlay() {
             className="relative w-full max-w-[460px] flex flex-col items-center justify-center p-3 sm:p-5 select-none"
           >
             <img
-              src="/images/innofiesta-logo-clean.png"
+              src="/images/innofiesta-logo-dark.png"
               alt="HITAM INNOFIESTA 2026 Official Logo"
-              className="w-full max-h-[300px] sm:max-h-[340px] md:max-h-[370px] object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.6)]"
+              className="w-full max-h-[300px] sm:max-h-[340px] md:max-h-[380px] object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(0,0,0,0.6)]"
               draggable={false}
             />
           </motion.div>
