@@ -7,6 +7,7 @@ from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import resend
+import requests
 from app.config import settings
 
 
@@ -164,7 +165,36 @@ def send_ticket_email(reg: dict, qr_png_bytes: bytes, group_link: str = "") -> t
     html_body = build_ticket_email_html(reg, group_link=group_link)
     qr_filename = f"{reg['credential_id']}_ticket_qr.png"
 
-    # 1. Try Hostinger / Configured SMTP first
+    # 1. Try Brevo HTTPS API first if configured (no DNS changes, works on Render Free port 443)
+    if settings.brevo_api_key:
+        try:
+            sender = settings.resolved_sender_email
+            # Brevo does not use cid: inline attachments the same way; embed base64 PNG directly in HTML + attach PNG
+            qr_b64 = base64.b64encode(qr_png_bytes).decode("ascii")
+            brevo_html = html_body.replace('src="cid:ticket_qr"', f'src="data:image/png;base64,{qr_b64}"')
+            resp = requests.post(
+                "https://api.brevo.com/v3/smtp/email",
+                headers={
+                    "api-key": settings.brevo_api_key.strip(),
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                },
+                json={
+                    "sender": {"name": "INNOFIESTA 2026 HITAM", "email": sender},
+                    "to": [{"email": to_email}],
+                    "subject": subject,
+                    "htmlContent": brevo_html,
+                    "attachment": [{"name": qr_filename, "content": qr_b64}],
+                },
+                timeout=15,
+            )
+            if resp.status_code in (200, 201, 202):
+                return True, None
+            return False, f"Brevo API error ({resp.status_code}): {resp.text}"
+        except Exception as exc:
+            return False, f"Brevo failed: {exc}"
+
+    # 2. Try Hostinger / Configured SMTP
     smtp_err = None
     if settings.smtp_username and settings.smtp_password:
         sender = settings.resolved_sender_email

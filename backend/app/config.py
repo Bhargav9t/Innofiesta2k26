@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     from_email: str = ""
 
     resend_api_key: str = ""
+    brevo_api_key: str = ""
     admin_key: str = "innofiesta2026_admin_secret"
     frontend_url: str = "http://localhost:5173,http://127.0.0.1:5173,*"
     public_app_url: str = ""
