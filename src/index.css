@@ -9,48 +9,49 @@ h1, h2, h3, .font-serif {
 }
 
 /* ============================================================
-   INNOFIESTA THEME: WHITE (PRIMARY) × ACID LIME (SECONDARY)
+   INNOFIESTA THEME: EXTRACTED IUCEE EWB HITAM BRAND PALETTE
+   - Pine Background: #0A130E
+   - Elevated Pine Surface: #12231A
+   - Mint Ice Text: #F0FAF5
+   - Muted Sage Text / Borders: #9EB3A8
+   - Primary Emerald CTA: #009865
+   - Vibrant Jade Accent: #22B380
+   - HITAM Leaf Green: #4CAF3B
+   - Mint Tint / Rays: #DDF2EB
    ============================================================ */
 :root {
-  --soundstage-void: #0B0C10;
-  --charcoal-slate: #12131A;
-  --weathered-card: #25202B;
+  --pine: #0A130E;
+  --surface: #12231A;
+  --ice: #F0FAF5;
+  --sage: #9EB3A8;
+  --emerald: #009865;
+  --jade: #22B380;
+  --leaf: #4CAF3B;
+  --mint: #DDF2EB;
 
-  /* Primary: Crisp White */
-  --primary: #FFFFFF;
-  --primary-text: #FFFFFF;
+  --wine: #0A130E;
+  --wine-surface: #12231A;
+  --cream: #F0FAF5;
+  --rose: #9EB3A8;
+  --terracotta: #009865;
+  --moss: #4CAF3B;
 
-  /* Secondary: Acid Lime */
-  --secondary: #D4FF00;
-  --acid-lime: #D4FF00;
+  --primary: var(--ice);
+  --primary-text: var(--ice);
+  --secondary: var(--emerald);
 
-  --burnt-terracotta: #FFFFFF;
-  --glowing-ember: #D4FF00;
-  --lantern-gold: #D4FF00;
-  --botanical-moss: #D4FF00;
-  --parchment-heading: #FFFFFF;
-  --muted-stone: #94A3B8;
-
-  --logo-orange: #FFFFFF;
-  --logo-crimson: #D4FF00;
-  --logo-magenta: #D4FF00;
-  --logo-teal: #D4FF00;
-
-  /* Vengeance UI Animated Rays Tokens */
-  --stripe-color: #000000;
-  --rainbow-blue: 217 91% 60%;
-  --rainbow-pink: 330 81% 60%;
-  --rainbow-cyan: 180 77% 50%;
+  /* Light Rays shader baseline */
+  --stripe-color: #0A130E;
 }
 
 .dark {
-  --stripe-color: #000000;
+  --stripe-color: #0A130E;
 }
 
 /* Base Body Setup */
 html {
-  background-color: var(--soundstage-void);
-  color: var(--parchment-heading);
+  background-color: #0A130E;
+  color: #F0FAF5;
   scroll-behavior: smooth;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
@@ -59,56 +60,50 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: #0B0C10;
-  color: #94A3B8;
+  background-color: #0A130E;
+  color: #9EB3A8;
   overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
+/* Selection: terracotta #009865 background with cream #F0FAF5 text */
 ::selection {
-  background-color: #D4FF00;
-  color: #0B0C10;
+  background-color: #009865;
+  color: #F0FAF5;
 }
 
-/* Custom Scrollbar - Handcrafted Look */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0C10;
+  background: #0A130E;
 }
 ::-webkit-scrollbar-thumb {
-  background: #25202B;
-  border: 1px solid rgba(212, 255, 0, 0.4);
+  background: #009865;
+  border: 1px solid rgba(158, 179, 168, 0.25);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4FF00;
+  background: #00B578;
 }
 
 /* ============================================================
-   DARK NEO-BRUTALISM ARCHITECTURE & TACTILE INDUSTRIAL UI
+   TACTILE CARDS & SURFACES
    ============================================================ */
 @layer components {
-  /* .clay-card & .diorama-card -> Brutalist High-Contrast Engineering Cards:
-     - Solid matte void slate (#12131C)
-     - Hard, unblurred 2px stark industrial borders
-     - Sharp, disciplined geometry (border-radius: 6px)
-     - Classic Neo-Brutalist unblurred offset drop shadow (4px 4px 0px #000000)
-     - High-tactile hover kick (translate -3px, -3px with acid lime neon offset shadow)
-  */
+  /* Cards & Surface Containers */
   .clay-card,
   .diorama-card,
   .brutalist-card {
     position: relative;
-    background: #12131C;
-    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: #12231A;
+    border: 2px solid rgba(158, 179, 168, 0.2);
     border-radius: 6px;
     padding: 1.5rem;
-    box-shadow: 4px 4px 0px #000000;
+    box-shadow: 4px 4px 0px #0A130E;
     transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
@@ -116,61 +111,61 @@ body {
   .diorama-card:hover,
   .brutalist-card:hover {
     transform: translate(-3px, -3px);
-    border-color: #D4FF00;
-    box-shadow: 7px 7px 0px #D4FF00;
+    border-color: #009865;
+    box-shadow: 6px 6px 0px rgba(0, 152, 101, 0.4);
   }
 
   .clay-card:active,
   .diorama-card:active,
   .brutalist-card:active {
     transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px #000000;
+    box-shadow: 2px 2px 0px #0A130E;
   }
 
-  /* Brutalist Accent Card */
+  /* Eco / Sustainability Accent Card */
   .clay-card-teal,
   .brutalist-card-teal {
     position: relative;
-    background: #0E140C;
-    border: 2px solid #D4FF00;
+    background: #12231A;
+    border: 2px solid #4CAF3B;
     border-radius: 6px;
     padding: 1.5rem;
-    box-shadow: 4px 4px 0px #000000;
+    box-shadow: 4px 4px 0px #0A130E;
     transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
   .clay-card-teal:hover,
   .brutalist-card-teal:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 7px 7px 0px #D4FF00;
-    border-color: #D4FF00;
+    box-shadow: 6px 6px 0px rgba(76, 175, 59, 0.4);
+    border-color: #4CAF3B;
   }
 
   .clay-card-teal:active,
   .brutalist-card-teal:active {
     transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px #000000;
+    box-shadow: 2px 2px 0px #0A130E;
   }
 
-  /* Brutalist Inset / Cutout Display (Console indicators, data trays, timers) */
+  /* Inset / Cutout Display (Console indicators, data trays, timers) */
   .clay-inset,
   .brutalist-inset {
-    background: #08090E;
-    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: #12231A;
+    border: 1.5px solid rgba(158, 179, 168, 0.2);
     border-radius: 4px;
-    box-shadow: inset 3px 3px 0px #000000;
+    box-shadow: inset 3px 3px 0px #0A130E;
   }
 
-  /* Brutalist Pill / Technical Header Chip */
+  /* Pill / Technical Header Chip */
   .clay-pill,
   .brutalist-pill {
-    background: #151622;
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    background: #12231A;
+    border: 1.5px solid rgba(158, 179, 168, 0.25);
     border-radius: 4px;
-    box-shadow: 2px 2px 0px #000000;
+    box-shadow: 2px 2px 0px #0A130E;
   }
 
-  /* Neo-Brutalist Primary Industrial Action Button (WHITE PRIMARY) */
+  /* Primary CTA Button: terracotta #009865 bg, cream #F0FAF5 text, hover #00B578 */
   .clay-button,
   .craft-button,
   .brutalist-button {
@@ -178,18 +173,17 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #FFFFFF;
-    background-image: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
-    color: #0B0C10;
-    font-weight: 800;
+    background: #009865;
+    color: #F0FAF5;
+    font-weight: 700;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 0.85rem 1.65rem;
     border-radius: 4px;
-    border: 2px solid #FFFFFF;
-    box-shadow: 4px 4px 0px #D4FF00;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    border: 2px solid #009865;
+    box-shadow: 4px 4px 0px #0A130E;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
     cursor: pointer;
     user-select: none;
   }
@@ -198,20 +192,20 @@ body {
   .craft-button:hover,
   .brutalist-button:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #D4FF00;
-    background: #FFFFFF;
-    color: #000000;
-    filter: brightness(1.05);
+    background: #00B578;
+    border-color: #00B578;
+    color: #F0FAF5;
+    box-shadow: 6px 6px 0px #0A130E;
   }
 
   .clay-button:active,
   .craft-button:active,
   .brutalist-button:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0px #000000;
+    box-shadow: 1px 1px 0px #0A130E;
   }
 
-  /* Neo-Brutalist Secondary Industrial Action Button (ACID LIME SECONDARY) */
+  /* Secondary / Ghost Action Button: transparent bg, 1.5px dusty-rose border, cream text, hover terracotta border */
   .clay-button-secondary,
   .craft-button-secondary,
   .brutalist-button-secondary {
@@ -219,33 +213,46 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #141520;
-    color: #D4FF00;
+    background: transparent;
+    color: #F0FAF5;
     font-weight: 700;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     padding: 0.85rem 1.65rem;
     border-radius: 4px;
-    border: 2px solid #D4FF00;
-    box-shadow: 4px 4px 0px #000000;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    border: 1.5px solid #9EB3A8;
+    box-shadow: 4px 4px 0px #0A130E;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     cursor: pointer;
   }
 
   .clay-button-secondary:hover,
   .craft-button-secondary:hover,
   .brutalist-button-secondary:hover {
-    background: #D4FF00;
-    color: #0B0C10;
-    border-color: #D4FF00;
+    background: transparent;
+    color: #F0FAF5;
+    border-color: #009865;
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px rgba(212, 255, 0, 0.4);
+    box-shadow: 6px 6px 0px rgba(0, 152, 101, 0.3);
   }
 
   .clay-button-secondary:active,
   .craft-button-secondary:active,
   .brutalist-button-secondary:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0px #000000;
+    box-shadow: 1px 1px 0px #0A130E;
+  }
+
+  /* Disabled button: wine surface #12231A background, dusty rose #9EB3A8 text at 50% opacity */
+  .clay-button:disabled,
+  .craft-button:disabled,
+  .brutalist-button:disabled,
+  button:disabled {
+    background: #12231A !important;
+    color: rgba(158, 179, 168, 0.5) !important;
+    border-color: rgba(158, 179, 168, 0.2) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    transform: none !important;
   }
 
   /* Low-end device & Mobile (<768px) Performance Overrides */
@@ -253,12 +260,12 @@ body {
     .clay-card,
     .diorama-card,
     .brutalist-card {
-      box-shadow: 3px 3px 0px #000000;
+      box-shadow: 3px 3px 0px #0A130E;
     }
 
     .clay-card-teal,
     .brutalist-card-teal {
-      box-shadow: 3px 3px 0px #000000;
+      box-shadow: 3px 3px 0px #0A130E;
     }
 
     .clay-card:hover,
@@ -284,8 +291,8 @@ body {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #D4FF00 0%, #A3CC00 70%, #0B0C10 100%);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.8);
+    background: radial-gradient(circle at 35% 35%, #009865 0%, #12231A 70%, #0A130E 100%);
+    box-shadow: inset 0 1px 1px rgba(240, 250, 245, 0.4), 0 1px 2px rgba(55, 15, 13, 0.8);
     display: inline-block;
   }
 
@@ -296,12 +303,11 @@ body {
 }
 
 @keyframes filamentFlicker {
-  0% { opacity: 0.92; filter: drop-shadow(0 0 18px rgba(212, 255, 0, 0.65)); }
-  50% { opacity: 1; filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.9)); }
-  100% { opacity: 0.95; filter: drop-shadow(0 0 22px rgba(212, 255, 0, 0.75)); }
+  0% { opacity: 0.92; filter: drop-shadow(0 0 18px rgba(0, 152, 101, 0.65)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 28px rgba(240, 250, 245, 0.75)); }
+  100% { opacity: 0.95; filter: drop-shadow(0 0 22px rgba(0, 152, 101, 0.65)); }
 }
 
-/* Stop-motion stepped animation feeling */
 @keyframes stepFloat {
   0% { transform: translateY(0px) rotate(0deg); }
   33% { transform: translateY(-3px) rotate(0.4deg); }
@@ -314,63 +320,7 @@ body {
 }
 
 /* ============================================================
-   VENGEANCE UI ANIMATED RAYS & AURORA ANIMATIONS
-   ============================================================ */
-@keyframes aurora-smooth-bg {
-  from {
-    background-position: 50% 50%, 50% 50%;
-  }
-  to {
-    background-position: 350% 50%, 350% 50%;
-  }
-}
-
-@keyframes aurora-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-
-.animate-aurora-bg {
-  animation: aurora-smooth-bg 26s linear infinite;
-}
-
-.animate-aurora-blink {
-  animation: aurora-blink 2s ease-in-out infinite;
-}
-
-/* ============================================================
-   CORALINE × SUSTAINABILITY UTILITIES
-   ============================================================ */
-@layer utilities {
-  .bg-soundstage-void { background-color: #0B0C10; }
-  .bg-charcoal-slate { background-color: #12131A; }
-  .bg-weathered-card { background-color: #25202B; }
-  .bg-burnt-terracotta { background-color: #FFFFFF; }
-  .bg-glowing-ember { background-color: #D4FF00; }
-  .bg-lantern-gold { background-color: #D4FF00; }
-  .bg-botanical-moss { background-color: #D4FF00; }
-
-  .text-parchment-heading { color: #FFFFFF; }
-  .text-muted-stone { color: #94A3B8; }
-  .text-burnt-terracotta { color: #FFFFFF; }
-  .text-glowing-ember { color: #D4FF00; }
-  .text-lantern-gold { color: #D4FF00; }
-  .text-botanical-moss { color: #D4FF00; }
-
-  .border-burnt-terracotta { border-color: #FFFFFF; }
-  .border-glowing-ember { border-color: #D4FF00; }
-  .border-lantern-gold { border-color: #D4FF00; }
-  .border-botanical-moss { border-color: #D4FF00; }
-}
-
-/* ============================================================
-   NEO-BRUTALISM GEOMETRIC & ELEVATION ENFORCEMENT
-   Guarantees sharp, industrial, hard-edge brutalist styling
+   CARD & ELEVATION ENFORCEMENT
    ============================================================ */
 .clay-card,
 .diorama-card,
@@ -378,88 +328,71 @@ body {
   border-radius: 6px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background: #12131C !important;
-  border: 2px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 4px 4px 0px #000000 !important;
+  background: #12231A !important;
+  border: 2px solid rgba(158, 179, 168, 0.2) !important;
+  box-shadow: 4px 4px 0px #0A130E !important;
 }
 
 .clay-card:hover,
 .diorama-card:hover,
 .brutalist-card:hover {
   transform: translate(-3px, -3px) !important;
-  border-color: #D4FF00 !important;
-  box-shadow: 7px 7px 0px #D4FF00 !important;
-}
-
-.clay-card-teal,
-.brutalist-card-teal {
-  border-radius: 6px !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: #0E140C !important;
-  border: 2px solid #D4FF00 !important;
-  box-shadow: 4px 4px 0px #000000 !important;
-}
-
-.clay-card-teal:hover,
-.brutalist-card-teal:hover {
-  transform: translate(-3px, -3px) !important;
-  box-shadow: 7px 7px 0px #D4FF00 !important;
-  border-color: #D4FF00 !important;
+  border-color: #009865 !important;
+  box-shadow: 6px 6px 0px rgba(0, 152, 101, 0.4) !important;
 }
 
 .clay-inset,
 .brutalist-inset {
   border-radius: 4px !important;
-  background: #08090E !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: inset 3px 3px 0px #000000 !important;
+  background: #12231A !important;
+  border: 1.5px solid rgba(158, 179, 168, 0.2) !important;
+  box-shadow: inset 3px 3px 0px #0A130E !important;
 }
 
 .clay-pill,
 .brutalist-pill {
   border-radius: 4px !important;
-  background: #151622 !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 2px 2px 0px #000000 !important;
+  background: #12231A !important;
+  border: 1.5px solid rgba(158, 179, 168, 0.25) !important;
+  box-shadow: 2px 2px 0px #0A130E !important;
 }
 
 .clay-button,
 .craft-button,
 .brutalist-button {
-  background: #FFFFFF !important;
-  color: #0B0C10 !important;
+  background: #009865 !important;
+  color: #F0FAF5 !important;
   border-radius: 4px !important;
-  border: 2px solid #FFFFFF !important;
-  box-shadow: 4px 4px 0px #D4FF00 !important;
+  border: 2px solid #009865 !important;
+  box-shadow: 4px 4px 0px #0A130E !important;
 }
 
 .clay-button:hover,
 .craft-button:hover,
 .brutalist-button:hover {
   transform: translate(-2px, -2px) !important;
-  box-shadow: 6px 6px 0px #D4FF00 !important;
-  background: #FFFFFF !important;
-  color: #000000 !important;
+  box-shadow: 6px 6px 0px #0A130E !important;
+  background: #00B578 !important;
+  border-color: #00B578 !important;
+  color: #F0FAF5 !important;
 }
 
 .clay-button-secondary,
 .craft-button-secondary,
 .brutalist-button-secondary {
   border-radius: 4px !important;
-  color: #D4FF00 !important;
-  border: 2px solid #D4FF00 !important;
-  box-shadow: 4px 4px 0px #000000 !important;
+  background: transparent !important;
+  color: #F0FAF5 !important;
+  border: 1.5px solid #9EB3A8 !important;
+  box-shadow: 4px 4px 0px #0A130E !important;
 }
 
 .clay-button-secondary:hover,
 .craft-button-secondary:hover,
 .brutalist-button-secondary:hover {
-  background: #D4FF00 !important;
-  color: #0B0C10 !important;
-  border-color: #D4FF00 !important;
+  background: transparent !important;
+  color: #F0FAF5 !important;
+  border-color: #009865 !important;
   transform: translate(-2px, -2px) !important;
-  box-shadow: 6px 6px 0px rgba(212, 255, 0, 0.4) !important;
+  box-shadow: 6px 6px 0px rgba(0, 152, 101, 0.3) !important;
 }
-
-

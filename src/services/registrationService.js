@@ -1,155 +1,120 @@
-import { createClient } from '@supabase/supabase-js';
-
-// Environment variables for Supabase (if configured in .env / Vercel)
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
-// Initialize Supabase Client if credentials are provided
-export const supabase =
-  supabaseUrl && supabaseAnonKey
-    ? createClient(supabaseUrl, supabaseAnonKey)
-    : null;
+import QRCode from 'qrcode';
 
 /**
- * Generate a unique, professional credential ID (e.g. INNO-2026-B84F)
+ * Resolves the backend API URL.
+ * - Uses VITE_API_URL when built for Hostinger or custom backend deployment.
+ * - Automatically falls back to http://<current-host>:8000 during local dev/LAN testing.
  */
-export function generateCredentialId() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let randomCode = '';
-  for (let i = 0; i < 4; i++) {
-    randomCode += chars.charAt(Math.floor(Math.random() * chars.length));
+export function getApiBaseUrl() {
+  const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+  if (configured) return configured;
+
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || /^192\.168\.|^10\./.test(host)) {
+      return `http://${host}:8000`;
+    }
   }
-  return `INNO-2026-${randomCode}`;
+  return '';
 }
 
 /**
- * Uploads payment receipt image to Supabase Storage bucket ('payment-receipts')
- * Falls back to Base64 Data URL if Supabase is not configured yet.
+ * Silent non-blocking ping so cloud backends (e.g. Render free tier) wake up
+ * while the participant fills out Basic Details.
  */
-export async function uploadPaymentReceipt(file, credentialId) {
-  if (!file) return null;
+export function warmUpBackend() {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) return;
+  fetch(`${baseUrl}/health`, { method: 'GET' }).catch(() => {});
+}
 
-  // If Supabase is active, upload to cloud storage bucket
-  if (supabase) {
-    try {
-      const fileExt = file.name.split('.').pop() || 'jpg';
-      const fileName = `${credentialId}_${Date.now()}.${fileExt}`;
-      const filePath = `receipts/${fileName}`;
+/**
+ * Checks whether an email address belongs to the hitam.org domain.
+ */
+export function isHitamEmail(email = '') {
+  const trimmed = String(email).trim().toLowerCase();
+  const atIdx = trimmed.lastIndexOf('@');
+  if (atIdx === -1) return false;
+  const domain = trimmed.slice(atIdx + 1);
+  return domain === 'hitam.org' || domain.endsWith('.hitam.org');
+}
 
-      const { error } = await supabase.storage
-        .from('payment-receipts')
-        .upload(filePath, file, {
-          cacheControl: '3600',
-          upsert: true,
-        });
+/**
+ * Registration fee rule:
+ * - @hitam.org -> ₹300
+ * - All others -> ₹800
+ */
+export function getRegistrationFee(email = '') {
+  return isHitamEmail(email) ? 300 : 800;
+}
 
-      if (error) {
-        console.warn('Supabase storage upload error:', error.message);
-        throw error;
-      }
-
-      const { data: publicData } = supabase.storage
-        .from('payment-receipts')
-        .getPublicUrl(filePath);
-
-      return publicData?.publicUrl || null;
-    } catch (err) {
-      console.warn('Falling back to local data URL due to storage error:', err);
-    }
-  }
-
-  // Fallback: Convert file to Base64 string for immediate preview / offline persistence
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onloadend = () => resolve(reader.result);
-    reader.onerror = () => resolve(null);
-    reader.readAsDataURL(file);
+/**
+ * Client-side fallback QR generator if needed for display/download.
+ */
+export async function generateClientQrDataUrl(text) {
+  return QRCode.toDataURL(text, {
+    width: 320,
+    margin: 2,
+    color: {
+      dark: '#0A130E',
+      light: '#F0FAF5',
+    },
   });
 }
 
 /**
- * Saves a participant registration record to the database
+ * Submits multipart registration payload (student info + event + accommodation + payment proof PDF/image)
+ * to the FastAPI backend, which saves the database record, stores the uploaded proof on disk,
+ * generates a scannable ticket QR, and emails the ticket to the participant.
  */
-export async function saveRegistration(registrationPayload) {
-  // If Supabase is connected, write to Postgres table
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('registrations')
-        .insert([
-          {
-            credential_id: registrationPayload.credentialId,
-            full_name: registrationPayload.fullName,
-            email: registrationPayload.email,
-            phone: registrationPayload.phone,
-            institution: registrationPayload.institution,
-            participant_type: registrationPayload.participantType,
-            track: registrationPayload.track,
-            team_name: registrationPayload.teamName || null,
-            team_members: registrationPayload.teamMembers || [],
-            needs_accommodation: registrationPayload.needsAccommodation || false,
-            accommodation_category: registrationPayload.accommodationCategory || null,
-            check_in_date: registrationPayload.checkInDate || null,
-            check_out_date: registrationPayload.checkOutDate || null,
-            number_of_nights: registrationPayload.numberOfNights || 0,
-            base_fee: registrationPayload.baseFee,
-            accommodation_fee: registrationPayload.accommodationFee,
-            total_amount: registrationPayload.totalAmount,
-            transaction_id: registrationPayload.transactionId,
-            payment_screenshot_url: registrationPayload.paymentScreenshotUrl || null,
-            payment_status: 'PENDING_VERIFICATION',
-            email_sent: true,
-            email_sent_at: new Date().toISOString(),
-          },
-        ])
-        .select();
-
-      if (error) {
-        console.warn('Supabase insert failed:', error);
-        throw error;
-      }
-
-      return { success: true, mode: 'cloud', data: data?.[0] };
-    } catch (err) {
-      console.warn('Saving locally due to database error:', err);
-    }
+export async function submitRegistration({
+  fullName,
+  college,
+  email,
+  phone,
+  eventId,
+  teamName = '',
+  needsAccommodation = false,
+  transactionId,
+  paymentProofFile,
+}) {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    throw new Error(
+      'Registration backend URL (VITE_API_URL) is not configured for this deployed site yet.'
+    );
   }
 
-  // Fallback / Local Storage Mode (works immediately with zero setup)
-  try {
-    const existing = JSON.parse(
-      localStorage.getItem('innofiesta_registrations') || '[]'
-    );
-    const newRecord = {
-      ...registrationPayload,
-      paymentStatus: 'PENDING_VERIFICATION',
-      emailSent: true,
-      createdAt: new Date().toISOString(),
-    };
-    existing.push(newRecord);
-    localStorage.setItem('innofiesta_registrations', JSON.stringify(existing));
-
-    console.log(
-      '%c[INNOFIESTA 2026] Registration Stored Locally:',
-      'color: #D4FF00; font-weight: bold;',
-      newRecord
-    );
-
-    return { success: true, mode: 'local', data: newRecord };
-  } catch (localErr) {
-    console.error('LocalStorage write failed:', localErr);
-    return { success: true, mode: 'memory', data: registrationPayload };
+  const formData = new FormData();
+  formData.append('full_name', fullName.trim());
+  formData.append('college', college.trim());
+  formData.append('email', email.trim().toLowerCase());
+  formData.append('phone', phone.trim());
+  formData.append('event_id', eventId);
+  if (teamName && teamName.trim()) {
+    formData.append('team_name', teamName.trim());
   }
-}
+  formData.append('needs_accommodation', needsAccommodation ? 'true' : 'false');
+  formData.append('transaction_id', transactionId.trim().toUpperCase());
+  formData.append('payment_proof', paymentProofFile);
 
-/**
- * Dispatches an automated email confirmation receipt
- */
-export async function triggerConfirmationEmail(record) {
-  // Can connect to Resend API, Vercel Serverless Function, or Supabase Database Webhook
-  console.log(
-    `%c[EMAIL DISPATCHED] Soundstage credential sent to ${record.email} for ${record.fullName} (${record.credentialId})`,
-    'color: #D4FF00; font-weight: bold;'
-  );
-  return { delivered: true, recipient: record.email };
+  const sendRequest = () =>
+    fetch(`${baseUrl}/api/register`, {
+      method: 'POST',
+      body: formData,
+    });
+
+  let response = await sendRequest();
+  // Retry once automatically if Render free instance is mid-boot (502/503)
+  if (response.status === 502 || response.status === 503) {
+    await new Promise((resolve) => setTimeout(resolve, 3500));
+    response = await sendRequest();
+  }
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.detail || 'Registration submission failed. Please try again.');
+  }
+
+  return data;
 }

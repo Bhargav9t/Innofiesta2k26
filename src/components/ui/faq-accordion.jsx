@@ -19,18 +19,18 @@ export function FaqAccordion({
     <div className={cn('w-full max-w-4xl mx-auto py-8 relative font-sans', className)} {...props}>
       {title && (
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-serif font-black text-[#F8FAFC]">
+          <h2 className="text-3xl md:text-4xl font-serif font-black text-[#F0FAF5]">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-2 text-xs sm:text-sm text-[#94A3B8]">
+            <p className="mt-2 text-xs sm:text-sm text-[#9EB3A8]">
               {subtitle}
             </p>
           )}
         </div>
       )}
 
-      <ul className="w-full mx-auto list-none p-0 flex flex-col clay-card !p-0 !rounded-2xl overflow-hidden">
+      <ul className="w-full mx-auto list-none p-0 flex flex-col clay-card !p-0 !rounded-2xl overflow-hidden bg-[#12231A] border border-[#9EB3A8]/20">
         {items.map((rawItem, index) => {
           const question = rawItem.question || rawItem.q;
           const answer = rawItem.answer || rawItem.a;
@@ -45,9 +45,9 @@ export function FaqAccordion({
               transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
                 'w-full relative transition-all duration-300 ease-in',
-                'border-b border-[#25202B]',
+                'border-b border-[#9EB3A8]/15',
                 'last:border-b-0',
-                isActive ? 'border-b border-[#D4FF00]/40' : ''
+                isActive ? 'border-b border-[#009865]/40' : ''
               )}
             >
               <button
@@ -56,8 +56,8 @@ export function FaqAccordion({
                   'flex flex-row items-center justify-start w-full min-h-[64px] py-4 relative m-0 px-4 pl-14 cursor-pointer',
                   'border-l-[6px] md:border-l-[10px] transition-all duration-200 text-left outline-none text-base md:text-lg',
                   isActive
-                    ? 'border-l-[#D4FF00] bg-[#141A10] text-[#F8FAFC] font-semibold'
-                    : 'border-l-[#25202B] bg-transparent text-[#94A3B8] hover:border-l-[#D4FF00] hover:text-[#F8FAFC] hover:bg-[#161F0F]/40'
+                    ? 'border-l-[#009865] bg-[#0A130E]/40 text-[#F0FAF5] font-semibold'
+                    : 'border-l-[#9EB3A8]/20 bg-transparent text-[#9EB3A8] hover:border-l-[#009865] hover:text-[#F0FAF5] hover:bg-[#0A130E]/20'
                 )}
                 onClick={() => toggleItem(index)}
                 aria-expanded={isActive}
@@ -67,14 +67,14 @@ export function FaqAccordion({
                   className={cn(
                     'absolute left-4 md:left-5 top-1/2 -translate-y-1/2 transition-all duration-200 leading-none select-none font-mono font-light',
                     isActive
-                      ? 'text-[32px] md:text-[38px] text-[#D4FF00]'
-                      : 'text-[24px] md:text-[28px] text-[#94A3B8]/60'
+                      ? 'text-[32px] md:text-[38px] text-[#009865]'
+                      : 'text-[24px] md:text-[28px] text-[#9EB3A8]/60'
                   )}
                 >
                   {isActive ? '−' : '+'}
                 </span>
 
-                <span className="pr-8 font-serif font-bold text-base sm:text-lg text-[#F8FAFC]">
+                <span className="pr-8 font-serif font-bold text-base sm:text-lg text-[#F0FAF5]">
                   {question}
                 </span>
 
@@ -83,8 +83,8 @@ export function FaqAccordion({
                   className={cn(
                     'absolute right-6 block w-2.5 h-2.5 border-t-[3px] border-r-[3px] transition-transform duration-200 ease-in-out',
                     isActive
-                      ? 'rotate-[-44deg] border-[#D4FF00]'
-                      : 'rotate-[133deg] border-[#94A3B8]/50'
+                      ? 'rotate-[-44deg] border-[#009865]'
+                      : 'rotate-[133deg] border-[#9EB3A8]/50'
                   )}
                 />
               </button>
@@ -95,12 +95,12 @@ export function FaqAccordion({
                   'grid transition-all duration-300 ease-in-out w-full',
                   'border-l-[6px] md:border-l-[10px]',
                   isActive
-                    ? 'grid-rows-[1fr] border-l-[#D4FF00] bg-[#141A10]'
-                    : 'grid-rows-[0fr] border-l-[#25202B] bg-transparent'
+                    ? 'grid-rows-[1fr] border-l-[#009865] bg-[#0A130E]/40'
+                    : 'grid-rows-[0fr] border-l-[#9EB3A8]/20 bg-transparent'
                 )}
               >
                 <div className="overflow-hidden">
-                  <div className="flex flex-row items-start justify-start w-full px-4 pl-14 pb-6 pt-2 text-sm sm:text-base font-normal text-[#94A3B8] leading-relaxed border-t border-white/5">
+                  <div className="flex flex-row items-start justify-start w-full px-4 pl-14 pb-6 pt-2 text-sm sm:text-base font-normal text-[#9EB3A8] leading-relaxed border-t border-[#9EB3A8]/10">
                     <span className="opacity-95">{answer}</span>
                   </div>
                 </div>
@@ -114,4 +114,3 @@ export function FaqAccordion({
 }
 
 export default FaqAccordion;
-

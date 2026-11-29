@@ -27,28 +27,28 @@ function OrigamiTurbine({ position, scale = 1, speed = 2.0, offset = 0, isLampOn
   }), []);
 
   const nacelleMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#27272A',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.15,
     flatShading: true,
   }), []);
 
   const hubMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#D97706',
+    color: '#009865',
     roughness: 0.88,
     metalness: 0.4,
     flatShading: true,
   }), []);
 
   const parchmentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#F4F1EA',
+    color: '#F0FAF5',
     roughness: 0.88,
     metalness: 0.05,
     flatShading: true,
   }), []);
 
   const terracottaMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#C2410C',
+    color: '#009865',
     roughness: 0.88,
     metalness: 0.1,
     flatShading: true,
@@ -148,7 +148,7 @@ function ClockworkGear({ position, radius, teeth, thickness = 0.1, color, speed,
   }), [color]);
 
   const pinMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#D97706',
+    color: '#009865',
     roughness: 0.88,
     metalness: 0.6,
     flatShading: true,
@@ -197,20 +197,20 @@ function CrookedLantern({ position, rotation = [0, 0, 0], isLampOn }) {
 
   // Memoized Materials
   const ironMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#121316',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.3,
     flatShading: true,
   }), []);
 
   const cageMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#27272A',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.4,
     flatShading: true,
   }), []);
 
-  const coreMatOn = useMemo(() => new THREE.MeshBasicMaterial({ color: '#EA580C' }), []);
+  const coreMatOn = useMemo(() => new THREE.MeshBasicMaterial({ color: '#009865' }), []);
   const coreMatOff = useMemo(() => new THREE.MeshBasicMaterial({ color: '#3D1C06' }), []);
 
   return (
@@ -223,7 +223,7 @@ function CrookedLantern({ position, rotation = [0, 0, 0], isLampOn }) {
       {isLampOn && (
         <pointLight
           position={[0.2, 0.8, 0]}
-          color="#D97706"
+          color="#009865"
           intensity={2.2}
           distance={3.2}
           decay={2}
@@ -247,9 +247,9 @@ function SolarDishFlower({ position, scale = 1, isLampOn }) {
 
   // Memoized Materials
   const stemMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#9A3412', roughness: 0.88, flatShading: true }), []);
-  const centerMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#D97706', roughness: 0.88, metalness: 0.5, flatShading: true }), []);
-  const petalOrangeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#EA580C', roughness: 0.88, metalness: 0.1, flatShading: true }), []);
-  const petalWhiteMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#F4F1EA', roughness: 0.88, metalness: 0.1, flatShading: true }), []);
+  const centerMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#009865', roughness: 0.88, metalness: 0.5, flatShading: true }), []);
+  const petalOrangeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#009865', roughness: 0.88, metalness: 0.1, flatShading: true }), []);
+  const petalWhiteMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#F0FAF5', roughness: 0.88, metalness: 0.1, flatShading: true }), []);
 
   // 12 FPS discrete stepped petal breathing via ref — zero React re-renders!
   useFrame(({ clock }) => {
@@ -298,7 +298,7 @@ function AtmosphericSpores({ count = 40, isLampOn }) {
 
   // Static particle initial data
   const particles = useMemo(() => {
-    const colors = ['#EA580C', '#D97706', '#48A842'];
+    const colors = ['#009865', '#009865', '#48A842'];
     return Array.from({ length: count }).map((_, i) => ({
       initX: Math.sin(i * 1.37) * 2.2,
       initY: Math.sin(i * 3.14) * 2.5 + 2.5,
@@ -315,8 +315,7 @@ function AtmosphericSpores({ count = 40, isLampOn }) {
 
   // Memoized Materials
   const sporeMats = useMemo(() => ({
-    '#EA580C': new THREE.MeshStandardMaterial({ color: '#EA580C', emissive: '#EA580C', emissiveIntensity: 0.65, roughness: 0.88, flatShading: true }),
-    '#D97706': new THREE.MeshStandardMaterial({ color: '#D97706', emissive: '#D97706', emissiveIntensity: 0.65, roughness: 0.88, flatShading: true }),
+    '#009865': new THREE.MeshStandardMaterial({ color: '#009865', emissive: '#009865', emissiveIntensity: 0.65, roughness: 0.88, flatShading: true }),
     '#48A842': new THREE.MeshStandardMaterial({ color: '#48A842', emissive: '#48A842', emissiveIntensity: 0.65, roughness: 0.88, flatShading: true }),
   }), []);
 
@@ -369,14 +368,14 @@ export default function EcoDiorama() {
 
   // Memoized Base Materials
   const stoneBedrockMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#1E2024',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.15,
     flatShading: true,
   }), []);
 
   const slateMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#27272A',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.1,
     flatShading: true,
@@ -476,9 +475,9 @@ export default function EcoDiorama() {
 
       {/* 4. Clockwork Hydro Gears (Interlocking on Right Cliffside) */}
       <group position={[2.1, 0.1, 0]}>
-        <ClockworkGear position={[0, 0.2, 0.2]} radius={0.62} teeth={12} thickness={0.12} color="#1E2024" speed={1.5} isLampOn={isLampOn} />
-        <ClockworkGear position={[0.2, 0.65, -0.38]} radius={0.42} teeth={8} thickness={0.12} color="#D97706" speed={-(1.5 * 12) / 8} isLampOn={isLampOn} />
-        <ClockworkGear position={[-0.15, 0.5, 0.7]} radius={0.28} teeth={6} thickness={0.1} color="#C2410C" speed={3.2} isLampOn={isLampOn} />
+        <ClockworkGear position={[0, 0.2, 0.2]} radius={0.62} teeth={12} thickness={0.12} color="#12231A" speed={1.5} isLampOn={isLampOn} />
+        <ClockworkGear position={[0.2, 0.65, -0.38]} radius={0.42} teeth={8} thickness={0.12} color="#009865" speed={-(1.5 * 12) / 8} isLampOn={isLampOn} />
+        <ClockworkGear position={[-0.15, 0.5, 0.7]} radius={0.28} teeth={6} thickness={0.1} color="#009865" speed={3.2} isLampOn={isLampOn} />
       </group>
 
       {/* 5. Solar Dish Flowers & Crooked Lanterns */}

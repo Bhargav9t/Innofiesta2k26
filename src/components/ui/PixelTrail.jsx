@@ -243,7 +243,7 @@ export default function PixelTrail({
   interpolate = 5,
   easingFunction = identityEase,
   gooeyFilter = { strength: 2 },
-  color = '#ffffff',
+  color = '#009865',
   trailColor,
   shape = 'square',
   gap = 0.08,

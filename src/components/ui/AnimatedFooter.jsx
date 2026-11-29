@@ -41,8 +41,8 @@ function createProceduralSilhouette(type) {
 
   if (type === 'gear') {
     // Mechanical Gear + Caliper Silhouette
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#FFFFFF';
+    ctx.fillStyle = '#F0FAF5';
+    ctx.strokeStyle = '#F0FAF5';
 
     // Outer gear rim with teeth
     const teeth = 12;
@@ -70,7 +70,7 @@ function createProceduralSilhouette(type) {
     ctx.fill();
 
     // Central hub & spokes
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#F0FAF5';
     ctx.beginPath();
     ctx.arc(cx, cy, 24, 0, Math.PI * 2);
     ctx.fill();
@@ -91,8 +91,8 @@ function createProceduralSilhouette(type) {
     ctx.fill();
   } else {
     // Sustainable Wind Turbine + Leaf Silhouette
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#FFFFFF';
+    ctx.fillStyle = '#F0FAF5';
+    ctx.strokeStyle = '#F0FAF5';
 
     // 3 Aerodynamic curved blades radiating outward
     for (let b = 0; b < 3; b++) {
@@ -109,7 +109,7 @@ function createProceduralSilhouette(type) {
     }
 
     // Central turbine spinner hub
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#F0FAF5';
     ctx.beginPath();
     ctx.arc(cx, cy, 20, 0, Math.PI * 2);
     ctx.fill();
@@ -218,9 +218,9 @@ export default function AnimatedFooter({
   const leftCanvasRef = useRef(null);
   const rightCanvasRef = useRef(null);
 
-  const charColor = '#94A3B8';
-  const hoverColor = '#D4FF00';
-  const hoverCharColor = '#0B0C10';
+  const charColor = '#9EB3A8';
+  const hoverColor = '#009865';
+  const hoverCharColor = '#F0FAF5';
 
   // Live tunable values for animation loop
   const liveRef = useRef({ charColor, hoverColor, hoverCharColor, parallaxStrength, hoverRadius });
@@ -441,7 +441,7 @@ export default function AnimatedFooter({
     <footer
       ref={rootRef}
       className={cn(
-        'relative w-full overflow-hidden bg-[#0D0E11] text-[#F4F1EA] border-t border-[#27272A]/80 pt-20 pb-12',
+        'relative w-full overflow-hidden bg-[#12231A] text-[#9EB3A8] border-t border-[#9EB3A8]/20 pt-20 pb-12',
         className
       )}
       style={{ containerType: 'inline-size' }}
@@ -465,7 +465,7 @@ export default function AnimatedFooter({
       </div>
 
       {/* ── Ambient Radial Glow ────────────────────────────────────── */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-white/10 via-[#D4FF00]/15 to-transparent blur-3xl -z-10" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-t from-[#F0FAF5]/5 via-[#009865]/10 to-transparent blur-3xl -z-10" />
 
       {/* ── Structured Footer Content ──────────────────────────────── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
@@ -475,31 +475,31 @@ export default function AnimatedFooter({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#25202B]/80"
+          className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-16 border-b border-[#9EB3A8]/20"
         >
           {/* Brand & Mission */}
           <div className="md:col-span-2 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B]/90 border border-[#D4FF00]/40 text-[#D4FF00] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0B0C10]">
-              <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
-              <span>Where Ideas Get <strong className="text-white">Real</strong>.</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12231A]/90 border border-[#009865]/40 text-[#009865] font-mono text-xs uppercase tracking-widest backdrop-blur-sm shadow-[2px_2px_0px_#0A130E]">
+              <span className="w-2 h-2 rounded-full bg-[#009865] lamp-filament-flicker" />
+              <span>Where Ideas Get <strong className="text-[#F0FAF5]">Real</strong>.</span>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#14131B] border border-[#D4FF00]/50 p-1 flex items-center justify-center shadow-[2px_2px_0px_#0B0C10]">
+              <div className="w-10 h-10 rounded-xl bg-[#12231A] border border-[#009865]/50 p-1 flex items-center justify-center shadow-[2px_2px_0px_#0A130E]">
                 <img
                   src="/images/bulb-icon.png"
                   alt="Innofiesta Bulb Logo"
-                  className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(212,255,0,0.85)]"
+                  className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(0,152,101,0.6)]"
                 />
               </div>
-              <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F8FAFC] tracking-tight">
-                INNO<span className="text-[#D4FF00]">FIESTA</span> <span className="text-white">'26</span>
+              <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F0FAF5] tracking-tight">
+                INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">'26</span>
               </h3>
             </div>
 
-            <p className="text-sm text-[#94A3B8] max-w-md leading-relaxed font-sans">
-              The premier engineering & sustainability fest organized by{' '}
-              <strong className="text-[#F8FAFC]">IUCEE-EWB HITAM Student Chapter</strong>. Three distinct arena tracks (AB Ground, F04/G04, F09), zero virtual points, and 100% non-elimination.
+            <p className="text-sm text-[#9EB3A8] max-w-md leading-relaxed font-sans">
+              A national student innovation fest organized by{' '}
+              <strong className="text-[#F0FAF5]">IUCEE-EWB HITAM</strong>. Three flagship tracks, zero eliminations — where ideas get real.
             </p>
 
             {/* Official Chapter Link Badge */}
@@ -508,40 +508,40 @@ export default function AnimatedFooter({
                 href={festMeta.organizer.parentChapterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14131B]/85 border border-[#D4FF00]/40 hover:border-[#D4FF00] text-[#F8FAFC] font-mono text-xs shadow-[3px_3px_0px_#0B0C10] transition-all group backdrop-blur-md"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#12231A]/85 border border-[#009865]/40 hover:border-[#009865] text-[#F0FAF5] font-mono text-xs shadow-[3px_3px_0px_#0A130E] transition-all group backdrop-blur-md"
               >
-                <ShieldCheck className="w-4 h-4 text-[#D4FF00]" />
+                <ShieldCheck className="w-4 h-4 text-[#009865]" />
                 <span>Visit Official IUCEE HITAM Chapter</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#D4FF00] group-hover:translate-x-0.5 transition-transform" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#009865] group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4FF00] flex items-center gap-1.5">
-              <Trophy className="w-3.5 h-3.5 text-[#D4FF00]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#009865] flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-[#009865]" />
               <span>Flagship Tracks</span>
             </h4>
-            <ul className="space-y-2 text-[#94A3B8]">
+            <ul className="space-y-2 text-[#9EB3A8]">
               <li>
-                <a href="#rolex" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D4FF00]">▸</span> Rolex (AB Ground)
+                <a href="#rolex" className="hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors flex items-center gap-1.5">
+                  <span className="text-[#009865]">▸</span> Rolex (AB Ground)
                 </a>
               </li>
               <li>
-                <a href="#final-word" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
-                  <span className="text-white">▸</span> The Final Word (F04/G04)
+                <a href="#final-word" className="hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors flex items-center gap-1.5">
+                  <span className="text-[#009865]">▸</span> The Final Word (G04)
                 </a>
               </li>
               <li>
-                <a href="#simcrash" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D4FF00]">▸</span> SIM-CRASH (F09)
+                <a href="#simcrash" className="hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors flex items-center gap-1.5">
+                  <span className="text-[#009865]">▸</span> SIM-CRASH (F09)
                 </a>
               </li>
               <li>
-                <a href="#schedule" className="hover:text-[#D4FF00] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#D4FF00]">▸</span> Master Timeline
+                <a href="#schedule" className="hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors flex items-center gap-1.5">
+                  <span className="text-[#009865]">▸</span> Master Timeline
                 </a>
               </li>
             </ul>
@@ -549,21 +549,21 @@ export default function AnimatedFooter({
 
           {/* Venue & Coordinates */}
           <div className="space-y-3 font-mono text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#D4FF00] flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#D4FF00]" />
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#009865] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#009865]" />
               <span>Campus Venue</span>
             </h4>
-            <div className="text-[#94A3B8] leading-relaxed">
+            <div className="text-[#9EB3A8] leading-relaxed">
               {festMeta.venue.college}
               <br />
               {festMeta.venue.location}
             </div>
-            <div className="text-[11px] text-[#D4FF00] font-semibold pt-1">
-              ● India's First Green Campus (LEED & IGBC Gold)
+            <div className="text-[11px] text-[#009865] font-semibold pt-1">
+              ● UGC Autonomous • NAAC A+ • NBA Accredited • JNTUH
             </div>
-            <div className="flex items-center gap-2 pt-2 text-[#94A3B8]">
-              <Mail className="w-3.5 h-3.5 text-[#D4FF00]" />
-              <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F8FAFC]">
+            <div className="flex items-center gap-2 pt-2 text-[#9EB3A8]">
+              <Mail className="w-3.5 h-3.5 text-[#009865]" />
+              <a href={`mailto:${festMeta.organizer.email}`} className="hover:text-[#F0FAF5]">
                 {festMeta.organizer.email}
               </a>
             </div>
@@ -576,24 +576,24 @@ export default function AnimatedFooter({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-10 pb-12 border-t border-[#25202B]/80"
+          className="pt-10 pb-12 border-t border-[#9EB3A8]/20"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14131B] border border-[#D4FF00]/40 text-[#D4FF00] font-mono text-[10px] uppercase tracking-widest mb-2 shadow-[2px_2px_0px_#0B0C10]">
-                <Phone className="w-3 h-3 text-[#D4FF00]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12231A] border border-[#009865]/40 text-[#009865] font-mono text-[10px] uppercase tracking-widest mb-2 shadow-[2px_2px_0px_#0A130E]">
+                <Phone className="w-3 h-3 text-[#009865]" />
                 <span>Chapter Secretariat // IUCEE-EWB HITAM</span>
               </div>
-              <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F8FAFC]">
-                Contact <span className="text-[#D4FF00]">Us</span>
+              <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F0FAF5]">
+                Contact <span className="text-[#009865]">Us</span>
               </h3>
             </div>
-            <p className="font-mono text-xs text-[#94A3B8] max-w-sm sm:text-right">
+            <p className="font-mono text-xs text-[#9EB3A8] max-w-sm sm:text-right">
               Direct point of contact for external delegations, university approvals & inquiries.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {festMeta.organizer.contacts.map((contact, idx) => (
               <motion.div
                 key={contact.name}
@@ -601,23 +601,23 @@ export default function AnimatedFooter({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="clay-card !p-5 border border-white/10 flex flex-col justify-between group hover:border-[#D4FF00]/60 transition-colors"
+                className="clay-card !p-5 border border-[#9EB3A8]/20 flex flex-col justify-between group hover:border-[#009865]/60 transition-colors"
               >
                 <div>
-                  <span className="font-mono text-[10px] text-[#D4FF00] font-bold uppercase tracking-wider block mb-1.5">
+                  <span className="font-mono text-[10px] text-[#009865] font-bold uppercase tracking-wider block mb-1.5">
                     {contact.role}
                   </span>
-                  <h4 className="font-serif font-bold text-base text-[#F8FAFC] leading-snug group-hover:text-[#D4FF00] transition-colors">
+                  <h4 className="font-serif font-bold text-base text-[#F0FAF5] leading-snug group-hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors">
                     {contact.name}
                   </h4>
                 </div>
 
-                <div className="pt-3 mt-4 border-t border-white/5 space-y-2">
+                <div className="pt-3 mt-4 border-t border-[#9EB3A8]/15 space-y-2">
                   <a
                     href={`tel:${contact.tel}`}
-                    className="flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                    className="flex items-center gap-2 font-mono text-xs text-[#9EB3A8] hover:text-[#F0FAF5] transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#009865] shrink-0" />
                     <span>{contact.phone}</span>
                   </a>
 
@@ -626,15 +626,15 @@ export default function AnimatedFooter({
                       href={contact.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#D4FF00] transition-colors"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-[#9EB3A8] hover:text-[#F0FAF5] hover:underline decoration-[#009865] underline-offset-4 transition-colors"
                     >
-                      <LinkedinIcon className="w-3.5 h-3.5 text-[#D4FF00] shrink-0" />
+                      <LinkedinIcon className="w-3.5 h-3.5 text-[#009865] shrink-0" />
                       <span>LinkedIn Profile</span>
                     </a>
                   ) : (
-                    <div className="font-mono text-[11px] text-[#94A3B8]/60 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#94A3B8]/40" />
-                      <span>Institutional Faculty Head</span>
+                    <div className="font-mono text-[11px] text-[#9EB3A8]/80 flex items-center gap-1.5 pt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#009865]" />
+                      <span>{contact.designation || contact.role}</span>
                     </div>
                   )}
                 </div>
@@ -665,9 +665,9 @@ export default function AnimatedFooter({
               idle="wave"
               idleSpeed={1.2}
               clickRipple={true}
-              textColor="#FFFFFF"
-              pressureColor="#D4FF00"
-              strokeColor="#D4FF00"
+              textColor="#F0FAF5"
+              pressureColor="#22B380"
+              strokeColor="#009865"
               strokeWidth={2}
               minFontSize={32}
             />
@@ -680,15 +680,15 @@ export default function AnimatedFooter({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="pt-6 border-t border-[#25202B]/60 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#71717A]"
+          className="pt-6 border-t border-[#9EB3A8]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#9EB3A8]/70"
         >
           <div>
             © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[#D4FF00]">White & Acid Lime Palette</span>
+            <span className="text-[#009865]">IUCEE EWB HITAM Emerald Palette</span>
             <span>•</span>
-            <span className="text-white">Where Ideas Get Real</span>
+            <span className="text-[#F0FAF5]">Where Ideas Get Real</span>
           </div>
         </motion.div>
       </div>

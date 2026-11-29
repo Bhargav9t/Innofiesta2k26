@@ -49,14 +49,14 @@ export default function EventsBento() {
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E2024] border border-[#C2410C]/40 text-[#D97706] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0D0E11]">
-            <Pin className="w-3.5 h-3.5 text-[#EA580C]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12231A] border border-[#009865]/40 text-[#009865] font-mono text-xs uppercase tracking-widest mb-3 shadow-[2px_2px_0px_#0A130E]">
+            <Pin className="w-3.5 h-3.5 text-[#009865]" />
             <span>Official Flagship Tracks // {festMeta.dates}</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-serif font-black text-[#F4F1EA]">
-            Flagship Arenas <span className="text-[#EA580C]">Bento Grid</span>
+          <h2 className="text-3xl md:text-5xl font-serif font-black text-[#F0FAF5]">
+            Flagship Arenas <span className="text-[#009865]">Bento Grid</span>
           </h2>
-          <p className="mt-2 text-sm text-[#A1A1AA] max-w-xl">
+          <p className="mt-2 text-sm text-[#9EB3A8] max-w-xl">
             {festMeta.policy} Explore our three premier tracks designed for practical innovation, rhetoric, and systems safety.
           </p>
         </div>
@@ -73,17 +73,17 @@ export default function EventsBento() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`relative px-3 py-1.5 rounded-md font-mono text-xs transition-all flex items-center gap-1.5 cursor-pointer select-none ${
                   isSelected
-                    ? 'bg-[#C2410C] text-[#F4F1EA] shadow-[3px_3px_0px_#0D0E11] font-semibold -translate-y-0.5'
-                    : 'bg-[#1E2024]/90 text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#27272A] shadow-[2px_2px_0px_#0D0E11]'
+                    ? 'bg-[#009865] text-[#F0FAF5] shadow-[3px_3px_0px_#0A130E] font-semibold -translate-y-0.5'
+                    : 'bg-[#12231A]/90 text-[#9EB3A8] hover:text-[#F0FAF5] border border-[#12231A] shadow-[2px_2px_0px_#0A130E]'
                 }`}
               >
                 {/* Brass Pushpin Dot */}
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#009865]" />
                 <span>{cat}</span>
 
                 {/* +1 Badge on Flagship Track */}
                 {isFlagshipCategory && (
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#EA580C] text-[#F4F1EA] text-[10px] font-bold font-mono animate-pulse shadow-[0_0_8px_rgba(234,88,12,0.8)]">
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full bg-[#009865] text-[#F0FAF5] text-[10px] font-bold font-mono animate-pulse shadow-[0_0_8px_rgba(234,88,12,0.8)]">
                     Board
                   </span>
                 )}
@@ -101,7 +101,7 @@ export default function EventsBento() {
               layout
               key={track.id}
               onClick={() => openTrackModal(track)}
-              className={`diorama-card !bg-[#1E2024]/85 backdrop-blur-md cursor-pointer group flex flex-col justify-between hover:border-[#EA580C]/80 ${track.colSpan}`}
+              className={`diorama-card !bg-[#12231A]/85 backdrop-blur-md cursor-pointer group flex flex-col justify-between hover:border-[#009865]/80 ${track.colSpan}`}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
             >
@@ -121,47 +121,47 @@ export default function EventsBento() {
                     </span>
                   </div>
 
-                  <span className="px-2 py-0.5 rounded-full bg-[#121316] border border-[#C2410C]/40 text-[#D97706] font-mono text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#12231A] border border-[#009865]/40 text-[#009865] font-mono text-[10px] font-bold">
                     {track.badge}
                   </span>
                 </div>
 
-                <div className="font-mono text-[11px] text-[#EA580C] mb-1 font-semibold">
+                <div className="font-mono text-[11px] text-[#009865] mb-1 font-semibold">
                   // {track.tagline}
                 </div>
 
-                <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F4F1EA] group-hover:text-[#EA580C] transition-colors leading-snug">
+                <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F0FAF5] group-hover:text-[#009865] transition-colors leading-snug">
                   {track.title}
                 </h3>
 
-                <p className="mt-3 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                <p className="mt-3 text-xs sm:text-sm text-[#9EB3A8] leading-relaxed">
                   {track.shortDesc}
                 </p>
 
                 {/* Quick Track Highlight Badges */}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="px-2 py-1 rounded bg-[#121316]/90 border border-[#27272A] font-mono text-[10px] text-[#F4F1EA]">
+                  <span className="px-2 py-1 rounded bg-[#12231A]/90 border border-[#12231A] font-mono text-[10px] text-[#F0FAF5]">
                     Format: {track.formatSummary}
                   </span>
-                  <span className="px-2 py-1 rounded bg-[#121316]/90 border border-[#48A842]/30 font-mono text-[10px] text-[#48A842]">
+                  <span className="px-2 py-1 rounded bg-[#12231A]/90 border border-[#48A842]/30 font-mono text-[10px] text-[#48A842]">
                     {track.policy}
                   </span>
                 </div>
               </div>
 
               {/* Card Footer Info */}
-              <div className="mt-6 pt-4 border-t border-[#C2410C]/20 flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-[#009865]/20 flex items-center justify-between">
                 <div className="flex items-center gap-4 text-xs font-mono">
-                  <div className="text-[#F4F1EA]">
-                    <span className="text-[#A1A1AA]">Team:</span>{' '}
-                    <strong className="text-[#D97706]">{track.teamSize}</strong>
+                  <div className="text-[#F0FAF5]">
+                    <span className="text-[#9EB3A8]">Team:</span>{' '}
+                    <strong className="text-[#009865]">{track.teamSize}</strong>
                   </div>
-                  <div className="hidden sm:inline-block text-[#A1A1AA]">
+                  <div className="hidden sm:inline-block text-[#9EB3A8]">
                     {track.roundsCount} Rounds
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1 font-mono text-xs text-[#EA580C] group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center gap-1 font-mono text-xs text-[#009865] group-hover:translate-x-1 transition-transform">
                   <span>View Details</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
@@ -174,60 +174,60 @@ export default function EventsBento() {
       {/* Unfolded Technical Blueprint Detail Modal */}
       <AnimatePresence>
         {activeModalTrack && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0D0E11]/85 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0A130E]/85 backdrop-blur-md">
             <motion.div
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-3xl diorama-card !p-6 sm:!p-8 !bg-[#1E2024] border-2 border-dashed border-[#C2410C] shadow-[8px_8px_0px_#0D0E11] max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-3xl diorama-card !p-6 sm:!p-8 !bg-[#12231A] border-2 border-dashed border-[#009865] shadow-[8px_8px_0px_#0A130E] max-h-[90vh] overflow-y-auto"
             >
               {/* Technical Blueprint Header Stamp */}
-              <div className="flex items-center justify-between border-b border-dashed border-[#C2410C]/40 pb-4 mb-4">
+              <div className="flex items-center justify-between border-b border-dashed border-[#009865]/40 pb-4 mb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#EA580C]" />
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#D97706]">
+                    <FileText className="w-4 h-4 text-[#009865]" />
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#009865]">
                       Technical Blueprint // {activeModalTrack.id.toUpperCase()}
                     </span>
                   </div>
-                  <h3 className="font-serif font-black text-2xl text-[#F4F1EA] mt-1">
+                  <h3 className="font-serif font-black text-2xl text-[#F0FAF5] mt-1">
                     {activeModalTrack.title}
                   </h3>
-                  <div className="font-mono text-xs text-[#EA580C] mt-0.5">
+                  <div className="font-mono text-xs text-[#009865] mt-0.5">
                     {activeModalTrack.tagline}
                   </div>
                 </div>
 
                 <button
                   onClick={() => setActiveModalTrack(null)}
-                  className="p-2 rounded-lg bg-[#121316] text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#27272A] shadow-[2px_2px_0px_#0D0E11]"
+                  className="p-2 rounded-lg bg-[#12231A] text-[#9EB3A8] hover:text-[#F0FAF5] border border-[#12231A] shadow-[2px_2px_0px_#0A130E]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Tagline & Specs Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-lg bg-[#121316] border border-[#27272A] mb-5 font-mono text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-lg bg-[#12231A] border border-[#12231A] mb-5 font-mono text-xs">
                 <div>
-                  <span className="text-[#A1A1AA] block text-[10px]">TEAM SIZE</span>
-                  <strong className="text-[#F4F1EA] text-xs">{activeModalTrack.teamSize}</strong>
+                  <span className="text-[#9EB3A8] block text-[10px]">TEAM SIZE</span>
+                  <strong className="text-[#F0FAF5] text-xs">{activeModalTrack.teamSize}</strong>
                 </div>
                 <div>
-                  <span className="text-[#A1A1AA] block text-[10px]">TOTAL ROUNDS</span>
-                  <strong className="text-[#D97706] text-xs">{activeModalTrack.roundsCount} Rounds</strong>
+                  <span className="text-[#9EB3A8] block text-[10px]">TOTAL ROUNDS</span>
+                  <strong className="text-[#009865] text-xs">{activeModalTrack.roundsCount} Rounds</strong>
                 </div>
                 <div>
-                  <span className="text-[#A1A1AA] block text-[10px]">POLICY</span>
+                  <span className="text-[#9EB3A8] block text-[10px]">POLICY</span>
                   <strong className="text-[#48A842] text-xs">Non-Elimination</strong>
                 </div>
                 <div>
-                  <span className="text-[#A1A1AA] block text-[10px]">CATEGORY</span>
-                  <strong className="text-[#EA580C] text-xs">{activeModalTrack.category}</strong>
+                  <span className="text-[#9EB3A8] block text-[10px]">CATEGORY</span>
+                  <strong className="text-[#009865] text-xs">{activeModalTrack.category}</strong>
                 </div>
               </div>
 
               {/* Interactive Modal Sub-Navigation Tabs */}
-              <div className="flex items-center gap-2 border-b border-[#27272A] pb-3 mb-5 overflow-x-auto">
+              <div className="flex items-center gap-2 border-b border-[#12231A] pb-3 mb-5 overflow-x-auto">
                 {[
                   { id: 'overview', label: 'Overview & Objectives' },
                   { id: 'rounds', label: 'Rounds & Structure' },
@@ -243,8 +243,8 @@ export default function EventsBento() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-3 py-1.5 rounded font-mono text-xs whitespace-nowrap transition-all ${
                       activeTab === tab.id
-                        ? 'bg-[#C2410C] text-[#F4F1EA] font-bold shadow-[2px_2px_0px_#0D0E11]'
-                        : 'bg-[#121316] text-[#A1A1AA] hover:text-[#F4F1EA] border border-[#27272A]'
+                        ? 'bg-[#009865] text-[#F0FAF5] font-bold shadow-[2px_2px_0px_#0A130E]'
+                        : 'bg-[#12231A] text-[#9EB3A8] hover:text-[#F0FAF5] border border-[#12231A]'
                     }`}
                   >
                     {tab.label}
@@ -256,21 +256,21 @@ export default function EventsBento() {
               {activeTab === 'overview' && (
                 <div className="space-y-4">
                   <div>
-                    <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                    <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2">
                       // Track Overview
                     </h4>
-                    <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed bg-[#121316]/60 p-3.5 rounded-lg border border-[#27272A]">
+                    <p className="text-xs sm:text-sm text-[#9EB3A8] leading-relaxed bg-[#12231A]/60 p-3.5 rounded-lg border border-[#12231A]">
                       {activeModalTrack.details.overview}
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="font-mono text-xs uppercase text-[#D97706] font-semibold mb-2">
+                    <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2">
                       // Core Learning Objectives
                     </h4>
                     <ul className="space-y-2">
                       {activeModalTrack.details.objectives.map((obj, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs text-[#F4F1EA]/90">
+                        <li key={idx} className="flex items-start gap-2.5 text-xs text-[#F0FAF5]/90">
                           <CheckCircle2 className="w-4 h-4 text-[#48A842] shrink-0 mt-0.5" />
                           <span>{obj}</span>
                         </li>
@@ -280,13 +280,13 @@ export default function EventsBento() {
 
                   {/* Monopoly Specific: Resources */}
                   {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
-                    <div className="mt-4 pt-4 border-t border-[#27272A]">
+                    <div className="mt-4 pt-4 border-t border-[#12231A]">
                       <h4 className="font-mono text-xs uppercase text-[#48A842] font-semibold mb-2.5">
                         // Board Setup & Cohort Format
                       </h4>
-                      <div className="p-2.5 rounded bg-[#121316] border border-[#27272A] text-xs">
-                        <strong className="text-[#EA580C] block font-mono">6m × 6m Arena Canvas</strong>
-                        <span className="text-[#A1A1AA] text-[11px]">Non-elimination innovation sprint with central Wheel of Chaos and live commercial showcase.</span>
+                      <div className="p-2.5 rounded bg-[#12231A] border border-[#12231A] text-xs">
+                        <strong className="text-[#009865] block font-mono">6m × 6m Arena Canvas</strong>
+                        <span className="text-[#9EB3A8] text-[11px]">Non-elimination innovation sprint with central Wheel of Chaos and live commercial showcase.</span>
                       </div>
                     </div>
                   )}
@@ -302,18 +302,18 @@ export default function EventsBento() {
                       {(innovationMonopolyData.rounds || []).map((rnd) => (
                         <div
                           key={rnd.roundNumber}
-                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                          className="p-3.5 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1.5"
                         >
                           <div className="flex items-center justify-between font-mono text-xs">
-                            <span className="text-[#EA580C] font-bold">
+                            <span className="text-[#009865] font-bold">
                               Round {rnd.roundNumber} // {rnd.name}
                             </span>
-                            <span className="text-[#D97706]">{rnd.points} PTS</span>
+                            <span className="text-[#009865]">{rnd.points} PTS</span>
                           </div>
                           <div className="font-mono text-[10px] text-[#48A842]">
                             Deliverable: {rnd.deliverable}
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
+                          <p className="text-xs text-[#9EB3A8]">{rnd.description}</p>
                         </div>
                       ))}
                     </div>
@@ -325,18 +325,18 @@ export default function EventsBento() {
                       {finalWordData.rounds.map((rnd) => (
                         <div
                           key={rnd.roundNumber}
-                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                          className="p-3.5 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1.5"
                         >
                           <div className="flex items-center justify-between font-mono text-xs">
-                            <span className="text-[#EA580C] font-bold">
+                            <span className="text-[#009865] font-bold">
                               Round {rnd.roundNumber}: {rnd.name} ({rnd.points} pts)
                             </span>
-                            <span className="text-[#D97706]">{rnd.duration}</span>
+                            <span className="text-[#009865]">{rnd.duration}</span>
                           </div>
                           <div className="font-mono text-[10px] text-[#48A842]">
                             Format: {rnd.formatType}
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
+                          <p className="text-xs text-[#9EB3A8]">{rnd.description}</p>
                         </div>
                       ))}
                     </div>
@@ -348,15 +348,15 @@ export default function EventsBento() {
                       {simCrashData.rounds.map((rnd) => (
                         <div
                           key={rnd.roundNumber}
-                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                          className="p-3.5 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1.5"
                         >
                           <div className="flex items-center justify-between font-mono text-xs">
-                            <span className="text-[#EA580C] font-bold">
+                            <span className="text-[#009865] font-bold">
                               Round {rnd.roundNumber}: {rnd.name} ({rnd.points} pts)
                             </span>
-                            <span className="text-[#D97706]">{rnd.focus}</span>
+                            <span className="text-[#009865]">{rnd.focus}</span>
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">{rnd.description}</p>
+                          <p className="text-xs text-[#9EB3A8]">{rnd.description}</p>
                           {rnd.scoreBreakdown && (
                             <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px] text-[#48A842]">
                               <span>Hazard: {rnd.scoreBreakdown.hazardResilience} pts</span>
@@ -380,18 +380,18 @@ export default function EventsBento() {
                       {(rolexData.sdgProblemStatements || []).map((sdg) => (
                         <div
                           key={sdg.id}
-                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-1.5"
+                          className="p-3.5 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1.5"
                         >
                           <div className="flex items-center gap-2 font-mono text-xs">
-                            <span className="px-2 py-0.5 rounded bg-[#C2410C]/30 text-[#EA580C] font-bold">
+                            <span className="px-2 py-0.5 rounded bg-[#009865]/30 text-[#009865] font-bold">
                               SDG {sdg.sdgNumber}
                             </span>
-                            <span className="text-[#F4F1EA] font-semibold">{sdg.sdgName}: {sdg.title}</span>
+                            <span className="text-[#F0FAF5] font-semibold">{sdg.sdgName}: {sdg.title}</span>
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">
-                            <strong className="text-[#D97706]">Stakeholder A:</strong> {sdg.stakeholderA.role} — {sdg.stakeholderA.name} ({sdg.stakeholderA.scenario})
+                          <p className="text-xs text-[#9EB3A8]">
+                            <strong className="text-[#009865]">Stakeholder A:</strong> {sdg.stakeholderA.role} — {sdg.stakeholderA.name} ({sdg.stakeholderA.scenario})
                           </p>
-                          <p className="text-xs text-[#A1A1AA]">
+                          <p className="text-xs text-[#9EB3A8]">
                             <strong className="text-[#48A842]">Stakeholder B:</strong> {sdg.stakeholderB.role} — {sdg.stakeholderB.name} ({sdg.stakeholderB.scenario})
                           </p>
                         </div>
@@ -402,16 +402,16 @@ export default function EventsBento() {
                   {/* The Final Word Debate Motions */}
                   {activeModalTrack.id === 'final-word' && (
                     <div className="space-y-3">
-                      <div className="font-mono text-xs text-[#D97706] mb-2">
+                      <div className="font-mono text-xs text-[#009865] mb-2">
                         // Sample Live Debate Motions (Round 2 Cross-Examination)
                       </div>
                       {finalWordData.sampleDebateMotions.map((motionText, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex items-start gap-3"
+                          className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] flex items-start gap-3"
                         >
-                          <span className="font-mono text-xs text-[#EA580C] font-bold">M{idx + 1}.</span>
-                          <span className="text-xs sm:text-sm text-[#F4F1EA]">"{motionText}"</span>
+                          <span className="font-mono text-xs text-[#009865] font-bold">M{idx + 1}.</span>
+                          <span className="text-xs sm:text-sm text-[#F0FAF5]">"{motionText}"</span>
                         </div>
                       ))}
                     </div>
@@ -423,31 +423,31 @@ export default function EventsBento() {
                       {simCrashData.problemStatements.map((prob) => (
                         <div
                           key={prob.id}
-                          className="p-3.5 rounded-lg bg-[#121316] border border-[#27272A] space-y-2"
+                          className="p-3.5 rounded-lg bg-[#12231A] border border-[#12231A] space-y-2"
                         >
                           <div className="flex items-center gap-2 font-mono text-xs">
                             <span className="px-2 py-0.5 rounded bg-[#48A842]/20 text-[#48A842] font-bold">
                               SYS {prob.number}
                             </span>
-                            <strong className="text-[#F4F1EA]">{prob.title}</strong>
+                            <strong className="text-[#F0FAF5]">{prob.title}</strong>
                           </div>
-                          <div className="font-mono text-[10px] text-[#D97706]">
+                          <div className="font-mono text-[10px] text-[#009865]">
                             Domain: {prob.domain}
                           </div>
-                          <p className="text-xs text-[#A1A1AA]">{prob.context}</p>
+                          <p className="text-xs text-[#9EB3A8]">{prob.context}</p>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
-                            <div className="bg-[#0D0E11]/80 p-2 rounded border border-[#27272A]">
-                              <strong className="text-[#EA580C] block font-mono">Sensors / Inputs:</strong>
-                              <ul className="list-disc list-inside text-[#A1A1AA] space-y-0.5 mt-1">
+                            <div className="bg-[#0A130E]/80 p-2 rounded border border-[#12231A]">
+                              <strong className="text-[#009865] block font-mono">Sensors / Inputs:</strong>
+                              <ul className="list-disc list-inside text-[#9EB3A8] space-y-0.5 mt-1">
                                 {prob.sensors.slice(0, 3).map((s, si) => (
                                   <li key={si}>{s}</li>
                                 ))}
                               </ul>
                             </div>
-                            <div className="bg-[#0D0E11]/80 p-2 rounded border border-[#27272A]">
+                            <div className="bg-[#0A130E]/80 p-2 rounded border border-[#12231A]">
                               <strong className="text-[#48A842] block font-mono">Actuators / Outputs:</strong>
-                              <ul className="list-disc list-inside text-[#A1A1AA] space-y-0.5 mt-1">
+                              <ul className="list-disc list-inside text-[#9EB3A8] space-y-0.5 mt-1">
                                 {prob.actuators.slice(0, 3).map((a, ai) => (
                                   <li key={ai}>{a}</li>
                                 ))}
@@ -455,12 +455,12 @@ export default function EventsBento() {
                             </div>
                           </div>
 
-                          <div className="bg-[#C2410C]/10 border border-dashed border-[#C2410C]/40 p-2 rounded">
-                            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#EA580C] font-semibold">
+                          <div className="bg-[#009865]/10 border border-dashed border-[#009865]/40 p-2 rounded">
+                            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#009865] font-semibold">
                               <AlertTriangle className="w-3 h-3" />
                               <span>Sample Live Crash Challenge:</span>
                             </div>
-                            <div className="text-[11px] text-[#F4F1EA] mt-0.5">
+                            <div className="text-[11px] text-[#F0FAF5] mt-0.5">
                               {prob.crashChallenges[0]}
                             </div>
                           </div>
@@ -477,20 +477,20 @@ export default function EventsBento() {
                   {/* Rubric Breakdown for Rolex / Monopoly */}
                   {(activeModalTrack.id === 'rolex' || activeModalTrack.id === 'innoquest' || activeModalTrack.id === 'innovation-monopoly') && (
                     <div>
-                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                      <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2">
                         // 100-Point Evaluation Rubric
                       </h4>
                       <div className="space-y-2">
                         {(rolexData.judgingRubric || []).map((rubric, rIdx) => (
                           <div
                             key={rIdx}
-                            className="p-2.5 rounded bg-[#121316] border border-[#27272A] flex items-center justify-between gap-3 text-xs"
+                            className="p-2.5 rounded bg-[#12231A] border border-[#12231A] flex items-center justify-between gap-3 text-xs"
                           >
                             <div>
-                              <strong className="text-[#F4F1EA] block">{rubric.criterion}</strong>
-                              <span className="text-[#A1A1AA] text-[10px]">{rubric.phase}</span>
+                              <strong className="text-[#F0FAF5] block">{rubric.criterion}</strong>
+                              <span className="text-[#9EB3A8] text-[10px]">{rubric.phase}</span>
                             </div>
-                            <span className="font-mono font-bold text-[#EA580C] text-sm shrink-0">
+                            <span className="font-mono font-bold text-[#009865] text-sm shrink-0">
                               {rubric.points} pts
                             </span>
                           </div>
@@ -502,24 +502,24 @@ export default function EventsBento() {
                   {/* Criteria for Final Word */}
                   {activeModalTrack.id === 'final-word' && (
                     <div className="space-y-3">
-                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                      <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2">
                         // Scoring Criteria (100 Points Total)
                       </h4>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
-                        <strong className="text-[#D97706] font-mono text-xs block">Round 1 — Your Take (30 pts):</strong>
-                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1">
+                        <strong className="text-[#009865] font-mono text-xs block">Round 1 — Your Take (30 pts):</strong>
+                        <ul className="text-xs text-[#9EB3A8] list-disc list-inside">
                           {finalWordData.judgingCriteria.round1.map((c, i) => <li key={i}>{c}</li>)}
                         </ul>
                       </div>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
-                        <strong className="text-[#EA580C] font-mono text-xs block">Round 2 — The Other Side (40 pts):</strong>
-                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1">
+                        <strong className="text-[#009865] font-mono text-xs block">Round 2 — The Other Side (40 pts):</strong>
+                        <ul className="text-xs text-[#9EB3A8] list-disc list-inside">
                           {finalWordData.judgingCriteria.round2.map((c, i) => <li key={i}>{c}</li>)}
                         </ul>
                       </div>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] space-y-1">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] space-y-1">
                         <strong className="text-[#48A842] font-mono text-xs block">Round 3 — The Unwritten (30 pts):</strong>
-                        <ul className="text-xs text-[#A1A1AA] list-disc list-inside">
+                        <ul className="text-xs text-[#9EB3A8] list-disc list-inside">
                           {finalWordData.judgingCriteria.round3.map((c, i) => <li key={i}>{c}</li>)}
                         </ul>
                       </div>
@@ -529,38 +529,38 @@ export default function EventsBento() {
                   {/* Rubric for SimCrash */}
                   {activeModalTrack.id === 'simcrash' && (
                     <div className="space-y-3">
-                      <h4 className="font-mono text-xs uppercase text-[#EA580C] font-semibold mb-2">
+                      <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2">
                         // 100-Point Scoring Rubric
                       </h4>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] flex justify-between items-center text-xs">
                         <span>Round 1: System Architecture & State Machine Design</span>
-                        <strong className="font-mono text-[#EA580C]">25 pts</strong>
+                        <strong className="font-mono text-[#009865]">25 pts</strong>
                       </div>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] flex justify-between items-center text-xs">
                         <span>Round 2: Decision Logic Build & Baseline Simulator Run</span>
-                        <strong className="font-mono text-[#EA580C]">25 pts</strong>
+                        <strong className="font-mono text-[#009865]">25 pts</strong>
                       </div>
-                      <div className="p-3 rounded-lg bg-[#121316] border border-[#27272A] flex justify-between items-center text-xs">
+                      <div className="p-3 rounded-lg bg-[#12231A] border border-[#12231A] flex justify-between items-center text-xs">
                         <div>
                           <span>Round 3: Live Disaster & Edge Crash Scenarios</span>
-                          <div className="text-[10px] text-[#A1A1AA]">Hazard 20 pts • Conflicting Sensors 15 pts • Fail-safe 15 pts</div>
+                          <div className="text-[10px] text-[#9EB3A8]">Hazard 20 pts • Conflicting Sensors 15 pts • Fail-safe 15 pts</div>
                         </div>
-                        <strong className="font-mono text-[#EA580C]">50 pts</strong>
+                        <strong className="font-mono text-[#009865]">50 pts</strong>
                       </div>
                     </div>
                   )}
 
                   {/* Official Awards List */}
-                  <div className="mt-4 pt-4 border-t border-[#27272A]">
-                    <h4 className="font-mono text-xs uppercase text-[#D97706] font-semibold mb-2 flex items-center gap-1.5">
-                      <Award className="w-4 h-4 text-[#D97706]" />
+                  <div className="mt-4 pt-4 border-t border-[#12231A]">
+                    <h4 className="font-mono text-xs uppercase text-[#009865] font-semibold mb-2 flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#009865]" />
                       <span>Official Track Awards</span>
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {activeModalTrack.details.awards.map((awd, ai) => (
                         <span
                           key={ai}
-                          className="px-2.5 py-1 rounded bg-[#121316] border border-[#D97706]/40 font-mono text-xs text-[#F4F1EA]"
+                          className="px-2.5 py-1 rounded bg-[#12231A] border border-[#009865]/40 font-mono text-xs text-[#F0FAF5]"
                         >
                           🏆 {awd}
                         </span>
@@ -571,8 +571,8 @@ export default function EventsBento() {
               )}
 
               {/* Modal CTA */}
-              <div className="mt-8 pt-4 border-t border-[#C2410C]/30 flex flex-wrap items-center justify-between gap-4">
-                <span className="font-mono text-xs text-[#A1A1AA]">
+              <div className="mt-8 pt-4 border-t border-[#009865]/30 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-mono text-xs text-[#9EB3A8]">
                   {festMeta.policy}
                 </span>
 

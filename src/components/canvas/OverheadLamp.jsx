@@ -201,7 +201,7 @@ export default function OverheadLamp() {
     // Flash tungsten filament emissive intensity to acid lime
     if (filamentMatRef.current && filamentMatRef.current.color) {
       gsap.to(filamentMatRef.current.color, {
-        r: 0.831, // #D4FF00
+        r: 0.596, // #009865
         g: 1.0,
         b: 0.0,
         duration: 0.12,
@@ -397,7 +397,7 @@ export default function OverheadLamp() {
 
   // Turned Nickel & Steel Socket
   const socketMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#D4FF00' : '#94A3B8',
+    color: isLampOn ? '#009865' : '#9EB3A8',
     metalness: 0.95,
     roughness: 0.16,
   }), [isLampOn]);
@@ -413,7 +413,7 @@ export default function OverheadLamp() {
 
   // Interior Mirror Reflector (High Chrome Specular)
   const shadeInteriorReflectorMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#FFFFFF' : '#E2E8F0',
+    color: isLampOn ? '#F0FAF5' : '#9EB3A8',
     metalness: 0.98,
     roughness: 0.05,
     side: THREE.BackSide,
@@ -421,14 +421,14 @@ export default function OverheadLamp() {
 
   // Polished Chrome Rim Ring
   const shadeRimMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#D4FF00' : '#F8FAFC',
+    color: isLampOn ? '#009865' : '#F0FAF5',
     metalness: 0.98,
     roughness: 0.06,
   }), [isLampOn]);
 
   // Crystal Glass Envelope
   const bulbGlassMat = useMemo(() => new THREE.MeshPhysicalMaterial({
-    color: isLampOn ? '#FFFFFF' : '#FFFFFF',
+    color: isLampOn ? '#F0FAF5' : '#F0FAF5',
     transmission: 0.95,
     opacity: 0.9,
     transparent: true,
@@ -441,27 +441,27 @@ export default function OverheadLamp() {
 
   // Tungsten Filament Material
   const filamentMat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: isLampOn ? '#D4FF00' : '#64748B',
+    color: isLampOn ? '#009865' : '#9EB3A8',
   }), [isLampOn]);
 
   // Beaded Chrome Chain & Hardware
   const cordChainMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#FFFFFF' : '#E2E8F0',
+    color: isLampOn ? '#F0FAF5' : '#9EB3A8',
     metalness: 0.95,
     roughness: 0.14,
   }), [isLampOn]);
 
   const cordBeadMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#D4FF00' : '#F8FAFC',
+    color: isLampOn ? '#009865' : '#F0FAF5',
     metalness: 0.98,
     roughness: 0.08,
   }), [isLampOn]);
 
   const cordHandleMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: isLampOn ? '#D4FF00' : '#CBD5E1',
+    color: isLampOn ? '#009865' : '#9EB3A8',
     metalness: 0.92,
     roughness: 0.16,
-    emissive: isLampOn ? '#D4FF00' : '#000000',
+    emissive: isLampOn ? '#009865' : '#0A130E',
     emissiveIntensity: isLampOn ? 0.6 : 0,
   }), [isLampOn]);
 
@@ -533,7 +533,7 @@ export default function OverheadLamp() {
           {/* Active Filament Core Light (Blazing Acid Lime when ON) */}
           {isLampOn && (
             <pointLight
-              color="#D4FF00"
+              color="#009865"
               intensity={45}
               distance={9}
               decay={1.8}
@@ -556,7 +556,7 @@ export default function OverheadLamp() {
             <spotLight
               ref={spotLightRef}
               position={[0, -0.15, 0]}
-              color="#FFFFFF"
+              color="#F0FAF5"
               intensity={110}
               angle={0.65}
               penumbra={0.5}
@@ -567,7 +567,7 @@ export default function OverheadLamp() {
 
             <pointLight
               position={[0, -0.2, 0]}
-              color="#D4FF00"
+              color="#009865"
               intensity={25}
               distance={9}
               decay={1.8}
@@ -576,7 +576,7 @@ export default function OverheadLamp() {
             <mesh position={[0, -3.75, 0]}>
               <cylinderGeometry args={[0.25, 4.8, 7.5, 32, 1, true]} />
               <meshBasicMaterial
-                color="#D4FF00"
+                color="#009865"
                 transparent
                 opacity={0.07}
                 blending={THREE.AdditiveBlending}

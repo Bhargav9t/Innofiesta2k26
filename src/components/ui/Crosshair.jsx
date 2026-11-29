@@ -10,14 +10,14 @@ const HIDDEN = 'crosshair-cursor-hidden';
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const toRgb = (ctx, color) => {
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = '#0A130E';
   ctx.fillStyle = color;
   const value = String(ctx.fillStyle);
   if (value.startsWith('#')) {
     const hex = parseInt(value.slice(1, 7), 16);
     return { r: (hex >> 16) & 255, g: (hex >> 8) & 255, b: hex & 255, a: 1 };
   }
-  const parts = value.match(/[\d.]+/g)?.map(Number) ?? [255, 255, 255, 1];
+  const parts = value.match(/[\d.]+/g)?.map(Number) ?? [152, 83, 76, 1];
   return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
 };
 
@@ -25,7 +25,7 @@ const DEFAULT_CARD_SELECTOR =
   '.clay-card, .clay-card-teal, .diorama-card, .brutalist-card, .brutalist-card-teal, [data-card], [data-crosshair-card], [data-crosshair-target]';
 
 const Crosshair = ({
-  color = '#ffffff',
+  color = '#009865',
   containerRef = null,
   thickness = 1,
   opacity = 0.85,
@@ -127,7 +127,7 @@ const Crosshair = ({
       ctx.beginPath();
       ctx.roundRect(left, top, width, height, 3);
       ctx.fill();
-      ctx.fillStyle = light ? '#0a0a0a' : '#ffffff';
+      ctx.fillStyle = light ? '#0A130E' : '#F0FAF5';
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
       ctx.fillText(text, left + width / 2, top + height / 2 + 0.5);

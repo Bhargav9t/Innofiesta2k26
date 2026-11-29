@@ -9,8 +9,8 @@ import { useStage } from '../../context/StageContext';
 function CanvasLoader() {
   return (
     <Html center>
-      <div className="diorama-card !p-3 flex items-center gap-3 whitespace-nowrap text-[#F4F1EA] font-mono text-xs border border-[#C2410C]/40 bg-[#121316]">
-        <div className="w-3.5 h-3.5 rounded-full border-2 border-t-[#EA580C] border-r-transparent animate-spin" />
+      <div className="diorama-card !p-3 flex items-center gap-3 whitespace-nowrap text-[#F0FAF5] font-mono text-xs border border-[#009865]/40 bg-[#12231A]">
+        <div className="w-3.5 h-3.5 rounded-full border-2 border-t-[#009865] border-r-transparent animate-spin" />
         <span>Fabricating 12 FPS Monopoly House Diorama...</span>
       </div>
     </Html>
@@ -35,15 +35,15 @@ export default function StageCanvas() {
         className="w-full h-full"
       >
         {/* Pure Soundstage Void Background (Pure monochrome black when off) */}
-        <color attach="background" args={[isLampOn ? '#0D0E11' : '#050505']} />
+        <color attach="background" args={[isLampOn ? '#0A130E' : '#050505']} />
 
         {/* Depth Fog (Pure black fog when off) */}
-        <fogExp2 attach="fog" args={[isLampOn ? '#0D0E11' : '#000000', isLampOn ? 0.038 : 0.05]} />
+        <fogExp2 attach="fog" args={[isLampOn ? '#0A130E' : '#000000', isLampOn ? 0.038 : 0.05]} />
 
         {/* Studio Ambient & Hemispheric Bounce Lighting */}
         <ambientLight
           intensity={isLampOn ? 0.75 : 0.18}
-          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
+          color={isLampOn ? '#FFFBEB' : '#F0FAF5'}
         />
 
         {isLampOn && (
@@ -58,28 +58,28 @@ export default function StageCanvas() {
         <directionalLight
           position={[0, 13.5, -4.0]}
           intensity={isLampOn ? 1.8 : 3.8}
-          color={isLampOn ? '#F4F1EA' : '#FFFFFF'}
+          color={isLampOn ? '#F0FAF5' : '#F0FAF5'}
         />
 
         {/* Left Studio Fill Light */}
         <directionalLight
           position={[-5.5, 8.5, 4.5]}
           intensity={isLampOn ? 1.4 : 2.8}
-          color={isLampOn ? '#FEF3C7' : '#FFFFFF'}
+          color={isLampOn ? '#FEF3C7' : '#F0FAF5'}
         />
 
         {/* Right Studio Key Light */}
         <directionalLight
           position={[5.5, 9.5, 5.5]}
           intensity={isLampOn ? 2.2 : 2.8}
-          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
+          color={isLampOn ? '#FFFBEB' : '#F0FAF5'}
         />
 
         {/* Front Key Light */}
         <directionalLight
           position={[0, 7.5, 7.5]}
           intensity={isLampOn ? 1.2 : 1.6}
-          color={isLampOn ? '#FFFBEB' : '#FFFFFF'}
+          color={isLampOn ? '#FFFBEB' : '#F0FAF5'}
         />
 
         {/* Dedicated Warm Fill Light for House Interior Models */}
@@ -110,7 +110,7 @@ export default function StageCanvas() {
           scale={11.0}
           blur={1.8}
           far={4.0}
-          color="#0D0E11"
+          color="#0A130E"
         />
 
         {/* Camera Rig */}

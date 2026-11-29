@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
@@ -46,16 +47,16 @@ export default function HeroOverlay() {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7 flex flex-col items-start w-full"
         >
-          {/* Claymorphic Header Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full clay-pill text-[#D4FF00] font-mono text-xs uppercase tracking-wider mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
+          {/* Header Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full clay-pill text-[#9EB3A8] font-mono text-xs uppercase tracking-wider mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#009865] lamp-filament-flicker" />
             <span>{festMeta.dates} • {festMeta.organizer.name}</span>
           </div>
 
           {/* Accessible Semantic Heading for Screen Readers & SEO */}
           <h1 className="sr-only">Where Ideas Get Real. - INNOFIESTA 2026</h1>
 
-          {/* TechText from React Bits: Interactive Wordmark with White & Acid Lime Theme */}
+          {/* TechText from React Bits: Interactive Wordmark with Cream & Terracotta Theme */}
           <div className="w-full max-w-4xl h-[100px] sm:h-[130px] md:h-[160px] lg:h-[180px] relative -ml-1.5 my-2">
             <TechText
               text="Where Ideas Get Real."
@@ -64,23 +65,23 @@ export default function HeroOverlay() {
               fontSize={140}
               letterSpacing={-0.03}
               align="left"
-              color="#FFFFFF"
-              accentColor="#D4FF00"
+              color="#F0FAF5"
+              accentColor="#22B380"
               wordColors={{
-                Where: '#FFFFFF',
-                Ideas: '#FFFFFF',
-                Get: '#D4FF00',
-                Real: '#D4FF00',
-                'Real.': '#D4FF00',
-                '.': '#D4FF00'
+                Where: '#F0FAF5',
+                Ideas: '#F0FAF5',
+                Get: '#F0FAF5',
+                Real: '#22B380',
+                'Real.': '#22B380',
+                '.': '#22B380',
               }}
               accentColors={{
-                Where: '#D4FF00',
-                Ideas: '#D4FF00',
-                Get: '#FFFFFF',
-                Real: '#D4FF00',
-                'Real.': '#D4FF00',
-                '.': '#D4FF00'
+                Where: '#F0FAF5',
+                Ideas: '#F0FAF5',
+                Get: '#F0FAF5',
+                Real: '#22B380',
+                'Real.': '#22B380',
+                '.': '#22B380',
               }}
               reveal="letter"
               dashLength={4}
@@ -96,28 +97,29 @@ export default function HeroOverlay() {
             />
           </div>
 
-          {/* Brutalist Hero Synopsis Card */}
-          <p className="mt-6 text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-xl font-sans clay-card !p-4 sm:!p-5">
-            The premier non-elimination engineering & communication fest by IUCEE-EWB HITAM.
-            Turn UN SDG problems into prototypes in <strong className="text-[#FFFFFF]">Rolex</strong> (formerly Innovation Monopoly) on the AB Ground 6m×6m floor canvas, test rhetoric in <strong className="text-[#FFFFFF]">The Final Word</strong>, and engineer resilient safety state machines in <strong className="text-[#FFFFFF]">SIM-CRASH</strong>.
+          {/* Hero Synopsis Card */}
+          <p className="mt-6 text-sm sm:text-base text-[#9EB3A8] leading-relaxed max-w-lg font-sans clay-card !p-4">
+            A national student innovation fest by <strong className="text-[#F0FAF5]">IUCEE-EWB HITAM</strong>. Two days, three flagship tracks, zero eliminations — where ideas get real.
           </p>
 
-          {/* Claymorphic CTA Buttons */}
+          {/* CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="/register"
+            <Link
+              to="/register"
+              data-cursor-label="Register"
               className="craft-button !py-3.5 !px-7 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2"
             >
-              <span>Register Your Spot</span>
+              <span>Register Now</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
 
             <a
-              href="#rolex"
+              href="#events"
+              data-cursor-label="Explore Tracks"
               className="craft-button-secondary !py-3.5 !px-6 text-xs sm:text-sm font-mono flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#D4FF00]" />
-              <span>Explore 3 Flagship Tracks</span>
+              <Sparkles className="w-4 h-4 text-[#009865]" />
+              <span>Explore Events Overview</span>
             </a>
           </div>
         </motion.div>
@@ -130,21 +132,23 @@ export default function HeroOverlay() {
           transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-5 flex flex-col items-center justify-center relative w-full mt-6 lg:mt-0"
         >
-          {/* Subtle Ambient Radial Flame/Lime Glow underneath the emblem */}
-          <div className="absolute w-[340px] sm:w-[460px] h-[280px] sm:h-[360px] bg-gradient-to-tr from-white/10 via-[#D4FF00]/20 to-transparent rounded-3xl blur-3xl pointer-events-none -z-10" />
+          {/* Subtle Ambient Radial Glow underneath the emblem */}
+          <div className="absolute w-[340px] sm:w-[460px] h-[280px] sm:h-[360px] bg-gradient-to-tr from-[#F0FAF5]/10 via-[#009865]/20 to-transparent rounded-3xl blur-3xl pointer-events-none -z-10" />
 
-          {/* Neo-Brutalist White Exhibition Card */}
+          {/* Exhibition Plaque in Wine Surface with Cream Mount */}
           <motion.div
             whileHover={{ scale: 1.025, y: -4 }}
             transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-            className="relative w-full max-w-[460px] bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-white shadow-[8px_8px_0px_#D4FF00,0_20px_40px_rgba(0,0,0,0.7)] select-none group"
+            className="relative w-full max-w-[460px] bg-[#12231A] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-[#9EB3A8]/20 shadow-[6px_6px_0px_#009865,0_20px_40px_rgba(10,19,14,0.7)] select-none group"
           >
-            <img
-              src="/images/innofiesta-official-logo.png"
-              alt="HITAM INNOFIESTA 2026 Official Logo"
-              className="w-full h-auto max-h-[320px] sm:max-h-[360px] object-contain rounded-xl"
-              draggable={false}
-            />
+            <div className="bg-[#F0FAF5] rounded-xl p-3 sm:p-4 flex items-center justify-center border border-[#9EB3A8]/30">
+              <img
+                src="/images/innofiesta-official-logo.png"
+                alt="HITAM INNOFIESTA 2026 Official Logo"
+                className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain rounded-lg"
+                draggable={false}
+              />
+            </div>
           </motion.div>
         </motion.div>
       </div>
@@ -157,10 +161,10 @@ export default function HeroOverlay() {
         transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pointer-events-auto"
       >
-        {/* Mechanical Flip-Style Countdown Timer in .diorama-card plaques */}
+        {/* Countdown Timer */}
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] flex items-center gap-2 font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-[#D4FF00]" />
+          <span className="font-mono text-xs uppercase tracking-widest text-[#9EB3A8] flex items-center gap-2 font-semibold">
+            <Calendar className="w-3.5 h-3.5 text-[#009865]" />
             <span>Countdown to 18 December 2026</span>
           </span>
 
@@ -180,12 +184,12 @@ export default function HeroOverlay() {
                 className="clay-card !p-2.5 sm:!p-3.5 text-center relative overflow-hidden group"
               >
                 {/* Horizontal split-flap mechanical crease */}
-                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-black/40 z-10" />
+                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#0A130E]/60 z-10" />
 
-                <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#FFFFFF] tracking-tight">
+                <div className="relative font-mono font-black text-2xl sm:text-3xl text-[#F0FAF5] tracking-tight">
                   {unit.val}
                 </div>
-                <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#D4FF00] font-bold tracking-widest uppercase">
+                <div className="mt-1 font-mono text-[9px] sm:text-[10px] text-[#9EB3A8] font-bold tracking-widest uppercase">
                   {unit.label}
                 </div>
               </motion.div>
@@ -193,19 +197,19 @@ export default function HeroOverlay() {
           </div>
         </div>
 
-        {/* Quick Highlights Strip in Brutalist Cards */}
+        {/* Quick Highlights Strip */}
         <div className="flex flex-wrap items-center gap-3">
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="clay-card-teal !py-3 !px-4 flex items-center gap-3"
+            className="clay-card !py-3 !px-4 flex items-center gap-3 border border-[#9EB3A8]/20"
           >
-            <ShieldCheck className="w-5 h-5 text-[#D4FF00]" />
+            <ShieldCheck className="w-5 h-5 text-[#4CAF3B]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#FFFFFF]">100% Non-Elimination</div>
-              <div className="font-mono text-[10px] text-[#94A3B8]">Every team plays all 3 rounds</div>
+              <div className="font-mono text-xs font-bold text-[#F0FAF5]">100% Non-Elimination</div>
+              <div className="font-mono text-[10px] text-[#9EB3A8]">Every team plays all 3 rounds</div>
             </div>
           </motion.div>
 
@@ -216,18 +220,18 @@ export default function HeroOverlay() {
             transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="clay-card !py-3 !px-4 flex items-center gap-3"
           >
-            <Award className="w-5 h-5 text-[#D4FF00]" />
+            <Award className="w-5 h-5 text-[#009865]" />
             <div>
-              <div className="font-mono text-xs font-bold text-[#FFFFFF]">{festMeta.stats.awardsCashPool}</div>
-              <div className="font-mono text-[10px] text-[#94A3B8]">Across 3 Flagship Tracks</div>
+              <div className="font-mono text-xs font-bold text-[#F0FAF5]">Up to ₹1,00,000 (1 Lakh)</div>
+              <div className="font-mono text-[10px] text-[#9EB3A8]">Across 3 Flagship Tracks</div>
             </div>
           </motion.div>
         </div>
       </motion.div>
 
       {/* Subtle Scroll Prompter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] animate-bounce pointer-events-none">
-        <ChevronDown className="w-4 h-4 text-[#D4FF00]" />
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 font-mono text-xs text-[#9EB3A8] animate-bounce pointer-events-none">
+        <ChevronDown className="w-4 h-4 text-[#009865]" />
         <span>Scroll to explore Flagship Tracks</span>
       </div>
     </section>

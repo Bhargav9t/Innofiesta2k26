@@ -30,18 +30,18 @@ export function ProceduralTree({ isLampOn = true }) {
   // Canopy pods definition
   const canopyPods = useMemo(() => [
     { pos: [0, 3.1, 0], radius: 0.7, detail: 1, color: '#48A842', swayPhase: 0 },
-    { pos: [0.15, 3.35, 0.1], radius: 0.52, detail: 1, color: '#C2410C', swayPhase: 1 },
-    { pos: [-0.1, 3.4, -0.15], radius: 0.46, detail: 1, color: '#EA580C', swayPhase: 2 },
-    { pos: [-0.85, 2.7, 0.4], radius: 0.58, detail: 1, color: '#C2410C', swayPhase: 3 },
-    { pos: [-1.15, 2.9, 0.3], radius: 0.44, detail: 1, color: '#EA580C', swayPhase: 4 },
+    { pos: [0.15, 3.35, 0.1], radius: 0.52, detail: 1, color: '#009865', swayPhase: 1 },
+    { pos: [-0.1, 3.4, -0.15], radius: 0.46, detail: 1, color: '#009865', swayPhase: 2 },
+    { pos: [-0.85, 2.7, 0.4], radius: 0.58, detail: 1, color: '#009865', swayPhase: 3 },
+    { pos: [-1.15, 2.9, 0.3], radius: 0.44, detail: 1, color: '#009865', swayPhase: 4 },
     { pos: [-0.65, 2.95, 0.65], radius: 0.4, detail: 1, color: '#48A842', swayPhase: 5 },
     { pos: [0.95, 2.65, -0.35], radius: 0.6, detail: 1, color: '#48A842', swayPhase: 6 },
-    { pos: [1.25, 2.85, -0.25], radius: 0.45, detail: 1, color: '#EA580C', swayPhase: 7 },
-    { pos: [0.8, 3.0, -0.6], radius: 0.42, detail: 1, color: '#C2410C', swayPhase: 8 },
+    { pos: [1.25, 2.85, -0.25], radius: 0.45, detail: 1, color: '#009865', swayPhase: 7 },
+    { pos: [0.8, 3.0, -0.6], radius: 0.42, detail: 1, color: '#009865', swayPhase: 8 },
     { pos: [0.1, 2.7, 0.75], radius: 0.52, detail: 1, color: '#48A842', swayPhase: 9 },
-    { pos: [0.25, 2.95, 0.95], radius: 0.38, detail: 1, color: '#C2410C', swayPhase: 10 },
-    { pos: [-0.15, 2.8, -0.65], radius: 0.54, detail: 1, color: '#C2410C', swayPhase: 11 },
-    { pos: [-0.3, 3.05, -0.85], radius: 0.4, detail: 1, color: '#EA580C', swayPhase: 12 },
+    { pos: [0.25, 2.95, 0.95], radius: 0.38, detail: 1, color: '#009865', swayPhase: 10 },
+    { pos: [-0.15, 2.8, -0.65], radius: 0.54, detail: 1, color: '#009865', swayPhase: 11 },
+    { pos: [-0.3, 3.05, -0.85], radius: 0.4, detail: 1, color: '#009865', swayPhase: 12 },
   ], []);
 
   // Memoized Shared Geometries
@@ -52,7 +52,7 @@ export function ProceduralTree({ isLampOn = true }) {
 
   // Memoized Shared Materials
   const trunkMaterial = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#1E2024',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.12,
     flatShading: true,
@@ -60,8 +60,7 @@ export function ProceduralTree({ isLampOn = true }) {
 
   const materials = useMemo(() => ({
     '#48A842': new THREE.MeshStandardMaterial({ color: '#48A842', roughness: 0.88, metalness: 0.08, flatShading: true }),
-    '#C2410C': new THREE.MeshStandardMaterial({ color: '#C2410C', roughness: 0.88, metalness: 0.08, flatShading: true }),
-    '#EA580C': new THREE.MeshStandardMaterial({ color: '#EA580C', roughness: 0.88, metalness: 0.08, flatShading: true }),
+    '#009865': new THREE.MeshStandardMaterial({ color: '#009865', roughness: 0.88, metalness: 0.08, flatShading: true }),
   }), []);
 
   // Direct 12 FPS stop-motion animation via WebGL refs — NO React re-renders!

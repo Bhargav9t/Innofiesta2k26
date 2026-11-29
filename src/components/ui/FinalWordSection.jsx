@@ -1,61 +1,41 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  MessageSquare,
-  Award,
-  AlertTriangle,
-  ChevronRight,
-  Layers,
-  Flame,
-} from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { MapPin, User, Trophy, Mic, CheckCircle2 } from 'lucide-react';
 import { finalWordData } from '../../data/innofiestaData';
 
 export default function FinalWordSection() {
-  const [activeTab, setActiveTab] = useState('rounds'); // 'rounds' | 'debate' | 'awards'
-  const [selectedMotionIdx, setSelectedMotionIdx] = useState(0);
-  const [motionStance, setMotionStance] = useState('FOR'); // 'FOR' | 'AGAINST'
-
-  const activeMotionText =
-    finalWordData.sampleDebateMotions[selectedMotionIdx] ||
-    finalWordData.sampleDebateMotions[0];
-
-  const tabs = [
-    { id: 'rounds', label: '3-Round Progression', icon: <Layers className="w-3.5 h-3.5" /> },
-    { id: 'debate', label: 'Debate Motions Arena', icon: <MessageSquare className="w-3.5 h-3.5" /> },
-    { id: 'awards', label: 'Award Honors', icon: <Award className="w-3.5 h-3.5" /> },
-  ];
-
-  const getRoundCriteria = (roundNumber) => {
-    if (roundNumber === 1) return finalWordData.judgingCriteria?.round1 || [];
-    if (roundNumber === 2) return finalWordData.judgingCriteria?.round2 || [];
-    return finalWordData.judgingCriteria?.round3 || [];
-  };
-
   return (
-    <section id="final-word" className="relative min-h-screen py-24 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto z-20 pointer-events-auto flex flex-col justify-center">
+    <section
+      id="final-word"
+      className="relative min-h-[75vh] py-20 px-4 sm:px-8 md:px-16 max-w-7xl mx-auto z-20 pointer-events-auto flex flex-col justify-center"
+    >
       {/* ------------------------------------------------------------- */}
       {/* 1. SECTION HEADER BANNER                                      */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-3xl"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full clay-pill text-[#D4FF00] font-mono text-xs uppercase tracking-widest mb-3 border border-[#D4FF00]/30">
-            <span className="w-2 h-2 rounded-full bg-[#D4FF00] lamp-filament-flicker" />
-            <span>Act III // F04 / G04 Solo Parlor</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clay-pill text-[#9EB3A8] font-mono text-xs uppercase tracking-widest mb-3 border border-[#9EB3A8]/20">
+            <span className="w-2 h-2 rounded-full bg-[#009865] lamp-filament-flicker" />
+            <span>{finalWordData.eventNumber} • {finalWordData.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F8FAFC] leading-tight">
-            The Final <span className="text-[#D4FF00]">Word</span>
+          <h2 className="text-3xl sm:text-5xl font-serif font-black text-[#F0FAF5] leading-tight">
+            The Final <span className="text-[#009865]">Word</span>
+            <span className="ml-3 text-sm sm:text-base font-mono font-normal text-[#9EB3A8] block sm:inline">
+              // {finalWordData.tagline}
+            </span>
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-xl font-sans">
-            Speak. Challenge. Create. A rising individual rhetorical arc from prepared speeches, to solo debate cross-examinations, to improvised crisis narratives.
+          <p className="mt-4 text-sm sm:text-base text-[#9EB3A8] leading-relaxed font-sans">
+            {finalWordData.overview}
           </p>
         </motion.div>
 
-        {/* Solo Arena Policy Badges */}
+        {/* Quick Meta Badges */}
         <motion.div
           initial={{ opacity: 0, x: 25 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -63,282 +43,133 @@ export default function FinalWordSection() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-3"
         >
-          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
-            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
-              Individual Track
+          <div className="clay-card !py-2.5 !px-4 border border-[#9EB3A8]/20">
+            <div className="font-mono text-[9px] text-[#009865] uppercase tracking-wider font-bold">
+              Venue
             </div>
-            <div className="font-mono text-xs text-[#F8FAFC]">
-              Solo Orator Arena (F04/G04)
+            <div className="font-mono text-xs text-[#F0FAF5] flex items-center gap-1.5 pt-0.5">
+              <MapPin className="w-3.5 h-3.5 text-[#009865]" />
+              <span>{finalWordData.venue}</span>
             </div>
           </div>
 
-          <div className="clay-card !py-2.5 !px-4 border border-[#D4FF00]/20">
-            <div className="font-mono text-[9px] text-[#D4FF00] uppercase tracking-wider font-bold">
-              Non-Elimination
+          <div className="clay-card !py-2.5 !px-4 border border-[#9EB3A8]/20">
+            <div className="font-mono text-[9px] text-[#009865] uppercase tracking-wider font-bold">
+              Participation
             </div>
-            <div className="font-mono text-xs text-[#F8FAFC]">
-              All Speakers in All 3 Rounds
+            <div className="font-mono text-xs text-[#F0FAF5] flex items-center gap-1.5 pt-0.5">
+              <User className="w-3.5 h-3.5 text-[#009865]" />
+              <span>{finalWordData.participation}</span>
+            </div>
+          </div>
+
+          <div className="clay-card !py-2.5 !px-4 border border-[#9EB3A8]/20">
+            <div className="font-mono text-[9px] text-[#009865] uppercase tracking-wider font-bold">
+              Total Score
+            </div>
+            <div className="font-mono text-xs text-[#F0FAF5] flex items-center gap-1.5 pt-0.5">
+              <Trophy className="w-3.5 h-3.5 text-[#009865]" />
+              <span>{finalWordData.scoreLabel}</span>
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. INTERACTIVE SUB-NAVIGATION TABS (Claymorphic)              */}
+      {/* 2. SPECIFICATION STRIP                                        */}
       {/* ------------------------------------------------------------- */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-wrap items-center gap-2 mb-6 p-2 rounded-2xl clay-inset w-fit"
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8"
       >
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
-                isActive
-                  ? 'text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                  : 'text-[#94A3B8] hover:text-[#FFFFFF]'
-              }`}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="finalword-active-tab"
-                  className="absolute inset-0 rounded-xl bg-[#D4FF00] -z-10 shadow-[0_2px_12px_rgba(212,255,0,0.35)]"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                />
-              )}
-              {tab.icon}
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+        <div className="clay-card !p-4 border border-[#9EB3A8]/20 flex items-center gap-3">
+          <Mic className="w-5 h-5 text-[#009865] shrink-0" />
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#9EB3A8]">Format Arc</div>
+            <div className="text-xs sm:text-sm font-semibold text-[#F0FAF5]">Speech → Solo Debate → Crisis Improv</div>
+          </div>
+        </div>
+
+        <div className="clay-card !p-4 border border-[#9EB3A8]/20 flex items-center gap-3">
+          <User className="w-5 h-5 text-[#009865] shrink-0" />
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#9EB3A8]">Entry Type</div>
+            <div className="text-xs sm:text-sm font-semibold text-[#F0FAF5]">Individual Solo Orator</div>
+          </div>
+        </div>
+
+        <div className="clay-card !p-4 border border-[#9EB3A8]/20 flex items-center gap-3 sm:col-span-2 lg:col-span-1">
+          <CheckCircle2 className="w-5 h-5 text-[#009865] shrink-0" />
+          <div>
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#9EB3A8]">Non-Elimination</div>
+            <div className="text-xs sm:text-sm font-semibold text-[#F0FAF5]">All Speakers Complete All 3 Rounds</div>
+          </div>
+        </div>
       </motion.div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 3. TAB CONTENT PANELS                                         */}
+      {/* 3. THREE-ROUND OVERVIEW CARDS                                 */}
       {/* ------------------------------------------------------------- */}
-      <AnimatePresence mode="wait">
-        {/* TAB 1: 3-ROUND PROGRESSION ARC */}
-        {activeTab === 'rounds' && (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {finalWordData.rounds.map((round, idx) => (
           <motion.div
-            key="tab-rounds"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="space-y-6"
+            key={round.roundNumber}
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="clay-card !p-6 flex flex-col justify-between border border-[#9EB3A8]/20 hover:border-[#009865]/60 transition-all duration-300 relative group"
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {finalWordData.rounds.map((rnd, rIdx) => {
-                const criteriaList = getRoundCriteria(rnd.roundNumber);
-                const isRound3 = rnd.roundNumber === 3;
-
-                return (
-                  <motion.div
-                    key={rnd.roundNumber}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: rIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="clay-card !p-5 flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Round Header Badge */}
-                      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
-                        <span className="font-mono text-xs font-bold text-[#D4FF00] uppercase tracking-wider">
-                          Round 0{rnd.roundNumber} //
-                        </span>
-                        <span className="font-mono text-xs font-bold text-[#D4FF00] px-2 py-0.5 rounded-lg bg-[#0B0C10]/80 border border-[#D4FF00]/40">
-                          {rnd.points} PTS
-                        </span>
-                      </div>
-
-                      <h4 className="font-serif font-black text-xl text-[#F8FAFC]">
-                        {rnd.name}
-                      </h4>
-                      <div className="font-mono text-[11px] text-[#94A3B8] uppercase mt-0.5 mb-3">
-                        {rnd.formatType} • {rnd.duration}
-                      </div>
-
-                      <p className="text-xs text-[#94A3B8] leading-relaxed mb-4">
-                        {rnd.description}
-                      </p>
-
-                      {/* Strict No-Aid Alert Callout for Round 3 */}
-                      {isRound3 && (
-                        <div className="p-3 rounded-lg bg-[#0B0C10]/80 border-l-2 border-[#D4FF00] text-[11px] text-[#D4FF00] flex items-start gap-2 mb-3">
-                          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#D4FF00]" />
-                          <span>
-                            <strong>Strict Arena Rule:</strong> Strictly no PowerPoint, written notes, or internet access.
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Criteria Checklist */}
-                    {criteriaList.length > 0 && (
-                      <div className="pt-3 border-t border-dashed border-white/10 space-y-1">
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-[#D4FF00] block mb-1">
-                          Scoring Focus:
-                        </span>
-                        {criteriaList.map((crit, cIdx) => (
-                          <div key={cIdx} className="text-[11px] text-[#F8FAFC]/85 flex items-center gap-1.5">
-                            <span className="text-[#D4FF00]">▸</span> {crit}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-
-        {/* TAB 2: DEBATE MOTIONS ARENA */}
-        {activeTab === 'debate' && (
-          <motion.div
-            key="tab-debate"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="clay-card !p-6 sm:!p-8"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
-              <div>
-                <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] mb-1 font-bold">
-                  Cross-Examination Motion Deck
-                </div>
-                <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
-                  Interactive Debate Stance Simulator
-                </h3>
+            <div>
+              {/* Round Badge & Points Pill */}
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="font-mono text-xs text-[#009865] font-bold tracking-wider uppercase">
+                  Round 0{round.roundNumber}
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[#009865]/15 border border-[#009865]/40 text-[#F0FAF5] font-mono text-[11px] font-bold">
+                  {round.points} POINTS
+                </span>
               </div>
 
-              {/* Stance Selector Switch */}
-              <div className="flex items-center gap-2 p-1 rounded-xl bg-[#0B0C10]/85 border border-white/10">
-                <button
-                  onClick={() => setMotionStance('FOR')}
-                  className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                    motionStance === 'FOR'
-                      ? 'bg-[#D4FF00] text-[#0B0C10] shadow-[2px_2px_0px_#0B0C10]'
-                      : 'text-[#94A3B8] hover:text-[#FFFFFF]'
-                  }`}
-                >
-                  Speaking FOR (Affirmative)
-                </button>
-                <button
-                  onClick={() => setMotionStance('AGAINST')}
-                  className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                    motionStance === 'AGAINST'
-                      ? 'bg-white text-[#0B0C10] shadow-[2px_2px_0px_#0B0C10]'
-                      : 'text-[#94A3B8] hover:text-[#FFFFFF]'
-                  }`}
-                >
-                  Speaking AGAINST (Opposition)
-                </button>
-              </div>
-            </div>
-
-            {/* Motion Selector Pills */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {finalWordData.sampleDebateMotions.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedMotionIdx(idx)}
-                  className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
-                    selectedMotionIdx === idx
-                      ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#0B0C10]'
-                      : 'bg-[#0B0C10]/70 text-[#94A3B8] hover:text-[#FFFFFF] border border-white/5'
-                  }`}
-                >
-                  Motion 0{idx + 1}
-                </button>
-              ))}
-            </div>
-
-            {/* Selected Motion Card */}
-            <div className="p-5 rounded-xl bg-[#0B0C10]/70 border border-white/10 space-y-4">
-              <div className="flex items-start gap-3">
-                <Flame className="w-5 h-5 text-[#D4FF00] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider block mb-1">
-                    Official House Motion 0{selectedMotionIdx + 1} //
-                  </span>
-                  <h4 className="font-serif font-black text-lg sm:text-xl text-[#F8FAFC] leading-snug">
-                    "{activeMotionText}"
-                  </h4>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-lg bg-[#14131B]/80 border-l-4 border-[#D4FF00] text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                <strong className="text-[#F8FAFC] font-mono text-xs uppercase block mb-1">
-                  {motionStance === 'FOR' ? 'Affirmative Stance Key Thrust:' : 'Opposition Stance Counter-Challenge:'}
-                </strong>
-                {motionStance === 'FOR'
-                  ? `Focus on systemic equity, practical precedents, long-term societal resilience, and factual evidence backing the affirmative position.`
-                  : `Steel-man alternative frameworks, highlight unintended consequences, ethical tradeoffs, and expose hidden assumptions in the motion.`}
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* TAB 3: AWARD HONORS */}
-        {activeTab === 'awards' && (
-          <motion.div
-            key="tab-awards"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="clay-card !p-6 sm:!p-8"
-          >
-            <div className="flex items-center gap-2 mb-6">
-              <Award className="w-5 h-5 text-[#D4FF00]" />
-              <h3 className="font-serif font-black text-xl sm:text-2xl text-[#F8FAFC]">
-                Distinguished Rhetorical Citations
+              {/* Round Title */}
+              <h3 className="font-serif font-black text-xl text-[#F0FAF5] mb-2 group-hover:text-[#22B380] transition-colors">
+                {round.name}
               </h3>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {finalWordData.awards.map((awardTitle, aIdx) => (
-                <div
-                  key={aIdx}
-                  className="p-4 rounded-xl bg-[#0B0C10]/70 border border-white/5 space-y-2"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-[#D4FF00]/15 border border-[#D4FF00]/40 flex items-center justify-center text-[#D4FF00]">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <h4 className="font-serif font-black text-base text-[#F8FAFC]">
-                    {awardTitle}
-                  </h4>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed">
-                    Awarded by the jury panel based on cumulative round performance, rhetorical poise, and spontaneous critical reasoning.
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="font-mono text-xs text-[#D4FF00]">
-                Solo track • No prior debate credentials required • Open to all college years
+              {/* Format subtitle */}
+              <div className="text-[11px] font-mono text-[#009865] uppercase tracking-wider mb-2">
+                {round.format}
               </div>
-              <a
-                href="/register"
-                className="craft-button !py-2.5 !px-5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
-              >
-                <span>Register as Solo Orator</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </a>
+
+              {/* Timing / Duration if available */}
+              {round.duration && (
+                <div className="text-[11px] font-mono text-[#9EB3A8] bg-[#0A130E]/50 px-2 py-1 rounded mb-3 border border-[#9EB3A8]/10 w-fit">
+                  {round.duration}
+                </div>
+              )}
+
+              {/* Key Rule Callout */}
+              <div className="inline-block px-2 py-0.5 rounded bg-[#009865]/10 border border-[#009865]/30 text-[#F0FAF5] text-[11px] font-mono font-medium mb-3">
+                Rule: {round.keyRule}
+              </div>
+
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-[#9EB3A8] leading-relaxed">
+                {round.description}
+              </p>
+            </div>
+
+            {/* Bottom accent hairline */}
+            <div className="mt-6 pt-4 border-t border-[#9EB3A8]/15 flex items-center justify-between text-[11px] font-mono text-[#9EB3A8]">
+              <span>Arena: {finalWordData.venue}</span>
+              <span className="text-[#009865]">Zero Eliminations</span>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        ))}
+      </div>
     </section>
   );
 }

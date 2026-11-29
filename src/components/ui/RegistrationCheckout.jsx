@@ -311,23 +311,23 @@ export default function RegistrationCheckout() {
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center font-bold transition-all ${
                   isPassed
-                    ? 'bg-white text-[#0B0C10]'
+                    ? 'bg-[#009865] text-[#F0FAF5]'
                     : isActive
-                    ? 'bg-[#D4FF00] text-[#0B0C10] shadow-[0_0_12px_rgba(212,255,0,0.6)]'
-                    : 'bg-[#1E1726] text-[#94A3B8] border border-white/10'
+                    ? 'bg-[#12231A] text-[#F0FAF5] border-2 border-[#009865] shadow-[2px_2px_0px_#0A130E]'
+                    : 'bg-[#12231A] text-[#9EB3A8] border border-[#9EB3A8]/20'
                 }`}
               >
                 {isPassed ? '✓' : step.num}
               </div>
               <span
                 className={`hidden sm:inline-block font-semibold ${
-                  isActive ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'
+                  isActive ? 'text-[#F0FAF5]' : 'text-[#9EB3A8]'
                 }`}
               >
                 {step.label}
               </span>
               {idx < (participantType === 'EXTERNAL' ? 3 : 2) && (
-                <div className="hidden sm:block w-8 h-[1px] bg-white/10 mx-1" />
+                <div className="hidden sm:block w-8 h-[1px] bg-[#9EB3A8]/10 mx-1" />
               )}
             </div>
           );
@@ -339,9 +339,9 @@ export default function RegistrationCheckout() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 p-4 rounded-xl bg-[#D4FF00]/10 border border-[#D4FF00]/40 text-xs font-mono text-[#F8FAFC] flex items-center gap-2.5"
+          className="mb-6 p-4 rounded-xl bg-[#009865]/10 border border-[#009865]/40 text-xs font-mono text-[#F0FAF5] flex items-center gap-2.5"
         >
-          <AlertTriangle className="w-4 h-4 text-[#D4FF00] shrink-0" />
+          <AlertTriangle className="w-4 h-4 text-[#009865] shrink-0" />
           <span>{submissionError}</span>
         </motion.div>
       )}
@@ -359,7 +359,7 @@ export default function RegistrationCheckout() {
         >
           {/* Section A: Participant Type & Category Selector */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#D4FF00] mb-2 font-bold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#009865] mb-2 font-bold">
               1. Participant Category & Pricing Tier *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -396,19 +396,19 @@ export default function RegistrationCheckout() {
                     onClick={() => setParticipantType(tier.id)}
                     className={`clay-inset p-4 !rounded-xl cursor-pointer border transition-all flex flex-col justify-between ${
                       isSelected
-                        ? '!border-[#D4FF00] bg-[#16200F]/90 shadow-[0_0_16px_rgba(212,255,0,0.2)]'
-                        : 'border-white/5 hover:border-white/20'
+                        ? '!border-[#009865] bg-[#12231A]/90 shadow-[2px_2px_0px_#009865]'
+                        : 'border-[#9EB3A8]/15 hover:border-[#9EB3A8]/25'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-serif font-bold text-sm text-[#F8FAFC]">
+                      <span className="font-serif font-bold text-sm text-[#F0FAF5]">
                         {tier.title}
                       </span>
-                      <span className="font-mono font-black text-sm text-[#D4FF00]">
+                      <span className="font-mono font-black text-sm text-[#009865]">
                         {tier.fee}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#94A3B8] font-sans leading-snug">
+                    <p className="text-[11px] text-[#9EB3A8] font-sans leading-snug">
                       {tier.desc}
                     </p>
                   </div>
@@ -419,74 +419,74 @@ export default function RegistrationCheckout() {
 
           {/* Section B: Personal Contact Details */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#D4FF00] mb-2 font-bold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#009865] mb-2 font-bold">
               2. Delegate Identity & Contact Information *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                   Full Name *
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#9EB3A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Vikramaditya Sharma"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F0FAF5] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#009865]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                   Email Address *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#9EB3A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="vikram@university.edu"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F0FAF5] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#009865]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                   Phone Number (WhatsApp) *
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Phone className="w-4 h-4 text-[#9EB3A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F0FAF5] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#009865]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                   College / Institution Name *
                 </label>
                 <div className="relative">
-                  <School className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <School className="w-4 h-4 text-[#9EB3A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     value={institution}
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="e.g. HITAM Hyderabad / BITS Pilani"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl clay-inset text-[#F0FAF5] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#009865]"
                   />
                 </div>
               </div>
@@ -495,7 +495,7 @@ export default function RegistrationCheckout() {
 
           {/* Section C: Event Track Selection */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#D4FF00] mb-2 font-bold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#009865] mb-2 font-bold">
               3. Event Track Selection *
             </label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -529,24 +529,24 @@ export default function RegistrationCheckout() {
                     onClick={() => setTrack(trk.id)}
                     className={`clay-inset p-4 !rounded-xl cursor-pointer border transition-all flex flex-col justify-between ${
                       isSelected
-                        ? '!border-[#D4FF00] bg-[#16200F]/90 shadow-[0_0_16px_rgba(212,255,0,0.2)]'
-                        : 'border-white/5 hover:border-white/20'
+                        ? '!border-[#009865] bg-[#12231A]/90 shadow-[2px_2px_0px_#009865]'
+                        : 'border-[#9EB3A8]/15 hover:border-[#9EB3A8]/25'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-serif font-bold text-base text-[#F8FAFC]">
+                        <span className="font-serif font-bold text-base text-[#F0FAF5]">
                           {trk.name}
                         </span>
-                        <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#D4FF00]/15 text-[#D4FF00] font-bold">
+                        <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#009865]/15 text-[#009865] font-bold">
                           {trk.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#94A3B8] font-sans leading-snug mt-1">
+                      <p className="text-[11px] text-[#9EB3A8] font-sans leading-snug mt-1">
                         {trk.desc}
                       </p>
                     </div>
-                    <div className="mt-3 font-mono text-[10px] text-[#94A3B8]/80">
+                    <div className="mt-3 font-mono text-[10px] text-[#9EB3A8]/80">
                       Venue: {trk.venue}
                     </div>
                   </div>
@@ -560,22 +560,22 @@ export default function RegistrationCheckout() {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
-              className="p-5 rounded-2xl bg-[#0B0D14] border border-[#D4FF00]/30 space-y-4"
+              className="p-5 rounded-2xl bg-[#12231A] border border-[#009865]/30 space-y-4"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="font-serif font-bold text-sm text-[#F8FAFC]">
+                  <h4 className="font-serif font-bold text-sm text-[#F0FAF5]">
                     Team Information (Required for {track === 'INNOQUEST' ? 'InnoQuest' : 'SIM-CRASH'})
                   </h4>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#9EB3A8]">
                     Team Leader: <strong>{fullName || 'You (Primary Applicant)'}</strong>. Add 2 to 3 teammates.
                   </p>
                 </div>
-                <Users className="w-5 h-5 text-[#D4FF00]" />
+                <Users className="w-5 h-5 text-[#009865]" />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                   Official Team Name *
                 </label>
                 <input
@@ -584,21 +584,21 @@ export default function RegistrationCheckout() {
                   value={teamName}
                   onChange={(e) => setTeamName(e.target.value)}
                   placeholder="e.g. ApexInnovators / GreenMinds"
-                  className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F8FAFC] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#D4FF00]"
+                  className="w-full px-4 py-2.5 rounded-xl clay-inset text-[#F0FAF5] placeholder-[#94A3B8]/40 text-sm focus:outline-none focus:border-[#009865]"
                 />
               </div>
 
               {/* Teammates List */}
               <div className="space-y-3 pt-2">
-                <span className="font-mono text-xs text-[#94A3B8] block">
+                <span className="font-mono text-xs text-[#9EB3A8] block">
                   Teammates (3–4 Total Members):
                 </span>
                 {teamMembers.map((member, mIdx) => (
                   <div
                     key={mIdx}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-[#14131B]/70 border border-white/5"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-[#12231A]/70 border border-[#9EB3A8]/15"
                   >
-                    <div className="sm:col-span-1 text-center font-mono text-xs text-[#D4FF00] font-bold">
+                    <div className="sm:col-span-1 text-center font-mono text-xs text-[#009865] font-bold">
                       #{mIdx + 2}
                     </div>
                     <div className="sm:col-span-4">
@@ -607,7 +607,7 @@ export default function RegistrationCheckout() {
                         value={member.name}
                         onChange={(e) => updateTeamMember(mIdx, 'name', e.target.value)}
                         placeholder="Teammate Full Name"
-                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F8FAFC] placeholder-[#94A3B8]/40"
+                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F0FAF5] placeholder-[#94A3B8]/40"
                       />
                     </div>
                     <div className="sm:col-span-4">
@@ -616,7 +616,7 @@ export default function RegistrationCheckout() {
                         value={member.email}
                         onChange={(e) => updateTeamMember(mIdx, 'email', e.target.value)}
                         placeholder="teammate@college.edu"
-                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F8FAFC] placeholder-[#94A3B8]/40"
+                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F0FAF5] placeholder-[#94A3B8]/40"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -625,7 +625,7 @@ export default function RegistrationCheckout() {
                         value={member.phone}
                         onChange={(e) => updateTeamMember(mIdx, 'phone', e.target.value)}
                         placeholder="Phone No."
-                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F8FAFC] placeholder-[#94A3B8]/40"
+                        className="w-full px-3 py-1.5 rounded-lg clay-inset text-xs text-[#F0FAF5] placeholder-[#94A3B8]/40"
                       />
                     </div>
                     <div className="sm:col-span-1 text-center">
@@ -633,7 +633,7 @@ export default function RegistrationCheckout() {
                         <button
                           type="button"
                           onClick={() => removeTeamMember(mIdx)}
-                          className="text-[#94A3B8] hover:text-[#D4FF00] text-xs p-1"
+                          className="text-[#9EB3A8] hover:text-[#009865] text-xs p-1"
                           title="Remove teammate"
                         >
                           ✕
@@ -647,7 +647,7 @@ export default function RegistrationCheckout() {
                   <button
                     type="button"
                     onClick={addTeamMember}
-                    className="font-mono text-xs text-[#D4FF00] hover:text-[#F8FAFC] inline-flex items-center gap-1 cursor-pointer pt-1"
+                    className="font-mono text-xs text-[#009865] hover:text-[#F0FAF5] inline-flex items-center gap-1 cursor-pointer pt-1"
                   >
                     <span>+ Add Teammate #4</span>
                   </button>
@@ -657,9 +657,9 @@ export default function RegistrationCheckout() {
           )}
 
           {/* Continue Action */}
-          <div className="pt-4 flex items-center justify-between border-t border-white/10">
-            <div className="font-mono text-xs text-[#94A3B8]">
-              Estimated Base Fee: <strong className="text-[#D4FF00] text-sm">₹{baseFee}</strong>
+          <div className="pt-4 flex items-center justify-between border-t border-[#9EB3A8]/20">
+            <div className="font-mono text-xs text-[#9EB3A8]">
+              Estimated Base Fee: <strong className="text-[#009865] text-sm">₹{baseFee}</strong>
             </div>
 
             <button
@@ -688,23 +688,23 @@ export default function RegistrationCheckout() {
           className="space-y-6"
         >
           <div className="flex items-center gap-2 mb-2">
-            <Bed className="w-5 h-5 text-[#D4FF00]" />
-            <h3 className="font-serif font-black text-xl text-[#F8FAFC]">
+            <Bed className="w-5 h-5 text-[#009865]" />
+            <h3 className="font-serif font-black text-xl text-[#F0FAF5]">
               Accommodation & Campus Lodging
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-[#94A3B8]">
+          <p className="text-xs sm:text-sm text-[#9EB3A8]">
             HITAM Green Campus offers student hostel residency and partner hotel suites for outstation delegates.
           </p>
 
           {/* Accommodation Toggle */}
-          <div className="clay-card !p-5 !rounded-2xl border border-white/10">
+          <div className="clay-card !p-5 !rounded-2xl border border-[#9EB3A8]/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h4 className="font-serif font-bold text-base text-[#F8FAFC]">
+                <h4 className="font-serif font-bold text-base text-[#F0FAF5]">
                   Do you require accommodation during the fest?
                 </h4>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#9EB3A8]">
                   Select 'Yes' to reserve rooms on or near campus for 18–20 December 2026.
                 </p>
               </div>
@@ -715,8 +715,8 @@ export default function RegistrationCheckout() {
                   onClick={() => setNeedsAccommodation(false)}
                   className={`px-4 py-2 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                     !needsAccommodation
-                      ? 'bg-[#D4FF00] text-[#0B0C10] font-bold shadow-[2px_2px_0px_#000000]'
-                      : 'text-[#94A3B8] hover:text-white'
+                      ? 'bg-[#12231A] text-[#F0FAF5] font-bold border-2 border-[#009865] shadow-[2px_2px_0px_#0A130E]'
+                      : 'text-[#9EB3A8] hover:text-[#F0FAF5]'
                   }`}
                 >
                   No, I have stay
@@ -726,8 +726,8 @@ export default function RegistrationCheckout() {
                   onClick={() => setNeedsAccommodation(true)}
                   className={`px-4 py-2 rounded-lg font-mono text-xs transition-all cursor-pointer ${
                     needsAccommodation
-                      ? 'bg-white text-[#0B0C10] font-bold shadow-[2px_2px_0px_#000000]'
-                      : 'text-[#94A3B8] hover:text-white'
+                      ? 'bg-[#009865] text-[#F0FAF5] font-bold shadow-[2px_2px_0px_#0A130E]'
+                      : 'text-[#9EB3A8] hover:text-[#F0FAF5]'
                   }`}
                 >
                   Yes, reserve stay
@@ -745,7 +745,7 @@ export default function RegistrationCheckout() {
             >
               {/* Category Options */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#D4FF00] mb-2 font-bold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#009865] mb-2 font-bold">
                   Select Accommodation Category
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -754,22 +754,22 @@ export default function RegistrationCheckout() {
                     onClick={() => setAccommodationCategory('HOSTEL')}
                     className={`clay-inset p-5 !rounded-xl cursor-pointer border transition-all ${
                       accommodationCategory === 'HOSTEL'
-                        ? '!border-[#D4FF00] bg-[#16200F] shadow-[0_0_16px_rgba(212,255,0,0.2)]'
-                        : 'border-white/10 hover:border-white/20'
+                        ? '!border-[#009865] bg-[#12231A] shadow-[2px_2px_0px_#009865]'
+                        : 'border-[#9EB3A8]/20 hover:border-[#9EB3A8]/25'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Building2 className="w-5 h-5 text-[#D4FF00]" />
-                        <span className="font-serif font-bold text-base text-[#F8FAFC]">
+                        <Building2 className="w-5 h-5 text-[#009865]" />
+                        <span className="font-serif font-bold text-base text-[#F0FAF5]">
                           Option A: Standard Hostel
                         </span>
                       </div>
-                      <span className="font-mono font-black text-sm text-[#D4FF00]">
+                      <span className="font-mono font-black text-sm text-[#009865]">
                         ₹{HOSTEL_RATE_PER_NIGHT} / night
                       </span>
                     </div>
-                    <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-[#9EB3A8] leading-relaxed">
                       HITAM Campus Student Residency. Shared room (2–3 beds), Wi-Fi, basic amenities, and security.
                     </p>
                   </div>
@@ -779,22 +779,22 @@ export default function RegistrationCheckout() {
                     onClick={() => setAccommodationCategory('HOTEL')}
                     className={`clay-inset p-5 !rounded-xl cursor-pointer border transition-all ${
                       accommodationCategory === 'HOTEL'
-                        ? '!border-[#D4FF00] bg-[#16200F] shadow-[0_0_16px_rgba(212,255,0,0.2)]'
-                        : 'border-white/10 hover:border-white/20'
+                        ? '!border-[#009865] bg-[#12231A] shadow-[2px_2px_0px_#009865]'
+                        : 'border-[#9EB3A8]/20 hover:border-[#9EB3A8]/25'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Hotel className="w-5 h-5 text-[#D4FF00]" />
-                        <span className="font-serif font-bold text-base text-[#F8FAFC]">
+                        <Hotel className="w-5 h-5 text-[#009865]" />
+                        <span className="font-serif font-bold text-base text-[#F0FAF5]">
                           Option B: Comfort Hotel
                         </span>
                       </div>
-                      <span className="font-mono font-black text-sm text-[#D4FF00]">
+                      <span className="font-mono font-black text-sm text-[#009865]">
                         ₹{HOTEL_RATE_PER_NIGHT} / night
                       </span>
                     </div>
-                    <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-[#9EB3A8] leading-relaxed">
                       Partner AC Hotel near campus. Private double occupancy, air conditioning, room dining, and fest transport.
                     </p>
                   </div>
@@ -802,44 +802,44 @@ export default function RegistrationCheckout() {
               </div>
 
               {/* Date & Time Check-in / Check-out Schedule */}
-              <div className="clay-card !p-5 !rounded-2xl border border-white/10">
-                <div className="font-mono text-xs text-[#D4FF00] uppercase tracking-wider font-bold mb-3 flex items-center gap-2">
+              <div className="clay-card !p-5 !rounded-2xl border border-[#9EB3A8]/20">
+                <div className="font-mono text-xs text-[#009865] uppercase tracking-wider font-bold mb-3 flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
                   <span>Check-In & Check-Out Schedule</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                    <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                       Arrival Date & Time (Check-In)
                     </label>
                     <input
                       type="datetime-local"
                       value={checkInDate}
                       onChange={(e) => setCheckInDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#D4FF00]"
+                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F0FAF5] focus:outline-none focus:border-[#009865]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-[#F8FAFC] mb-1">
+                    <label className="block text-xs font-mono text-[#F0FAF5] mb-1">
                       Departure Date & Time (Check-Out)
                     </label>
                     <input
                       type="datetime-local"
                       value={checkOutDate}
                       onChange={(e) => setCheckOutDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#D4FF00]"
+                      className="w-full px-4 py-2.5 rounded-xl clay-inset text-xs sm:text-sm text-[#F0FAF5] focus:outline-none focus:border-[#009865]"
                     />
                   </div>
                 </div>
 
                 {/* Live Computed Stay Duration Badge */}
-                <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                  <span className="text-[#94A3B8]">
-                    Calculated Duration: <strong className="text-[#F8FAFC]">{numberOfNights} Night{numberOfNights > 1 ? 's' : ''}</strong>
+                <div className="mt-4 pt-3 border-t border-[#9EB3A8]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                  <span className="text-[#9EB3A8]">
+                    Calculated Duration: <strong className="text-[#F0FAF5]">{numberOfNights} Night{numberOfNights > 1 ? 's' : ''}</strong>
                   </span>
-                  <span className="text-[#D4FF00] font-bold">
+                  <span className="text-[#009865] font-bold">
                     Accommodation Subtotal: ₹{accommodationFee}
                   </span>
                 </div>
@@ -848,11 +848,11 @@ export default function RegistrationCheckout() {
           )}
 
           {/* Navigation Controls */}
-          <div className="pt-4 flex items-center justify-between border-t border-white/10">
+          <div className="pt-4 flex items-center justify-between border-t border-[#9EB3A8]/20">
             <button
               type="button"
               onClick={() => setCurrentStep(1)}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9EB3A8] hover:text-[#F0FAF5] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Details</span>
@@ -879,51 +879,51 @@ export default function RegistrationCheckout() {
           className="space-y-6"
         >
           {/* Itemized Invoice Display Card */}
-          <div className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-[#D4FF00]/40 relative overflow-hidden">
+          <div className="clay-card !p-6 sm:!p-8 !rounded-2xl border border-[#009865]/40 relative overflow-hidden">
             {/* Stamp Ribbon */}
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#D4FF00]/20 border border-[#D4FF00]/50 text-[#D4FF00] font-mono text-[10px] font-bold uppercase tracking-wider">
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#009865]/20 border border-[#009865]/50 text-[#009865] font-mono text-[10px] font-bold uppercase tracking-wider">
               Itemized Fest Invoice
             </div>
 
-            <div className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] mb-1 font-bold">
+            <div className="font-mono text-xs uppercase tracking-widest text-[#009865] mb-1 font-bold">
               INNOFIESTA 2026 // SUMMARY INVOICE
             </div>
-            <h3 className="font-serif font-black text-2xl text-[#F8FAFC]">
+            <h3 className="font-serif font-black text-2xl text-[#F0FAF5]">
               Order Verification & Checkout
             </h3>
-            <p className="text-xs text-[#94A3B8] mt-0.5 mb-6">
-              Registered for: <strong className="text-[#F8FAFC]">{fullName}</strong> ({email}) • {institution}
+            <p className="text-xs text-[#9EB3A8] mt-0.5 mb-6">
+              Registered for: <strong className="text-[#F0FAF5]">{fullName}</strong> ({email}) • {institution}
             </p>
 
             {/* Line Items Breakdown Table */}
             <div className="space-y-3 font-mono text-xs">
               {/* Line 1: Base Delegate Fee */}
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+              <div className="flex items-center justify-between pb-2.5 border-b border-[#9EB3A8]/20">
                 <div>
-                  <div className="text-[#F8FAFC] font-bold">
+                  <div className="text-[#F0FAF5] font-bold">
                     {getParticipantTypeLabel(participantType)}
                   </div>
-                  <div className="text-[11px] text-[#94A3B8] font-sans mt-0.5">
+                  <div className="text-[11px] text-[#9EB3A8] font-sans mt-0.5">
                     Track: {getTrackLabel(track)} {isTeamTrack ? `(Team: ${teamName})` : ''}
                   </div>
                 </div>
-                <div className="font-bold text-[#F8FAFC] text-sm">
+                <div className="font-bold text-[#F0FAF5] text-sm">
                   ₹{baseFee}
                 </div>
               </div>
 
               {/* Line 2: Accommodation (If Selected) */}
               {needsAccommodation && participantType === 'EXTERNAL' && (
-                <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#9EB3A8]/20">
                   <div>
-                    <div className="text-[#D4FF00] font-bold">
+                    <div className="text-[#009865] font-bold">
                       Accommodation: {accommodationCategory === 'HOTEL' ? 'Option B - Comfort Hotel' : 'Option A - Student Hostel'}
                     </div>
-                    <div className="text-[11px] text-[#94A3B8] font-sans mt-0.5">
+                    <div className="text-[11px] text-[#9EB3A8] font-sans mt-0.5">
                       Duration: {numberOfNights} Night{numberOfNights > 1 ? 's' : ''} (₹{accommodationCategory === 'HOTEL' ? HOTEL_RATE_PER_NIGHT : HOSTEL_RATE_PER_NIGHT}/night)
                     </div>
                   </div>
-                  <div className="font-bold text-[#D4FF00] text-sm">
+                  <div className="font-bold text-[#009865] text-sm">
                     ₹{accommodationFee}
                   </div>
                 </div>
@@ -931,10 +931,10 @@ export default function RegistrationCheckout() {
 
               {/* Grand Total Line */}
               <div className="flex items-center justify-between pt-2">
-                <div className="text-sm font-bold uppercase tracking-wider text-[#D4FF00]">
+                <div className="text-sm font-bold uppercase tracking-wider text-[#009865]">
                   Grand Total Payable
                 </div>
-                <div className="font-mono font-black text-2xl text-[#D4FF00]">
+                <div className="font-mono font-black text-2xl text-[#009865]">
                   ₹{totalAmount}
                 </div>
               </div>
@@ -954,14 +954,14 @@ export default function RegistrationCheckout() {
             </div>
 
             {/* Right 7 Cols: Transaction ID & Receipt Upload Form */}
-            <div className="lg:col-span-7 clay-card !p-6 sm:!p-8 !rounded-2xl border border-white/10 space-y-5">
-              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                <CreditCard className="w-5 h-5 text-[#D4FF00]" />
+            <div className="lg:col-span-7 clay-card !p-6 sm:!p-8 !rounded-2xl border border-[#9EB3A8]/20 space-y-5">
+              <div className="flex items-center gap-2 border-b border-[#9EB3A8]/20 pb-3">
+                <CreditCard className="w-5 h-5 text-[#009865]" />
                 <div>
-                  <h4 className="font-serif font-bold text-base text-[#F8FAFC]">
+                  <h4 className="font-serif font-bold text-base text-[#F0FAF5]">
                     Verify Payment & Upload Receipt
                   </h4>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#9EB3A8]">
                     Audit checks are performed by the student finance committee.
                   </p>
                 </div>
@@ -969,7 +969,7 @@ export default function RegistrationCheckout() {
 
               {/* Transaction ID / UTR Input */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#F8FAFC] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#F0FAF5] mb-1.5 font-bold">
                   UPI Transaction ID / 12-Digit UTR Number *
                 </label>
                 <input
@@ -978,22 +978,22 @@ export default function RegistrationCheckout() {
                   value={transactionId}
                   onChange={(e) => setTransactionId(e.target.value)}
                   placeholder="e.g. 434982736182 or T241218..."
-                  className="w-full px-4 py-3 rounded-xl clay-inset text-sm font-mono tracking-wider text-[#F8FAFC] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#D4FF00]"
+                  className="w-full px-4 py-3 rounded-xl clay-inset text-sm font-mono tracking-wider text-[#F0FAF5] placeholder-[#94A3B8]/40 focus:outline-none focus:border-[#009865]"
                 />
-                <span className="text-[10px] text-[#94A3B8] font-mono mt-1 block">
+                <span className="text-[10px] text-[#9EB3A8] font-mono mt-1 block">
                   Find this 12-digit number in Google Pay, PhonePe, or Paytm payment receipt details.
                 </span>
               </div>
 
               {/* Payment Screenshot Upload Dropzone */}
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#F8FAFC] mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#F0FAF5] mb-1.5 font-bold">
                   Upload Payment Screenshot / Receipt *
                 </label>
 
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="clay-inset p-5 !rounded-2xl border-2 border-dashed border-white/15 hover:border-[#D4FF00]/60 transition-all cursor-pointer flex flex-col items-center justify-center text-center group"
+                  className="clay-inset p-5 !rounded-2xl border-2 border-dashed border-[#9EB3A8]/20 hover:border-[#009865]/60 transition-all cursor-pointer flex flex-col items-center justify-center text-center group"
                 >
                   <input
                     type="file"
@@ -1008,35 +1008,35 @@ export default function RegistrationCheckout() {
                       <img
                         src={receiptPreview}
                         alt="Payment screenshot receipt"
-                        className="w-full max-h-48 object-contain rounded-lg border border-white/20 shadow-md"
+                        className="w-full max-h-48 object-contain rounded-lg border border-[#9EB3A8]/25 shadow-md"
                       />
-                      <div className="mt-2 text-[11px] font-mono text-[#D4FF00] flex items-center gap-1">
+                      <div className="mt-2 text-[11px] font-mono text-[#009865] flex items-center gap-1">
                         <CheckCircle className="w-3.5 h-3.5" />
                         <span>Receipt Image Attached</span>
                       </div>
-                      <span className="text-[10px] text-[#94A3B8] underline mt-0.5">
+                      <span className="text-[10px] text-[#9EB3A8] underline mt-0.5">
                         Click to change image
                       </span>
                     </div>
                   ) : receiptFile ? (
                     <div className="flex flex-col items-center">
-                      <FileCheck className="w-8 h-8 text-[#D4FF00] mb-2" />
-                      <span className="font-mono text-xs text-[#F8FAFC]">
+                      <FileCheck className="w-8 h-8 text-[#4CAF3B] mb-2" />
+                      <span className="font-mono text-xs text-[#F0FAF5]">
                         {receiptFile.name}
                       </span>
-                      <span className="text-[10px] text-[#94A3B8]">
+                      <span className="text-[10px] text-[#9EB3A8]">
                         ({Math.round(receiptFile.size / 1024)} KB) • Click to change
                       </span>
                     </div>
                   ) : (
                     <>
-                      <div className="w-12 h-12 rounded-full bg-[#1E1726] border border-white/10 flex items-center justify-center text-[#D4FF00] mb-3 group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-full bg-[#12231A] border border-[#9EB3A8]/20 flex items-center justify-center text-[#009865] mb-3 group-hover:scale-105 transition-transform">
                         <Upload className="w-6 h-6" />
                       </div>
-                      <span className="font-serif font-bold text-sm text-[#F8FAFC]">
+                      <span className="font-serif font-bold text-sm text-[#F0FAF5]">
                         Drag and drop or browse screenshot
                       </span>
-                      <span className="text-[11px] text-[#94A3B8] mt-1 font-mono">
+                      <span className="text-[11px] text-[#9EB3A8] mt-1 font-mono">
                         PNG, JPG, JPEG, WEBP or PDF (Max 5MB)
                       </span>
                     </>
@@ -1053,7 +1053,7 @@ export default function RegistrationCheckout() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span className="w-4 h-4 border-2 border-[#9EB3A8] border-t-transparent rounded-full animate-spin" />
                     <span>Verifying & Generating Stamped Pass...</span>
                   </>
                 ) : (
@@ -1071,7 +1071,7 @@ export default function RegistrationCheckout() {
             <button
               type="button"
               onClick={() => setCurrentStep(participantType === 'EXTERNAL' ? 2 : 1)}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9EB3A8] hover:text-[#F0FAF5] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Previous Step</span>
@@ -1087,33 +1087,33 @@ export default function RegistrationCheckout() {
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="clay-card !p-8 sm:!p-10 !rounded-3xl border-2 border-[#D4FF00] text-center space-y-6"
+          className="clay-card !p-8 sm:!p-10 !rounded-3xl border-2 border-[#009865] text-center space-y-6"
         >
           {/* Confirmed Seal Icon */}
-          <div className="w-16 h-16 rounded-full bg-[#D4FF00]/20 border-2 border-[#D4FF00] flex items-center justify-center text-[#D4FF00] mx-auto shadow-[0_0_24px_rgba(212,255,0,0.4)]">
+          <div className="w-16 h-16 rounded-full bg-[#4CAF3B]/20 border-2 border-[#4CAF3B] flex items-center justify-center text-[#4CAF3B] mx-auto shadow-[2px_2px_0px_#4CAF3B]">
             <CheckCircle className="w-9 h-9" />
           </div>
 
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#D4FF00] font-bold">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#009865] font-bold">
               Official Credential Reserved // IUCEE-EWB HITAM
             </span>
-            <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F8FAFC] mt-1">
+            <h3 className="font-serif font-black text-2xl sm:text-3xl text-[#F0FAF5] mt-1">
               Soundstage Pass Stamped!
             </h3>
-            <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mt-2">
-              Registration recorded for <strong className="text-[#F8FAFC]">{confirmedRecord.fullName}</strong>{' '}
+            <p className="text-sm text-[#9EB3A8] max-w-lg mx-auto mt-2">
+              Registration recorded for <strong className="text-[#F0FAF5]">{confirmedRecord.fullName}</strong>{' '}
               {confirmedRecord.teamName ? `(Team: ${confirmedRecord.teamName})` : ''} of{' '}
-              <strong className="text-[#F8FAFC]">{confirmedRecord.institution}</strong>.
+              <strong className="text-[#F0FAF5]">{confirmedRecord.institution}</strong>.
             </p>
           </div>
 
           {/* Credential Plaque Badge */}
-          <div className="inline-block p-4 rounded-2xl clay-inset border border-[#D4FF00]/40 shadow-inner">
-            <div className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-widest">
+          <div className="inline-block p-4 rounded-2xl clay-inset border border-[#009865]/40 shadow-inner">
+            <div className="text-[10px] font-mono text-[#9EB3A8] uppercase tracking-widest">
               OFFICIAL SOUNDSTAGE PASS CREDENTIAL:
             </div>
-            <div className="font-mono font-black text-2xl sm:text-3xl text-[#D4FF00] tracking-wider mt-1">
+            <div className="font-mono font-black text-2xl sm:text-3xl text-[#009865] tracking-wider mt-1">
               {confirmedRecord.credentialId}
             </div>
           </div>
@@ -1121,40 +1121,40 @@ export default function RegistrationCheckout() {
           {/* Registration Details Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-left font-mono text-xs">
             <div className="clay-inset p-3 rounded-xl">
-              <span className="text-[10px] text-[#94A3B8] block">Track</span>
-              <strong className="text-[#F8FAFC] text-[11px] block truncate">
+              <span className="text-[10px] text-[#9EB3A8] block">Track</span>
+              <strong className="text-[#F0FAF5] text-[11px] block truncate">
                 {confirmedRecord.track}
               </strong>
             </div>
 
             <div className="clay-inset p-3 rounded-xl">
-              <span className="text-[10px] text-[#94A3B8] block">Amount Paid</span>
-              <strong className="text-[#D4FF00] text-[11px] block">
+              <span className="text-[10px] text-[#9EB3A8] block">Amount Paid</span>
+              <strong className="text-[#009865] text-[11px] block">
                 ₹{confirmedRecord.totalAmount}
               </strong>
             </div>
 
             <div className="clay-inset p-3 rounded-xl">
-              <span className="text-[10px] text-[#94A3B8] block">Bank UTR / Ref</span>
-              <strong className="text-[#F8FAFC] text-[11px] block truncate">
+              <span className="text-[10px] text-[#9EB3A8] block">Bank UTR / Ref</span>
+              <strong className="text-[#F0FAF5] text-[11px] block truncate">
                 {confirmedRecord.transactionId}
               </strong>
             </div>
 
             <div className="clay-inset p-3 rounded-xl">
-              <span className="text-[10px] text-[#94A3B8] block">Audit Status</span>
-              <strong className="text-[#D4FF00] text-[11px] block">
+              <span className="text-[10px] text-[#9EB3A8] block">Audit Status</span>
+              <strong className="text-[#009865] text-[11px] block">
                 Pending Verification
               </strong>
             </div>
           </div>
 
           {/* Email Notification Dispatch Banner */}
-          <div className="p-4 rounded-xl bg-[#D4FF00]/15 border border-[#D4FF00]/40 max-w-xl mx-auto flex items-center gap-3 text-left">
-            <Mail className="w-5 h-5 text-[#D4FF00] shrink-0" />
-            <div className="text-xs text-[#F8FAFC] font-sans">
+          <div className="p-4 rounded-xl bg-[#009865]/15 border border-[#009865]/40 max-w-xl mx-auto flex items-center gap-3 text-left">
+            <Mail className="w-5 h-5 text-[#009865] shrink-0" />
+            <div className="text-xs text-[#F0FAF5] font-sans">
               <strong>Confirmation Email Sent!</strong> A detailed pass confirmation packet with venue schedule, orientation guide, and payment status has been emailed to{' '}
-              <span className="text-[#D4FF00] font-mono">{confirmedRecord.email}</span>.
+              <span className="text-[#009865] font-mono">{confirmedRecord.email}</span>.
             </div>
           </div>
 
@@ -1163,9 +1163,9 @@ export default function RegistrationCheckout() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl clay-inset text-xs font-mono text-[#F8FAFC] hover:border-[#D4FF00] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl clay-inset text-xs font-mono text-[#F0FAF5] hover:border-[#009865] transition-colors cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#D4FF00]" />
+              <Download className="w-3.5 h-3.5 text-[#009865]" />
               <span>Print or Save Pass PDF</span>
             </button>
 
@@ -1178,7 +1178,7 @@ export default function RegistrationCheckout() {
                 setReceiptFile(null);
                 setReceiptPreview(null);
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#14131B] border border-white/10 text-xs font-mono text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#12231A] border border-[#9EB3A8]/20 text-xs font-mono text-[#9EB3A8] hover:text-[#F0FAF5] transition-colors cursor-pointer"
             >
               <span>Register Another Delegate</span>
             </button>

@@ -25,28 +25,28 @@ function OrigamiTurbine({ position, scale = 1, speed = 2.0, offset = 0, isLampOn
   }), []);
 
   const nacelleMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#27272A',
+    color: '#12231A',
     roughness: 0.88,
     metalness: 0.15,
     flatShading: true,
   }), []);
 
   const hubMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#D97706',
+    color: '#009865',
     roughness: 0.88,
     metalness: 0.4,
     flatShading: true,
   }), []);
 
   const parchmentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#F4F1EA',
+    color: '#F0FAF5',
     roughness: 0.88,
     metalness: 0.05,
     flatShading: true,
   }), []);
 
   const terracottaMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#C2410C',
+    color: '#009865',
     roughness: 0.88,
     metalness: 0.1,
     flatShading: true,
@@ -142,19 +142,19 @@ function LushMeadowBoard() {
   }), []);
 
   const flowerOrangeMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#EA580C',
+    color: '#009865',
     roughness: 0.8,
     flatShading: true,
   }), []);
 
   const flowerTerracottaMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#C2410C',
+    color: '#009865',
     roughness: 0.8,
     flatShading: true,
   }), []);
 
   const flowerCreamMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#F4F1EA',
+    color: '#F0FAF5',
     roughness: 0.8,
     flatShading: true,
   }), []);
@@ -324,7 +324,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
   }), []);
 
   const parchmentMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#F4F1EA',
+    color: '#F0FAF5',
     roughness: 0.88,
     metalness: 0.05,
     flatShading: true,
@@ -338,8 +338,8 @@ function CutawayMiniatureHouse({ isLampOn }) {
   }), []);
 
   const amberLanternMat = useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#EA580C',
-    emissive: '#EA580C',
+    color: '#009865',
+    emissive: '#009865',
     emissiveIntensity: isLampOn ? 1.8 : 0.2,
     roughness: 0.4,
     flatShading: true,
@@ -538,7 +538,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
                 {/* Small Terracotta Accent Box */}
                 <mesh position={[0.3, 0.2, 0.35]}>
                   <boxGeometry args={[0.35, 0.35, 0.35]} />
-                  <meshStandardMaterial color="#C2410C" roughness={0.85} flatShading />
+                  <meshStandardMaterial color="#009865" roughness={0.85} flatShading />
                 </mesh>
               </group>
             </>
@@ -549,7 +549,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
         <group position={[0.4, 1.4, -0.8]}>
           <mesh geometry={new THREE.SphereGeometry(0.12, 8, 8)} material={amberLanternMat} />
           {isLampOn && (
-            <pointLight color="#EA580C" intensity={1.8} distance={3.5} decay={2} />
+            <pointLight color="#009865" intensity={1.8} distance={3.5} decay={2} />
           )}
         </group>
       </group>
@@ -577,7 +577,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
                 {/* Speech Notes on Podium */}
                 <mesh position={[0, 0.94, 0.05]} rotation={[0.2, 0, 0]}>
                   <planeGeometry args={[0.35, 0.25]} />
-                  <meshStandardMaterial color="#F4F1EA" roughness={0.85} flatShading />
+                  <meshStandardMaterial color="#F0FAF5" roughness={0.85} flatShading />
                 </mesh>
               </group>
 
@@ -593,7 +593,7 @@ function CutawayMiniatureHouse({ isLampOn }) {
 
         {/* Spotlight Beam in Attic */}
         {isLampOn && (
-          <pointLight position={[0, 1.4, 0]} color="#F4F1EA" intensity={1.2} distance={2.5} />
+          <pointLight position={[0, 1.4, 0]} color="#F0FAF5" intensity={1.2} distance={2.5} />
         )}
       </group>
 

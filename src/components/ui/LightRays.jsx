@@ -74,17 +74,14 @@ float shape(float strength, float width) {
 vec3 sampleBrandSpectrum(float t) {
   float m = fract(t);
   
-  // Theme Palette: White (Primary) & Acid Lime (Secondary #D4FF00)
-  vec3 cWhite    = vec3(1.000, 1.000, 1.000); // #FFFFFF Crisp Pure White (Primary)
-  vec3 cSilver   = vec3(0.920, 0.950, 0.980); // Platinum White
-  vec3 cAcidLime = vec3(0.831, 1.000, 0.000); // #D4FF00 Electric Acid Lime (Secondary)
-  vec3 cCyberLime = vec3(0.700, 0.960, 0.020); // High-luminance Cyber Lime
-  vec3 cDeepLime = vec3(0.350, 0.520, 0.000); // Shaded Deep Lime
+  // IUCEE EWB HITAM Palette: Soft Mint (#DDF2EB), Vibrant Jade (#22B380), Primary Emerald (#009865)
+  vec3 cMint    = vec3(0.867, 0.949, 0.922); // #DDF2EB Soft Mint Tint
+  vec3 cJade    = vec3(0.137, 0.702, 0.502); // #22B380 Vibrant Jade
+  vec3 cEmerald = vec3(0.000, 0.596, 0.396); // #009865 Primary Emerald
 
-  if (m < 0.25) return mix(cWhite, cSilver, m * 4.0);
-  if (m < 0.50) return mix(cSilver, cAcidLime, (m - 0.25) * 4.0);
-  if (m < 0.75) return mix(cAcidLime, cCyberLime, (m - 0.50) * 4.0);
-  return mix(cCyberLime, cWhite, (m - 0.75) * 4.0);
+  if (m < 0.33) return mix(cMint, cJade, m * 3.0);
+  if (m < 0.66) return mix(cJade, cEmerald, (m - 0.33) * 3.0);
+  return mix(cEmerald, cMint, (m - 0.66) * 3.0);
 }
 
 void main() {
@@ -161,9 +158,9 @@ void main() {
     float wavePhase = rayFan * 0.85 + uTime * 0.035;
     vec3 spectralColor = sampleBrandSpectrum(wavePhase);
 
-    // Crisp white incandescent apex at the lamp source (Primary Color)
-    vec3 whiteApex = vec3(1.0, 1.0, 1.0);
-    baseColor = mix(spectralColor, whiteApex, clamp(source * 1.2, 0.0, 1.0));
+    // Soft mint incandescent apex at the lamp source
+    vec3 mintApex = vec3(0.867, 0.949, 0.922); // #DDF2EB
+    baseColor = mix(spectralColor, mintApex, clamp(source * 1.2, 0.0, 1.0));
   }
 
   // Preserve 100% theme color saturation without any white desaturation
@@ -259,7 +256,7 @@ const smoother = t => {
 
 export const LightRays = ({
   raysOrigin = 'top-center',
-  raysColor = '#FFFFFF',
+  raysColor = '#DDF2EB',
   raysSpeed = 1,
   lightSpread = 0.5,
   rayLength = 3,

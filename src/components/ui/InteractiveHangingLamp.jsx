@@ -128,7 +128,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
     }
 
     if (filamentRef.current) {
-      filamentRef.current.style.filter = `drop-shadow(0 0 ${16 + progress * 35}px rgba(240, 72, 32, ${0.4 + progress * 0.6}))`;
+      filamentRef.current.style.filter = `drop-shadow(0 0 ${16 + progress * 35}px rgba(0, 152, 101, ${0.4 + progress * 0.6}))`;
     }
   }, [onPullProgress]);
 
@@ -182,7 +182,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
       return;
     }
 
-    // Elastic snap-back recoil for cord handle if not triggered
+    // Snap-back recoil for cord handle if not triggered
     if (handleRef.current) {
       gsap.to(handleRef.current, {
         y: 0,
@@ -245,69 +245,73 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
     <section
       id="lamp-stage"
       ref={containerRef}
-      className="relative w-full min-h-[85vh] sm:min-h-screen flex flex-col items-center justify-start pointer-events-none select-none overflow-x-hidden pt-2 sm:pt-4 z-20 pb-12"
+      className={`relative w-full flex flex-col items-center justify-start pointer-events-none select-none overflow-x-hidden z-20 transition-all duration-700 ${
+        isLampOn ? 'pt-2 pb-2' : 'min-h-[85vh] sm:min-h-screen pt-2 sm:pt-4 pb-12'
+      }`}
       aria-label="Overhead Lamp Intro with Draggable String"
     >
       {/* Ceiling canopy mount */}
-      <div className="w-20 h-3.5 bg-[#181922] border-b border-[#2E3245] rounded-b-lg shadow-xl z-30 shrink-0" />
+      <div className="w-20 h-3.5 bg-[#12231A] border-b border-[#9EB3A8]/20 rounded-b-lg shadow-xl z-30 shrink-0" />
 
-      {/* Main Lamp Fixture Assembly (Prominently sized in Intro) */}
+      {/* Main Lamp Fixture Assembly */}
       <div
         ref={lampFixtureRef}
         className="relative flex flex-col items-center origin-top transition-transform ease-out shrink-0"
         style={{ transformOrigin: '50% 0px' }}
       >
-        {/* Heavy Black Braided Power Cable */}
-        <div className="w-2 h-[12vh] sm:h-[15vh] md:h-[18vh] bg-gradient-to-r from-[#12131A] via-[#2A2D3C] to-[#12131A] shadow-inner" />
+        {/* Heavy Power Cable */}
+        <div className={`w-2 bg-gradient-to-r from-[#0A130E] via-[#12231A] to-[#0A130E] shadow-inner transition-all duration-700 ${
+          isLampOn ? 'h-[60px]' : 'h-[12vh] sm:h-[15vh] md:h-[18vh]'
+        }`} />
 
-        {/* Industrial Lamp Shade & Hardware Canvas - BIG & THEATRICAL IN INTRO */}
+        {/* Industrial Lamp Shade & Hardware Canvas */}
         <div className="relative flex items-center justify-center -mt-1">
           <svg
-            className="w-[320px] sm:w-[460px] md:w-[560px] lg:w-[620px] h-[190px] sm:h-[240px] md:h-[280px] lg:h-[300px] overflow-visible drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)]"
+            className="w-[320px] sm:w-[460px] md:w-[560px] lg:w-[620px] h-[190px] sm:h-[240px] md:h-[280px] lg:h-[300px] overflow-visible drop-shadow-[0_25px_50px_rgba(10,19,14,0.95)]"
             viewBox="0 0 540 240"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              {/* Lamp Shade Exterior Gradient: Deep Matte Noir Charcoal */}
+              {/* Lamp Shade Exterior Gradient: Deep Wine Surface */}
               <linearGradient id="shadeExteriorGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#14151C" />
-                <stop offset="35%" stopColor="#252836" />
-                <stop offset="70%" stopColor="#1C1D27" />
-                <stop offset="100%" stopColor="#0F1015" />
+                <stop offset="0%" stopColor="#0A130E" />
+                <stop offset="35%" stopColor="#12231A" />
+                <stop offset="70%" stopColor="#12231A" />
+                <stop offset="100%" stopColor="#0A130E" />
               </linearGradient>
 
-              {/* Polished Chrome Shade Lip Rim */}
+              {/* Dusty Rose Shade Lip Rim */}
               <linearGradient id="chromeRimGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#4B5563" />
-                <stop offset="25%" stopColor="#CBD5E1" />
-                <stop offset="50%" stopColor="#94A3B8" />
-                <stop offset="75%" stopColor="#E2E8F0" />
-                <stop offset="100%" stopColor="#374151" />
+                <stop offset="0%" stopColor="#12231A" />
+                <stop offset="25%" stopColor="#9EB3A8" />
+                <stop offset="50%" stopColor="#F0FAF5" />
+                <stop offset="75%" stopColor="#9EB3A8" />
+                <stop offset="100%" stopColor="#12231A" />
               </linearGradient>
 
-              {/* Socket Knurled Collar Accent */}
+              {/* Socket Collar Accent */}
               <linearGradient id="brassCollarGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="50%" stopColor="#D4FF00" />
-                <stop offset="100%" stopColor="#FFFFFF" />
+                <stop offset="0%" stopColor="#F0FAF5" />
+                <stop offset="50%" stopColor="#009865" />
+                <stop offset="100%" stopColor="#F0FAF5" />
               </linearGradient>
 
               {/* Interior Reflector Mirror Gradient */}
               <linearGradient id="interiorReflectorGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor={isLit ? '#FFFFFF' : '#334155'}
+                  stopColor={isLit ? '#F0FAF5' : '#12231A'}
                   stopOpacity="0.9"
                 />
                 <stop
                   offset="100%"
-                  stopColor={isLit ? '#D4FF00' : '#1E293B'}
-                  stopOpacity="0.4"
+                  stopColor={isLit ? '#009865' : '#0A130E'}
+                  stopOpacity="0.5"
                 />
               </linearGradient>
 
-              {/* Glowing Filament Filter */}
+              {/* Glowing Filament Filter: Terracotta Core with Cream Halo */}
               <filter id="filamentGlow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation={isLit ? '6' : '1.5'} result="blur" />
                 <feMerge>
@@ -318,37 +322,39 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
             </defs>
 
             {/* 1. Turned Metal Socket Collar with cooling ridges */}
-            <rect x="248" y="10" width="44" height="32" rx="4" fill="#1C1E29" stroke="#2C3042" strokeWidth="2" />
-            <line x1="248" y1="18" x2="292" y2="18" stroke="#3E445B" strokeWidth="1.5" />
-            <line x1="248" y1="28" x2="292" y2="28" stroke="#3E445B" strokeWidth="1.5" />
+            <rect x="248" y="10" width="44" height="32" rx="4" fill="#12231A" stroke="#9EB3A8" strokeOpacity="0.3" strokeWidth="2" />
+            <line x1="248" y1="18" x2="292" y2="18" stroke="#9EB3A8" strokeOpacity="0.25" strokeWidth="1.5" />
+            <line x1="248" y1="28" x2="292" y2="28" stroke="#9EB3A8" strokeOpacity="0.25" strokeWidth="1.5" />
 
-            {/* Socket Knurled Accent Ring */}
+            {/* Socket Accent Ring */}
             <rect x="244" y="38" width="52" height="7" rx="2.5" fill="url(#brassCollarGrad)" />
 
-            {/* 2. Horizontal Cast Support Bracket Arm for Pull-Cord Eyelet Guide */}
+            {/* 2. Horizontal Cast Support Bracket Arm for Pull-Cord Guide */}
             <path
               d="M 292 26 L 420 26 Q 430 26 430 36 L 430 46"
-              stroke="#2E3347"
+              stroke="#9EB3A8"
+              strokeOpacity="0.4"
               strokeWidth="4.5"
               strokeLinecap="round"
               fill="none"
             />
-            {/* Guide eyelet ring where pull string drops */}
-            <circle cx="430" cy="48" r="6" stroke="url(#chromeRimGrad)" strokeWidth="3" fill="#0B0C10" />
+            {/* Guide eyelet ring */}
+            <circle cx="430" cy="48" r="6" stroke="url(#chromeRimGrad)" strokeWidth="3" fill="#0A130E" />
 
-            {/* 3. Wide Flared Industrial Cone Lamp Shade */}
+            {/* 3. Wide Flared Lamp Shade */}
             <path
               d="M 235 44 L 305 44 L 490 148 C 490 148 270 165 50 148 Z"
               fill="url(#shadeExteriorGrad)"
-              stroke="#2E3347"
+              stroke="#9EB3A8"
+              strokeOpacity="0.25"
               strokeWidth="2"
             />
 
-            {/* Subtle Ben-Day Industrial Ridge Lines on Shade Exterior */}
-            <path d="M 252 44 L 120 149" stroke="#282C3D" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.6" />
-            <path d="M 288 44 L 420 149" stroke="#282C3D" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.6" />
+            {/* Ben-Day Ridge Lines on Shade */}
+            <path d="M 252 44 L 120 149" stroke="#9EB3A8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.2" />
+            <path d="M 288 44 L 420 149" stroke="#9EB3A8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.2" />
 
-            {/* Polished Chrome Lip Rim around Brim */}
+            {/* Lip Rim around Brim */}
             <ellipse cx="270" cy="148" rx="220" ry="16" fill="none" stroke="url(#chromeRimGrad)" strokeWidth="4" />
 
             {/* Interior Reflector Mirror Cavity */}
@@ -361,7 +367,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               className="transition-colors duration-300"
             />
 
-            {/* 4. Optical Glass Lightbulb Dome (Substantial size in Intro) */}
+            {/* 4. Optical Glass Lightbulb Dome */}
             <g
               className="cursor-pointer pointer-events-auto"
               onClick={handleDirectClick}
@@ -372,17 +378,17 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 cy="158"
                 rx="36"
                 ry="30"
-                fill={isLit ? 'rgba(212, 255, 0, 0.15)' : 'rgba(255, 255, 255, 0.05)'}
-                stroke={isLit ? 'rgba(212, 255, 0, 0.95)' : 'rgba(148, 163, 184, 0.35)'}
+                fill={isLit ? 'rgba(0, 152, 101, 0.15)' : 'rgba(158, 179, 168, 0.05)'}
+                stroke={isLit ? 'rgba(0, 152, 101, 0.95)' : 'rgba(158, 179, 168, 0.35)'}
                 strokeWidth="2"
                 className="transition-all duration-300"
               />
 
-              {/* Glowing Tungsten Filament Coil */}
+              {/* Glowing Filament: Terracotta core */}
               <path
                 ref={filamentRef}
                 d="M 256 150 Q 263 170 270 150 Q 277 170 284 150"
-                stroke={isLit ? '#D4FF00' : '#475569'}
+                stroke={isLit ? '#009865' : '#9EB3A8'}
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 fill="none"
@@ -391,23 +397,23 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               />
 
               {/* Filament Support Leads */}
-              <line x1="256" y1="142" x2="256" y2="150" stroke="#64748B" strokeWidth="1.5" />
-              <line x1="284" y1="142" x2="284" y2="150" stroke="#64748B" strokeWidth="1.5" />
+              <line x1="256" y1="142" x2="256" y2="150" stroke="#9EB3A8" strokeOpacity="0.4" strokeWidth="1.5" />
+              <line x1="284" y1="142" x2="284" y2="150" stroke="#9EB3A8" strokeOpacity="0.4" strokeWidth="1.5" />
 
-              {/* Blazing Center Hotspot when Lit (Crisp White + Acid Lime Glow) */}
+              {/* Center Hotspot: Cream core with Terracotta aura */}
               {isLit && (
                 <circle
                   cx="270"
                   cy="156"
                   r="8"
-                  fill="#FFFFFF"
-                  filter="drop-shadow(0 0 20px #D4FF00)"
+                  fill="#F0FAF5"
+                  filter="drop-shadow(0 0 20px #009865)"
                 />
               )}
             </g>
           </svg>
 
-          {/* 5. Subtle bulb glow when string is pulled or lamp is lit */}
+          {/* 5. Soft Cream Halo under the lamp when lit */}
           {isLit && (
             <div
               ref={bulbHaloRef}
@@ -416,36 +422,35 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                 opacity: Math.max(0.3, dragProgress),
               }}
             >
-              <div className="w-48 h-32 -mt-8 rounded-full bg-gradient-to-b from-white/40 via-[#D4FF00]/25 to-transparent blur-2xl" />
+              <div className="w-48 h-32 -mt-8 rounded-full bg-gradient-to-b from-[#F0FAF5]/35 via-[#009865]/25 to-transparent blur-2xl" />
             </div>
           )}
 
           {/* ------------------------------------------------------------- */}
-          {/* 6. INTERACTIVE DRAGGABLE PULL-STRING (CABLE, BEADS & HANDLE) */}
-          {/* Drops from guide eyelet at x=430 in 540 viewBox = 79.6%       */}
+          {/* 6. PULL-CORD AND HANDLE (Dusty Rose with Terracotta Accents)   */}
           {/* ------------------------------------------------------------- */}
           <div
             ref={pullCordGroupRef}
             className="absolute top-[48px] left-[79%] sm:left-[79.5%] z-40 pointer-events-auto flex flex-col items-center select-none"
             style={{ touchAction: 'none' }}
           >
-            {/* Dynamic Ball-Chain Suspension Line */}
+            {/* Ball-Chain Suspension Line: Dusty rose tones */}
             <div
               ref={chainRef}
               className="flex flex-col items-center origin-top w-3"
               style={{ transformOrigin: '50% 0px' }}
             >
-              <div className="w-[2px] h-24 sm:h-32 bg-gradient-to-b from-[#CBD5E1] via-[#94A3B8] to-[#475569] shadow-sm relative flex flex-col justify-between py-1">
+              <div className="w-[2px] h-24 sm:h-32 bg-gradient-to-b from-[#F0FAF5] via-[#9EB3A8] to-[#009865] shadow-sm relative flex flex-col justify-between py-1">
                 {Array.from({ length: 9 }).map((_, i) => (
                   <span
                     key={i}
-                    className="w-2 h-2 rounded-full bg-gradient-to-tr from-[#64748B] via-[#E2E8F0] to-[#FFFFFF] shadow-[0_1px_3px_rgba(0,0,0,0.7)] self-center -my-0.5"
+                    className="w-2 h-2 rounded-full bg-gradient-to-tr from-[#009865] via-[#9EB3A8] to-[#F0FAF5] shadow-[0_1px_3px_rgba(10,19,14,0.7)] self-center -my-0.5"
                   />
                 ))}
               </div>
             </div>
 
-            {/* Draggable Weighted Pull Handle & Hit Zone */}
+            {/* Draggable Weighted Pull Handle: Dusty Rose with Terracotta */}
             <div
               ref={handleRef}
               onPointerDown={handlePointerDown}
@@ -460,21 +465,22 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               role="button"
               tabIndex={0}
               aria-label="Drag down to illuminate the website"
+              data-cursor-label="Pull"
             >
               {/* Eyelet Connector Ring */}
-              <div className="w-3.5 h-3.5 rounded-full border-2 border-[#CBD5E1] bg-[#1E293B]" />
+              <div className="w-3.5 h-3.5 rounded-full border-2 border-[#9EB3A8] bg-[#12231A]" />
 
-              {/* Heavy Turned Metal Weighted Cylinder */}
-              <div className="w-4.5 h-10 bg-gradient-to-r from-[#1E222D] via-[#42485C] to-[#1E222D] border border-[#64748B]/60 rounded-sm shadow-[0_4px_8px_rgba(0,0,0,0.85)] flex flex-col justify-around py-1.5 my-0.5 group-hover:border-[#D4FF00] transition-colors">
-                <div className="w-full h-[1px] bg-[#94A3B8]/40" />
-                <div className="w-full h-[1px] bg-[#94A3B8]/40" />
-                <div className="w-full h-[1px] bg-[#94A3B8]/40" />
+              {/* Turned Weighted Cylinder */}
+              <div className="w-4.5 h-10 bg-gradient-to-r from-[#12231A] via-[#009865] to-[#12231A] border border-[#9EB3A8]/60 rounded-sm shadow-[0_4px_8px_rgba(10,19,14,0.85)] flex flex-col justify-around py-1.5 my-0.5 group-hover:border-[#009865] transition-colors">
+                <div className="w-full h-[1px] bg-[#9EB3A8]/40" />
+                <div className="w-full h-[1px] bg-[#9EB3A8]/40" />
+                <div className="w-full h-[1px] bg-[#9EB3A8]/40" />
               </div>
 
-              {/* Bottom Polished Chrome Weighted Bead */}
-              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#334155] via-[#E2E8F0] to-[#FFFFFF] shadow-[0_5px_10px_rgba(0,0,0,0.8)] group-hover:shadow-[0_0_16px_rgba(212,255,0,0.9)] transition-all" />
+              {/* Bottom Bead: Dusty Rose to Cream */}
+              <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#009865] via-[#9EB3A8] to-[#F0FAF5] shadow-[0_5px_10px_rgba(10,19,14,0.8)] group-hover:shadow-[0_0_16px_rgba(0,152,101,0.9)] transition-all" />
 
-              {/* Floating Tactile Helper Prompter */}
+              {/* Floating Helper Prompter */}
               <div
                 className={`absolute left-10 top-1/2 -translate-y-1/2 whitespace-nowrap pointer-events-none transition-all duration-300 ${
                   isHovered || dragProgress > 0
@@ -482,9 +488,9 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
                     : 'opacity-85 translate-x-1'
                 }`}
               >
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full clay-pill text-[#F8FAFC]">
-                  <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#F8FAFC] font-semibold">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full clay-pill text-[#F0FAF5]">
+                  <span className="w-2 h-2 rounded-full bg-[#009865] animate-pulse" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#F0FAF5] font-semibold">
                     {dragProgress > 0.35 ? 'RELEASE TO ENTER!' : 'DRAG STRING ↓'}
                   </span>
                 </div>
@@ -493,28 +499,37 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
           </div>
         </div>
 
-        {/* Intro Mode Prompter & Title Card (Shown below the big lamp) */}
-        <div
-          className="mt-6 sm:mt-10 flex flex-col items-center gap-3.5 text-center px-4 pointer-events-auto cursor-pointer group max-w-lg transition-all duration-700"
-          onClick={handleDirectClick}
-        >
-          {/* College & Fest Badging */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clay-pill">
-            <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-ping" />
-            <span className="font-mono text-[11px] sm:text-xs text-[#D4FF00] tracking-widest uppercase font-semibold">
-              HITAM • IUCEE-EWB
-            </span>
+        {/* Intro Mode Prompter, Title Card & Enter Site Button (only when lamp is OFF) */}
+        {!isLampOn && (
+          <div className="mt-6 sm:mt-10 flex flex-col items-center gap-3.5 text-center px-4 max-w-lg transition-all duration-700">
+            {/* College & Fest Badging */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clay-pill">
+              <span className="w-2 h-2 rounded-full bg-[#009865] animate-ping" />
+              <span className="font-mono text-[11px] sm:text-xs text-[#9EB3A8] tracking-widest uppercase font-semibold">
+                HITAM • IUCEE-EWB
+              </span>
+            </div>
+
+            {/* Title Wordmark (Cream Primary & Terracotta Accent) */}
+            <h1 className="font-serif font-black text-4xl sm:text-6xl text-[#F0FAF5] tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(10,19,14,0.95)]">
+              INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">2026</span>
+            </h1>
+
+            <p className="font-mono text-xs sm:text-sm text-[#9EB3A8] tracking-widest uppercase">
+              Where Ideas Get <span className="text-[#009865] font-bold">Real</span>.
+            </p>
+
+            {/* Visible "Enter site" button so site is reachable without lamp gesture */}
+            <button
+              onClick={handleDirectClick}
+              data-cursor-label="Enter"
+              className="craft-button !py-2.5 !px-6 text-xs uppercase tracking-wider inline-flex items-center gap-2 mt-2 cursor-pointer pointer-events-auto shadow-[4px_4px_0px_#0A130E]"
+            >
+              <span>Enter Site</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F0FAF5]" />
+            </button>
           </div>
-
-          {/* Title Wordmark (White Primary & Acid Lime Secondary) */}
-          <h1 className="font-serif font-black text-4xl sm:text-6xl text-[#FFFFFF] tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]">
-            INNO<span className="text-[#D4FF00]">FIESTA</span> <span className="text-[#FFFFFF]">2026</span>
-          </h1>
-
-          <p className="font-mono text-xs sm:text-sm text-[#94A3B8] tracking-widest uppercase">
-            Where Ideas Get <span className="text-[#D4FF00] font-bold">Real</span>.
-          </p>
-        </div>
+        )}
       </div>
     </section>
   );

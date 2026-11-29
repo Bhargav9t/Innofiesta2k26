@@ -10,15 +10,14 @@ Configured in `src/index.css` and `tailwind.config.js`:
 
 | Token Name | Hex Code | Purpose |
 |---|---|---|
-| **Soundstage Void** | `#0D0E11` | Deep stage background / shadow cutouts |
-| **Charcoal Slate Canvas** | `#121316` | Pedestal base & secondary stage cards |
-| **Weathered Card Surface** | `#27272A` | Tactile craft cards & turntable surfaces |
-| **Burnt Terracotta Primary** | `#C2410C` | Main accent, stitch seams, CTA buttons |
-| **Glowing Ember / Filament Orange** | `#EA580C` | Illuminated tungsten filament & warm spotlights |
-| **Lantern Gold Accent** | `#D97706` | Metallic corner rivets & vintage socket highlights |
-| **HITAM Botanical Moss Accent** | `#48A842` | Living moss ring & ecological indicators |
-| **Parchment Heading Text** | `#F4F1EA` | Tactile typography & serif headers |
-| **Muted Stone Body Text** | `#A1A1AA` | Body copy & technical annotations |
+| **Deep Pine Obsidian Void** | `#0A130E` | Page background / shadow cutouts |
+| **Elevated Pine Surface** | `#12231A` | Cards, navbar, footer, elevated surfaces |
+| **Mint Ice Primary Text** | `#F0FAF5` | High-contrast serif headings, titles & prices |
+| **Muted Sage Body Text** | `#9EB3A8` | Body copy, technical labels & subtle borders |
+| **IUCEE EWB Primary Emerald** | `#009865` | Main CTA buttons, active state highlights |
+| **Vibrant Jade Accent** | `#22B380` | Heading highlights ("Communities" style) & active underlines |
+| **HITAM Leaf Green** | `#4CAF3B` | Official tree logo motif & eco indicators |
+| **Soft Mint Ray Glow** | `#DDF2EB` | WebGL Light Rays & pill badge accents |
 
 ---
 
@@ -104,7 +103,7 @@ Fades in smoothly once `isCameraSettled === true`:
 
 - **`ScheduleAndFooter.jsx`**:
   - Vertical copper-stitched 48-hour timeline for Day 1 and Day 2.
-  - High-contrast Terracotta & Charcoal prize showcase cards ($25,000 pool).
+  - Official IUCEE EWB HITAM Emerald & Mint prize showcase cards (Up to ₹1,00,000 / 1 Lakh pool).
   - Team registration pass form with instant credential stamping.
   - FAQs accordion.
   - Footer with HITAM campus coordinates, student coordinator contacts, and official backlink badge to `https://iucee.hitam.org`.

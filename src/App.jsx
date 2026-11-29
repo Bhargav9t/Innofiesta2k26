@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { ArrowRight, Ticket } from 'lucide-react';
 import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import LightRays from './components/ui/LightRays';
 import InteractiveHangingLamp from './components/ui/InteractiveHangingLamp';
-import Crosshair from './components/ui/Crosshair';
+import TargetCursor from './components/ui/TargetCursor';
 import Navbar from './components/ui/Navbar';
 import HeroOverlay from './components/ui/HeroOverlay';
 import MonopolySection from './components/ui/MonopolySection';
@@ -24,25 +25,25 @@ function SiteExperience() {
   const currentIntensity = isLampOn ? 1 : Math.max(0.25, pullProgress);
 
   return (
-    <main className="relative min-h-screen bg-[#0B0C10] text-[#94A3B8] selection:bg-[#D4FF00] selection:text-[#0B0C10] overflow-x-hidden">
-      {/* 1. React Bits LightRays Background (Radiates White & Acid Lime from overhead lamp) */}
+    <main className="relative min-h-screen bg-[#0A130E] text-[#9EB3A8] selection:bg-[#009865] selection:text-[#F0FAF5] overflow-x-hidden">
+      {/* 1. React Bits LightRays Background (Soft Mint Rays over Deep Pine) */}
       <div
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700"
         style={{ opacity: isRaysActive ? currentIntensity : 0 }}
       >
         <LightRays
           raysOrigin="top-center"
-          useBrandColors={true}
-          raysColor="#FFFFFF"
+          useBrandColors={false}
+          raysColor="#DDF2EB"
           raysSpeed={0.9}
           lightSpread={0.6}
           rayLength={3.2}
           rayDensity={1.2}
           raySharpness={0.45}
-          glow={0.08}
-          haze={0.16}
-          intensity={0.95}
-          saturation={1.2}
+          glow={0.06}
+          haze={0.14}
+          intensity={0.85}
+          saturation={0.9}
           followMouse={true}
           mouseInfluence={0.12}
           cursorShadow={true}
@@ -53,9 +54,9 @@ function SiteExperience() {
 
       {/* Subtle Ambient Background Gradients */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
-        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-white/5 blur-[120px]" />
-        <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#D4FF00]/8 blur-[140px]" />
-        <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#D4FF00]/5 blur-[130px]" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#F0FAF5]/5 blur-[120px]" />
+        <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[#009865]/8 blur-[140px]" />
+        <div className="absolute bottom-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[#009865]/5 blur-[130px]" />
       </div>
 
       {/* 2. Interactive Overhead Hanging Lamp with Draggable Pull String */}
@@ -66,11 +67,10 @@ function SiteExperience() {
       {/* 3. Clean Web UI Content Layer (Revealed when lamp is illuminated!) */}
       <div
         id="main-site"
-        className={`relative z-10 w-full transition-all duration-1000 ease-out ${
-          isLampOn
-            ? 'opacity-100 pointer-events-auto translate-y-0 scale-100'
-            : 'opacity-0 pointer-events-none translate-y-12 scale-[0.98]'
-        }`}
+        className={`relative z-10 w-full transition-all duration-1000 ease-out ${isLampOn
+          ? 'opacity-100 pointer-events-auto translate-y-0 scale-100'
+          : 'opacity-0 pointer-events-none translate-y-12 scale-[0.98]'
+          }`}
       >
         <ErrorBoundary>
           <Navbar />
@@ -78,15 +78,44 @@ function SiteExperience() {
         <ErrorBoundary>
           <HeroOverlay />
         </ErrorBoundary>
-        <ErrorBoundary>
-          <MonopolySection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <FinalWordSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <SimCrashSection />
-        </ErrorBoundary>
+        <div id="events">
+          <ErrorBoundary>
+            <FinalWordSection />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <MonopolySection />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <SimCrashSection />
+          </ErrorBoundary>
+        </div>
+
+        {/* Single Unified Register CTA directly following Overview of All Events */}
+        <section id="register" className="py-16 px-4 sm:px-8 md:px-16 max-w-5xl mx-auto">
+          <div className="clay-card !p-8 sm:!p-10 border border-[#009865]/40 text-center space-y-5 shadow-[6px_6px_0px_#0A130E]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clay-pill text-[#009865] font-mono text-xs uppercase tracking-widest border border-[#009865]/30">
+              <Ticket className="w-3.5 h-3.5" />
+              <span>Unified Registration</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#F0FAF5]">
+              Ready to Join <span className="text-[#009865]">INNOFIESTA 2026?</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#9EB3A8] max-w-xl mx-auto font-sans leading-relaxed">
+              Enter your basic details, choose your event (The Final Word, Rolex, or SIM-CRASH), indicate accommodation, complete UPI payment, and get your QR ticket mailed straight to your inbox.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/register"
+                data-cursor-label="Register"
+                className="craft-button !py-4 !px-10 text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2.5"
+              >
+                <span>Register Now</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <ErrorBoundary>
           <MasterSchedule />
         </ErrorBoundary>
@@ -101,13 +130,23 @@ function SiteExperience() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Crosshair
-        color="#D4FF00"
-        targetEffect="lock"
-        thickness={1}
-        opacity={0.85}
-        smoothing={0.35}
-        showCoordinates
+      <TargetCursor
+        targetSelector=".cursor-target, button, a, [role='button'], input, select, textarea, .craft-button, .clay-card"
+        cursorColor="#22B380"
+        cursorColorOnTarget="#009865"
+        spinDuration={2}
+        hoverDuration={0.2}
+        parallaxOn
+        hideDefaultCursor
+        size={36}
+        cornerSize={12}
+        thickness={2.5}
+        padding={6}
+        matchRadius
+        dotSize={4}
+        blendMode="normal"
+        showLabel
+        clickEffect
       />
       <StageProvider>
         <Routes>
