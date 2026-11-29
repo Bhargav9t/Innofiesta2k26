@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { ArrowRight, Ticket } from 'lucide-react';
+import { ArrowRight, Ticket, FileText, Download, ExternalLink } from 'lucide-react';
 import { StageProvider, useStage } from './context/StageContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import LightRays from './components/ui/LightRays';
@@ -120,6 +120,69 @@ function SiteExperience() {
         <ErrorBoundary>
           <MasterSchedule />
         </ErrorBoundary>
+
+        {/* Official Participant Brochure Viewer & Download */}
+        <section id="brochure" className="py-16 px-4 sm:px-8 md:px-16 max-w-5xl mx-auto">
+          <div className="clay-card !p-6 sm:!p-10 border border-[#009865]/40 space-y-6 shadow-[6px_6px_0px_#0A130E]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clay-pill text-[#009865] font-mono text-xs uppercase tracking-widest border border-[#009865]/30">
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Official Event Dossier // PDF</span>
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-serif font-black text-[#F0FAF5]">
+                  Official Participant <span className="text-[#009865]">Brochure</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-[#9EB3A8] max-w-xl font-sans leading-relaxed">
+                  Preview the complete INNOFIESTA 2026 event guide, rules, schedule, and venue details below or download a copy.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
+                  download="INNOFIESTA-2026-Official-Brochure.pdf"
+                  data-cursor-label="Download"
+                  className="craft-button !py-3 !px-6 text-xs uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-label="Open"
+                  className="clay-button-secondary !py-3 !px-5 text-xs font-mono uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open Fullscreen</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-xl overflow-hidden border border-[#009865]/30 bg-[#0A130E]">
+              <iframe
+                src="/brochure/INNOFIESTA-2026-Official-Brochure.pdf#view=FitH"
+                title="INNOFIESTA 2026 Official Participant Brochure"
+                className="w-full h-[460px] sm:h-[640px]"
+              />
+            </div>
+
+            <p className="text-[11px] font-mono text-[#9EB3A8] text-center">
+              On mobile or if the preview doesn&apos;t load inline, use{' '}
+              <a
+                href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
+                download="INNOFIESTA-2026-Official-Brochure.pdf"
+                className="text-[#22B380] underline underline-offset-4"
+              >
+                Download PDF
+              </a>{' '}
+              to view the brochure directly on your device.
+            </p>
+          </div>
+        </section>
+
         <ErrorBoundary>
           <AnimatedFooter />
         </ErrorBoundary>
