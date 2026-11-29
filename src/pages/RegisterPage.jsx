@@ -20,6 +20,7 @@ import {
   Printer,
   Download,
   ExternalLink,
+  Utensils,
 } from 'lucide-react';
 import CollegeUpiQr from '../components/ui/CollegeUpiQr';
 import {
@@ -28,6 +29,7 @@ import {
 } from '../data/innofiestaData';
 import {
   getRegistrationFee,
+  isHitamEmail,
   submitRegistration,
   warmUpBackend,
 } from '../services/registrationService';
@@ -76,6 +78,7 @@ export default function RegisterPage() {
   const [eventId, setEventId] = useState('FINAL_WORD');
   const [teamName, setTeamName] = useState('');
   const [needsAccommodation, setNeedsAccommodation] = useState(false);
+  const [needsLunch, setNeedsLunch] = useState(false);
 
   // Step 3: Payment & Upload (PDF or Screenshot)
   const [transactionId, setTransactionId] = useState('');
@@ -88,7 +91,8 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState(null);
 
-  const feeAmount = getRegistrationFee(email);
+  const isHitam = isHitamEmail(email);
+  const feeAmount = getRegistrationFee(email, needsLunch);
   const selectedEvent = REGISTRATION_EVENTS.find((ev) => ev.id === eventId) || REGISTRATION_EVENTS[0];
 
   useEffect(() => {
@@ -193,6 +197,7 @@ export default function RegisterPage() {
         eventId,
         teamName: eventId === 'FINAL_WORD' ? '' : teamName,
         needsAccommodation,
+        needsLunch: isHitam ? needsLunch : false,
         transactionId: cleanUtr,
         paymentProofFile: proofFile,
       });
@@ -216,6 +221,7 @@ export default function RegisterPage() {
     setEventId('FINAL_WORD');
     setTeamName('');
     setNeedsAccommodation(false);
+    setNeedsLunch(false);
     setTransactionId('');
     setProofFile(null);
     setProofPreview(null);
@@ -599,6 +605,7 @@ export default function RegisterPage() {
                   </h2>
                   <p className="text-xs text-[#9EB3A8] font-mono mt-1">
                     {college} • {email} • Accommodation: {needsAccommodation ? 'Yes' : 'No'}
+                    {isHitam ? ` • Lunch: ${needsLunch ? 'With Lunch' : 'Without Lunch'}` : ''}
                   </p>
                 </div>
                 <div className="text-left sm:text-right font-mono shrink-0">
@@ -609,6 +616,53 @@ export default function RegisterPage() {
                 </div>
               </div>
             </div>
+
+            {isHitam && (
+              <div className="clay-card !p-5 sm:!p-6 !rounded-2xl border border-[#009865]/40 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Utensils className="w-5 h-5 text-[#009865]" />
+                  <div>
+                    <h3 className="font-serif font-black text-base text-[#F0FAF5]">
+                      HITAM Student Lunch Option (@hitam.org)
+                    </h3>
+                    <p className="text-xs text-[#9EB3A8]">
+                      Choose whether you want lunch included with your registration.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setNeedsLunch(false)}
+                    className={`p-3.5 rounded-xl text-left font-mono text-xs border-2 transition-all cursor-pointer ${
+                      !needsLunch
+                        ? 'bg-[#12231A] border-[#009865] text-[#F0FAF5] shadow-[3px_3px_0px_#009865]'
+                        : 'clay-inset border-[#9EB3A8]/20 text-[#9EB3A8] hover:text-[#F0FAF5]'
+                    }`}
+                  >
+                    <strong className="block text-sm font-serif text-[#F0FAF5]">
+                      Without Lunch — ₹300
+                    </strong>
+                    <span>Standard HITAM participant pass.</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNeedsLunch(true)}
+                    className={`p-3.5 rounded-xl text-left font-mono text-xs border-2 transition-all cursor-pointer ${
+                      needsLunch
+                        ? 'bg-[#009865]/20 border-[#009865] text-[#F0FAF5] shadow-[3px_3px_0px_#009865]'
+                        : 'clay-inset border-[#9EB3A8]/20 text-[#9EB3A8] hover:text-[#F0FAF5]'
+                    }`}
+                  >
+                    <strong className="block text-sm font-serif text-[#F0FAF5]">
+                      With Lunch — ₹400
+                    </strong>
+                    <span>Includes event lunch along with your pass.</span>
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left: Official South Indian Bank UPI QR Code */}

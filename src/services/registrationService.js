@@ -41,11 +41,12 @@ export function isHitamEmail(email = '') {
 
 /**
  * Registration fee rule:
- * - @hitam.org -> ₹300
+ * - @hitam.org -> ₹300 (without lunch) or ₹400 (with lunch)
  * - All others -> ₹800
  */
-export function getRegistrationFee(email = '') {
-  return isHitamEmail(email) ? 300 : 800;
+export function getRegistrationFee(email = '', needsLunch = false) {
+  if (!isHitamEmail(email)) return 800;
+  return needsLunch ? 400 : 300;
 }
 
 /**
@@ -75,6 +76,7 @@ export async function submitRegistration({
   eventId,
   teamName = '',
   needsAccommodation = false,
+  needsLunch = false,
   transactionId,
   paymentProofFile,
 }) {
@@ -95,6 +97,7 @@ export async function submitRegistration({
     formData.append('team_name', teamName.trim());
   }
   formData.append('needs_accommodation', needsAccommodation ? 'true' : 'false');
+  formData.append('needs_lunch', needsLunch ? 'true' : 'false');
   formData.append('transaction_id', transactionId.trim().toUpperCase());
   formData.append('payment_proof', paymentProofFile);
 

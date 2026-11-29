@@ -144,6 +144,7 @@ async def register_participant(
     phone: str = Form(...),
     event_id: str = Form(...),
     needs_accommodation: bool = Form(False),
+    needs_lunch: bool = Form(False),
     transaction_id: str = Form(...),
     team_name: Optional[str] = Form(None),
     payment_proof: UploadFile = File(...),
@@ -168,9 +169,9 @@ async def register_participant(
     if len(clean_utr) < 6:
         raise HTTPException(status_code=400, detail="Please provide a valid UPI Transaction ID / UTR reference.")
 
-    # Authoritative email-based fee rule (@hitam.org -> 300, else -> 800)
+    # Authoritative email-based fee rule (@hitam.org -> 300 without lunch / 400 with lunch, else -> 800)
     hitam_member = is_hitam_email(clean_email)
-    fee_amount = 300 if hitam_member else 800
+    fee_amount = (400 if needs_lunch else 300) if hitam_member else 800
 
     # Validate & read uploaded PDF / Screenshot
     orig_filename = Path(payment_proof.filename or "proof.pdf").name
