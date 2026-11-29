@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     resend_api_key: str = ""
     admin_key: str = "innofiesta2026_admin_secret"
     frontend_url: str = "http://localhost:5173,http://127.0.0.1:5173,*"
+    public_app_url: str = ""
+    render_external_url: str = ""
 
     # Group invite links (kept empty until organizer adds them)
     group_link: str = ""
@@ -82,6 +84,19 @@ class Settings(BaseSettings):
     @property
     def allowed_origins(self) -> List[str]:
         return [o.strip().rstrip("/") for o in self.frontend_url.split(",") if o.strip()]
+
+    @computed_field
+    @property
+    def qr_verify_base_url(self) -> str:
+        """Public HTTPS URL encoded into ticket QR codes for instant gate scanning."""
+        if self.public_app_url.strip():
+            return self.public_app_url.strip().rstrip("/")
+        for origin in self.allowed_origins:
+            if origin.startswith("https://"):
+                return origin
+        if self.render_external_url.strip():
+            return self.render_external_url.strip().rstrip("/")
+        return ""
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),

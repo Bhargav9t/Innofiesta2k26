@@ -1,5 +1,6 @@
 import csv
 import hmac
+import html as html_lib
 import io
 import secrets
 import time
@@ -9,7 +10,7 @@ from typing import Optional
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response, StreamingResponse
 from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 
@@ -17,7 +18,7 @@ from app.config import settings
 from app.database import Base, engine, get_db
 from app.models import Registration
 from app.services.email_service import _connect_smtp, send_ticket_email
-from app.services.qr_service import generate_ticket_qr
+from app.services.qr_service import compute_ticket_signature, generate_ticket_qr
 from app.services.storage_service import optimize_proof_bytes, store_payment_proof
 
 Base.metadata.create_all(bind=engine)
@@ -130,6 +131,7 @@ def health(db: Session = Depends(get_db)):
         "storage_mode": active_storage_mode(),
         "smtp_configured": bool(settings.smtp_username and settings.smtp_password),
         "smtp_host": settings.smtp_host,
+        "qr_verify_base_url": settings.qr_verify_base_url or "signed-token-fallback",
         "storage": stats,
     }
 
@@ -292,7 +294,11 @@ async def register_participant(
 
 
 @app.get("/api/verify/{credential_id}")
-def verify_ticket(credential_id: str, db: Session = Depends(get_db)):
+def verify_ticket(
+    credential_id: str,
+    sig: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
     reg = (
         db.query(Registration)
         .filter(Registration.credential_id == credential_id.strip().upper())
@@ -300,8 +306,17 @@ def verify_ticket(credential_id: str, db: Session = Depends(get_db)):
     )
     if not reg:
         raise HTTPException(status_code=404, detail="Ticket ID not found")
+
+    signature_valid = None
+    if sig is not None and sig.strip():
+        expected = compute_ticket_signature(reg.credential_id, reg.transaction_id)
+        if not hmac.compare_digest(expected, sig.strip()):
+            raise HTTPException(status_code=403, detail="Invalid ticket QR signature")
+        signature_valid = True
+
     return {
         "valid": True,
+        "signature_valid": signature_valid,
         "credential_id": reg.credential_id,
         "full_name": reg.full_name,
         "college": reg.college,
@@ -312,6 +327,54 @@ def verify_ticket(credential_id: str, db: Session = Depends(get_db)):
         "payment_status": reg.payment_status,
         "checked_in": reg.checked_in,
     }
+
+
+@app.get("/verify/{credential_id}", response_class=HTMLResponse)
+def verify_ticket_html(
+    credential_id: str,
+    sig: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    """Fallback browser verification card if scanned QR uses backend URL directly."""
+    reg = (
+        db.query(Registration)
+        .filter(Registration.credential_id == credential_id.strip().upper())
+        .first()
+    )
+    if not reg:
+        return HTMLResponse(
+            content="<body style='background:#0A130E;color:#F0FAF5;font-family:sans-serif;text-align:center;padding:60px'><h1>Invalid Ticket</h1><p>Ticket ID not found in INNOFIESTA 2026 database.</p></body>",
+            status_code=404,
+        )
+
+    if sig is not None and sig.strip():
+        expected = compute_ticket_signature(reg.credential_id, reg.transaction_id)
+        if not hmac.compare_digest(expected, sig.strip()):
+            return HTMLResponse(
+                content="<body style='background:#0A130E;color:#F0FAF5;font-family:sans-serif;text-align:center;padding:60px'><h1>Invalid QR Signature</h1><p>This ticket QR signature does not match our records.</p></body>",
+                status_code=403,
+            )
+
+    safe_name = html_lib.escape(reg.full_name)
+    safe_college = html_lib.escape(reg.college)
+    safe_event = html_lib.escape(reg.event_name)
+    safe_venue = html_lib.escape(reg.venue)
+    safe_cred = html_lib.escape(reg.credential_id)
+    entry_badge = "ALREADY CHECKED IN" if reg.checked_in else "VALID REGISTERED TICKET"
+    return HTMLResponse(
+        content=f"""<!doctype html><html><body style="margin:0;background:#0A130E;color:#F0FAF5;font-family:sans-serif;display:flex;justify-content:center;padding:32px 16px;">
+        <div style="max-width:460px;width:100%;background:#12231A;border:2px solid #009865;border-radius:18px;padding:28px;text-align:center;">
+          <p style="color:#4CAF3B;font-family:monospace;font-weight:700;letter-spacing:1.5px;margin:0 0 8px;">{entry_badge}</p>
+          <h1 style="margin:0 0 6px;">{safe_name}</h1>
+          <p style="font-family:monospace;color:#22B380;font-weight:700;margin:0 0 18px;">{safe_cred}</p>
+          <div style="text-align:left;background:#0A130E;border-radius:12px;padding:16px;font-size:14px;line-height:1.8;">
+            <div><strong>Event:</strong> {safe_event} ({safe_venue})</div>
+            <div><strong>College:</strong> {safe_college}</div>
+            <div><strong>Fee:</strong> ₹{reg.fee_amount} ({reg.payment_status})</div>
+            <div><strong>Accommodation:</strong> {'Yes' if reg.needs_accommodation else 'No'}</div>
+          </div>
+        </div></body></html>"""
+    )
 
 
 @app.get("/api/admin/registrations")

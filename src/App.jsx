@@ -14,6 +14,7 @@ import SimCrashSection from './components/ui/SimCrashSection';
 import MasterSchedule from './components/ui/MasterSchedule';
 import AnimatedFooter from './components/ui/AnimatedFooter';
 import RegisterPage from './pages/RegisterPage';
+import VerifyPage from './pages/VerifyPage';
 
 function SiteExperience() {
   const { isLampOn } = useStage();
@@ -152,6 +153,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<SiteExperience />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/verify" element={<VerifyPage />} />
+          <Route path="/verify/:credentialId" element={<VerifyPage />} />
           <Route path="*" element={<SiteExperience />} />
         </Routes>
       </StageProvider>

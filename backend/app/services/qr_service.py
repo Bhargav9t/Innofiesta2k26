@@ -1,24 +1,30 @@
 import base64
+import hashlib
+import hmac
 import io
 import qrcode
+from app.config import settings
+
+
+def compute_ticket_signature(credential_id: str, transaction_id: str) -> str:
+    """Compute a tamper-resistant HMAC signature for the ticket QR verification link."""
+    message = f"{credential_id.strip().upper()}|{transaction_id.strip().upper()}".encode("utf-8")
+    digest = hmac.new(settings.admin_key.encode("utf-8"), message, hashlib.sha256).hexdigest()
+    return digest[:12]
 
 
 def build_ticket_qr_payload(registration_dict: dict) -> str:
-    """Human- and scanner-readable ticket string encoded inside the QR."""
-    accomm_text = "Yes" if registration_dict.get("needs_accommodation") else "No"
-    lines = [
-        "INNOFIESTA 2026 | HITAM",
-        f"Ticket ID: {registration_dict['credential_id']}",
-        f"Name: {registration_dict['full_name']}",
-        f"College: {registration_dict['college']}",
-        f"Event: {registration_dict['event_name']} ({registration_dict['venue']})",
-        f"Fee: INR {registration_dict['fee_amount']}",
-        f"UTR: {registration_dict['transaction_id']}",
-        f"Accommodation: {accomm_text}",
-    ]
-    if registration_dict.get("team_name"):
-        lines.append(f"Team: {registration_dict['team_name']}")
-    return "\n".join(lines)
+    """Encode a signed verification URL when a public HTTPS URL is configured,
+    or a signed verification string locally so scanning always proves authenticity.
+    """
+    cred_id = registration_dict["credential_id"]
+    sig = compute_ticket_signature(cred_id, registration_dict["transaction_id"])
+    base_url = settings.qr_verify_base_url
+
+    if base_url:
+        return f"{base_url}/verify/{cred_id}?sig={sig}"
+
+    return f"INNOFIESTA2026|{cred_id}|SIG:{sig}|{registration_dict['full_name']}|{registration_dict['event_name']}"
 
 
 def generate_ticket_qr(registration_dict: dict) -> tuple[bytes, str]:

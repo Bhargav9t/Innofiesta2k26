@@ -31,6 +31,8 @@ services:
         generateValue: true
       - key: FRONTEND_URL
         sync: false
+      - key: PUBLIC_APP_URL
+        sync: false
       - key: GROUP_LINK
         value: ""
       - key: ACCOMMODATION_GROUP_LINK
