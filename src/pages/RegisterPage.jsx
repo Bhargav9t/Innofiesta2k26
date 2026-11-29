@@ -229,7 +229,12 @@ export default function RegisterPage() {
     setResult(null);
   };
 
-  const activeGroupLink = result?.group_link || import.meta.env.VITE_GROUP_LINK || '';
+  const ACCOMMODATION_WHATSAPP_LINK = 'https://chat.whatsapp.com/Fpwh4eKjxB7AojO8I2sqvy';
+  const activeGroupLink =
+    result?.group_link ||
+    (result?.registration?.needs_accommodation ? ACCOMMODATION_WHATSAPP_LINK : '') ||
+    import.meta.env.VITE_GROUP_LINK ||
+    '';
 
   return (
     <div className="min-h-screen bg-[#0A130E] text-[#9EB3A8] font-sans selection:bg-[#009865] selection:text-[#F0FAF5]">
@@ -887,14 +892,18 @@ export default function RegisterPage() {
             <div className="p-4 rounded-xl bg-[#12231A] border border-[#9EB3A8]/20 max-w-xl mx-auto text-xs font-mono">
               {activeGroupLink ? (
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <span className="text-[#F0FAF5]">Official Participant / Accommodation Group Link:</span>
+                  <span className="text-[#F0FAF5]">
+                    {result?.registration?.needs_accommodation
+                      ? 'Accommodation WhatsApp Group:'
+                      : 'Official Participant Group Link:'}
+                  </span>
                   <a
                     href={activeGroupLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#009865] text-[#F0FAF5] font-bold hover:bg-[#22B380] transition-colors"
                   >
-                    <span>Join Group</span>
+                    <span>Join WhatsApp Group</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>

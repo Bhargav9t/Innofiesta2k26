@@ -37,7 +37,7 @@ class Settings(BaseSettings):
 
     # Group invite links (kept empty until organizer adds them)
     group_link: str = ""
-    accommodation_group_link: str = ""
+    accommodation_group_link: str = "https://chat.whatsapp.com/Fpwh4eKjxB7AojO8I2sqvy"
 
     @computed_field
     @property
