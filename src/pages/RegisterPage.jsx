@@ -110,7 +110,7 @@ export default function RegisterPage() {
     }
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setFormError('Please enter a valid Mail ID.');
+      setFormError('Please enter a valid College Mail ID.');
       return;
     }
     const digitsOnly = phone.replace(/\D/g, '');
@@ -385,10 +385,10 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* Mail ID */}
+              {/* College Mail ID */}
               <div>
                 <label className="block text-xs font-mono text-[#F0FAF5] mb-1.5 font-semibold">
-                  Mail ID *
+                  College Mail ID *
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#9EB3A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
