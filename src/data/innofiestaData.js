@@ -77,6 +77,13 @@ export const festMeta = {
         phone: "+91 86399 53462",
         tel: "+918639953462",
       },
+      {
+        role: "HOSPITALITY & EVENT LEAD",
+        name: "Kristhapathi Kranthi Reddy",
+        designation: "Hospitality Lead & Lead Event Coordinator (IUCEE)",
+        phone: "+91 95025 54999",
+        tel: "+919502554999",
+      },
     ],
   },
   registrationFeesNote:
