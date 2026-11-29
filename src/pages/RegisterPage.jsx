@@ -768,7 +768,10 @@ export default function RegisterPage() {
             </div>
 
             {/* Ticket + Scannable QR Code Plaque */}
-            <div className="max-w-md mx-auto bg-[#F0FAF5] text-[#0A130E] rounded-2xl p-6 border-2 border-[#0A130E] shadow-[6px_6px_0px_#009865] space-y-4">
+            <div
+              id="printable-ticket-pass"
+              className="max-w-md mx-auto bg-[#F0FAF5] text-[#0A130E] rounded-2xl p-6 border-2 border-[#0A130E] shadow-[6px_6px_0px_#009865] space-y-4"
+            >
               <div className="border-b border-[#0A130E]/15 pb-3">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[#009865] font-bold">
                   INNOFIESTA 2026 ENTRY PASS
