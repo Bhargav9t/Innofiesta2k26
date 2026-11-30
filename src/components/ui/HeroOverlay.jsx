@@ -91,8 +91,8 @@ export default function HeroOverlay() {
               introDuration={2}
               clickKick
               draggable
-              selection
-              labels
+              selection={false}
+              labels={false}
               guides={false}
             />
           </div>

@@ -169,16 +169,16 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
       if (!isLampOn) {
         setIsLampOn(true);
         playSwitchSound(true);
-        setTimeout(() => {
-          const target = document.getElementById('main-site');
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 280);
-      } else {
-        setIsLampOn(false);
-        playSwitchSound(false);
       }
+      // A pull always scrolls to the main site. The site is already
+      // revealed, so pulling the lamp again just navigates — it must
+      // never hide the site again.
+      setTimeout(() => {
+        const target = document.getElementById('main-site');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 280);
       return;
     }
 
@@ -240,6 +240,17 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
   }, [isLampOn, setIsLampOn]);
 
   const isLit = isLampOn || dragProgress > 0.08;
+
+  // Keyboard access: the pull handle is focusable (role="button",
+  // tabIndex={0}) but had no key handler, so keyboard users could not
+  // operate it. Enter/Space now do the same as a click: reveal (if
+  // needed) and scroll to the main site.
+  const handleKeyDown = useCallback((e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleDirectClick(e);
+    }
+  }, [handleDirectClick]);
 
   return (
     <section
@@ -458,13 +469,14 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onClick={handleDirectClick}
+              onKeyDown={handleKeyDown}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               className="relative -mt-1 flex flex-col items-center cursor-grab active:cursor-grabbing group p-4 -m-4 touch-none"
-              title="Drag down or click to illuminate"
+              title="Drag down, click, or press Enter to enter the site"
               role="button"
               tabIndex={0}
-              aria-label="Drag down to illuminate the website"
+              aria-label="Drag down or press Enter to enter the site"
               data-cursor-label="Pull"
             >
               {/* Eyelet Connector Ring */}
