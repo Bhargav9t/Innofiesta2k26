@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Menu, X, Sparkles } from 'lucide-react';
+import { ExternalLink, Menu, X, Sparkles, AlertTriangle } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -20,8 +20,16 @@ export default function Navbar() {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none"
+      className="fixed top-2 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none space-y-2"
     >
+      {/* Global Postponement Announcement Strip */}
+      <div className="max-w-6xl mx-auto px-3.5 py-1.5 rounded-lg bg-amber-500/95 text-[#0A130E] border border-amber-300 shadow-[3px_3px_0px_#0A130E] pointer-events-auto flex items-center justify-center gap-2 text-center font-mono text-[11px] sm:text-xs font-bold">
+        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+        <span>
+          EVENT POSTPONED: INNOFIESTA 2026 (originally 18–19 Dec 2026) has been postponed. New dates will be announced soon.
+        </span>
+      </div>
+
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 p-2 md:p-2.5 rounded-lg bg-[#12231A] border border-[#9EB3A8]/20 border-b border-b-[#9EB3A8]/30 shadow-[4px_4px_0px_#0A130E] pointer-events-auto">
         {/* Left: Branding Emblem with Official Bulb Icon */}
         <motion.div

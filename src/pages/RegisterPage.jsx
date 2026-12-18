@@ -260,14 +260,24 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <div className="font-mono text-[11px] text-[#9EB3A8] flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#009865]" />
+          <div className="font-mono text-[11px] text-amber-300 flex items-center gap-2 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
             <span>{festMeta.dates} • HITAM, Hyderabad</span>
           </div>
         </div>
       </header>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
+        {/* Event Postponed Notice Banner */}
+        <div className="mb-6 p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-400/50 text-amber-100 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="text-xs sm:text-sm font-sans leading-relaxed">
+            <strong className="font-mono uppercase tracking-wider text-amber-300 block mb-0.5">
+              Event Postponed — New Dates To Be Announced Soon
+            </strong>
+            INNOFIESTA 2026 (originally scheduled for 18–19 December 2026) has been postponed. Revised dates will be announced shortly; existing registrations remain valid.
+          </div>
+        </div>
         {/* Title & Progress Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

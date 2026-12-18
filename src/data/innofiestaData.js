@@ -21,8 +21,8 @@ export const festMeta = {
   tagline: "Where Ideas Get Real.",
   mantra: "CONVERSE. CONCEPTUALISE. CREATE.",
   subTagline: "National-level student innovation event by IUCEE-EWB HITAM Student Chapter",
-  dates: "18–19 December 2026",
-  lastDateToRegister: "15th December 2026",
+  dates: "POSTPONED • New Dates TBA",
+  lastDateToRegister: "Extended — New Dates TBA",
   startDate: "2026-12-18T09:00:00+05:30",
   endDate: "2026-12-19T18:30:00+05:30",
   venue: {
@@ -298,7 +298,7 @@ export const simCrashData = {
 // -----------------------------------------------------------------------------
 export const masterSchedule = {
   day1: {
-    date: "18 December 2026",
+    date: "Day 01 (Date TBA — Postponed)",
     dayLabel: "Day 1",
     theme: "Inauguration, Track Briefings & Commencements",
     events: [
@@ -356,7 +356,7 @@ export const masterSchedule = {
     ],
   },
   day2: {
-    date: "19 December 2026",
+    date: "Day 02 (Date TBA — Postponed)",
     dayLabel: "Day 2",
     theme: "Final Rounds, Showcase, Awards & Culturals",
     events: [

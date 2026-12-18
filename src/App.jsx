@@ -94,15 +94,15 @@ function SiteExperience() {
         {/* Single Unified Register CTA directly following Overview of All Events */}
         <section id="register" className="py-16 px-4 sm:px-8 md:px-16 max-w-5xl mx-auto">
           <div className="clay-card !p-8 sm:!p-10 border border-[#009865]/40 text-center space-y-5 shadow-[6px_6px_0px_#0A130E]">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clay-pill text-[#009865] font-mono text-xs uppercase tracking-widest border border-[#009865]/30">
-              <Ticket className="w-3.5 h-3.5" />
-              <span>Unified Registration</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 font-mono text-xs uppercase tracking-widest">
+              <Ticket className="w-3.5 h-3.5 text-amber-400" />
+              <span>Event Postponed • New Dates TBA</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#F0FAF5]">
               Ready to Join <span className="text-[#009865]">INNOFIESTA 2026?</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#9EB3A8] max-w-xl mx-auto font-sans leading-relaxed">
-              Enter your basic details, choose your event (The Final Word, Rolex, or SIM-CRASH), indicate accommodation, complete UPI payment, and get your QR ticket mailed straight to your inbox.
+              <strong className="text-amber-300">Note: INNOFIESTA 2026 has been postponed and revised dates will be announced soon.</strong> Existing registrations remain valid — you can still register below for your event (The Final Word, Rolex, or SIM-CRASH).
             </p>
             <div className="pt-2">
               <Link

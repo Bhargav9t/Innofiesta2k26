@@ -1,39 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, Calendar } from 'lucide-react';
+import { ArrowRight, Sparkles, ChevronDown, Award, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { festMeta } from '../../data/innofiestaData';
 import TechText from './TechText';
 
-// Target Fest Date: 18 December 2026
-const TARGET_DATE = new Date(festMeta.startDate).getTime();
-
 export default function HeroOverlay() {
-  // Mechanical Flip Countdown Timer State
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    const calculateTime = () => {
-      const now = new Date().getTime();
-      const diff = Math.max(TARGET_DATE - now, 0);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds });
-    };
-
-    calculateTime();
-    const interval = setInterval(calculateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section id="hero" className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 pt-36 sm:pt-40 md:pt-44 lg:pt-48 pb-20 max-w-7xl mx-auto">
@@ -48,9 +20,9 @@ export default function HeroOverlay() {
           className="lg:col-span-7 flex flex-col items-start w-full"
         >
           {/* Header Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full clay-pill text-[#9EB3A8] font-mono text-xs uppercase tracking-wider mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#009865] lamp-filament-flicker" />
-            <span>{festMeta.dates} • {festMeta.organizer.name}</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 font-mono text-xs uppercase tracking-wider mb-5">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>EVENT POSTPONED • New Dates TBA • {festMeta.organizer.name}</span>
           </div>
 
           {/* Accessible Semantic Heading for Screen Readers & SEO */}
@@ -161,19 +133,19 @@ export default function HeroOverlay() {
         transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pointer-events-auto"
       >
-        {/* Countdown Timer */}
+        {/* Countdown / Postponed Status */}
         <div className="flex flex-col gap-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#9EB3A8] flex items-center gap-2 font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-[#009865]" />
-            <span>Countdown to 18 December 2026</span>
+          <span className="font-mono text-xs uppercase tracking-widest text-amber-300 flex items-center gap-2 font-semibold">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+            <span>Event Postponed • Revised Dates TBA</span>
           </span>
 
           <div className="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-md">
             {[
-              { label: 'DAYS', val: String(timeLeft.days).padStart(2, '0') },
-              { label: 'HRS', val: String(timeLeft.hours).padStart(2, '0') },
-              { label: 'MINS', val: String(timeLeft.minutes).padStart(2, '0') },
-              { label: 'SECS', val: String(timeLeft.seconds).padStart(2, '0') },
+              { label: 'DAYS', val: '--' },
+              { label: 'HRS', val: '--' },
+              { label: 'MINS', val: '--' },
+              { label: 'SECS', val: '--' },
             ].map((unit, uIdx) => (
               <motion.div
                 key={unit.label}
