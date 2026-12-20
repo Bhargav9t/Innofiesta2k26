@@ -38,6 +38,8 @@ jobs:
           server: ${{ secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftp
+          timeout: 180000
           local-dir: ./dist/
           server-dir: ${{ vars.HOSTINGER_SERVER_DIR || './' }}
           dangerous-clean-slate: false
