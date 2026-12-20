@@ -57,8 +57,8 @@ export default function RegistrationCheckout() {
   // Accommodation State (External delegates only)
   const [needsAccommodation, setNeedsAccommodation] = useState(false);
   const [accommodationCategory, setAccommodationCategory] = useState('HOSTEL'); // 'HOSTEL' | 'HOTEL'
-  const [checkInDate, setCheckInDate] = useState('2026-12-18T09:00');
-  const [checkOutDate, setCheckOutDate] = useState('2026-12-20T18:00');
+  const [checkInDate, setCheckInDate] = useState('2027-02-26T09:00');
+  const [checkOutDate, setCheckOutDate] = useState('2027-02-28T18:00');
 
   // Payment Verification State
   const [transactionId, setTransactionId] = useState('');
@@ -705,7 +705,7 @@ export default function RegistrationCheckout() {
                   Do you require accommodation during the fest?
                 </h4>
                 <p className="text-xs text-[#9EB3A8]">
-                  Select 'Yes' to reserve rooms on or near campus for 18–20 December 2026.
+                  Select 'Yes' to reserve rooms on or near campus for 26–28 February 2027.
                 </p>
               </div>
 

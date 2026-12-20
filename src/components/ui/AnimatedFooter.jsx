@@ -686,9 +686,7 @@ export default function AnimatedFooter({
             © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-amber-300 font-semibold">EVENT POSTPONED • New Dates TBA</span>
-            <span>•</span>
-            <span className="text-[#009865]">IUCEE EWB HITAM</span>
+            <span className="text-[#009865]">26–27 Feb 2027 • IUCEE EWB HITAM</span>
             <span>•</span>
             <span className="text-[#F0FAF5]">Where Ideas Get Real</span>
           </div>

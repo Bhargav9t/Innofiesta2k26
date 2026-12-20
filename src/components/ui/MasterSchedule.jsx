@@ -19,7 +19,7 @@ const FAQS_DATA = [
   },
   {
     q: 'When and where is Innofiesta 2026 being held?',
-    a: 'INNOFIESTA 2026 (originally scheduled for 18–19 December 2026) has been POSTPONED. New dates will be announced soon. The venue remains the campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (G04 for The Final Word, AB Ground for Rolex, and F09 for SIM-CRASH).',
+    a: 'Innofiesta 2026 takes place on 26–27 February 2027 at the campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (UGC Autonomous College | A+ Rating by NAAC | NBA Accredited Programs | Affiliated to JNTUH). Competition arenas are assigned to G04 (The Final Word), AB Ground (Rolex), and F09 (SIM-CRASH).',
   },
   {
     q: 'What are the three official events?',
@@ -35,11 +35,11 @@ const FAQS_DATA = [
   },
   {
     q: 'What are the registration fees and deadline?',
-    a: 'Fee details are displayed automatically during checkout on the registration portal (subject to the organising committee). Due to the event postponement, the revised registration deadline will be announced along with the new dates.',
+    a: 'Fee details are displayed automatically during checkout on the registration portal (subject to the organising committee). The last date to register is 24th February 2027.',
   },
   {
     q: 'When and where are the Culturals held?',
-    a: 'The Flagship Culturals and Closing will be held at the end of Day 2 (revised date TBA) from 04:30 PM to 06:30 PM at the HITAM Open Air Theatre, right after the Grand Award Ceremony.',
+    a: 'The Flagship Culturals and Closing are held at the end of Day 2 (27 February 2027) from 04:30 PM to 06:30 PM at the HITAM Open Air Theatre, right after the Grand Award Ceremony.',
   },
 ];
 
@@ -69,7 +69,7 @@ export default function MasterSchedule() {
               Two-Day <span className="text-[#009865]">Master Schedule</span>
             </h2>
             <p className="mt-2 text-sm text-[#9EB3A8] max-w-md">
-              <strong className="text-amber-300">Event Postponed (New Dates TBA).</strong> Planned two-day parallel track flow — revised dates will be announced soon.
+              Synchronized parallel track execution across 26–27 February 2027. Every participant competes in all rounds.
             </p>
           </motion.div>
 
@@ -89,7 +89,7 @@ export default function MasterSchedule() {
                   : 'text-[#9EB3A8] hover:text-[#F0FAF5]'
                 }`}
             >
-              Day 01 (Date TBA)
+              Day 01 (26 Feb 2027)
             </button>
             <button
               onClick={() => setActiveDay(2)}
@@ -99,7 +99,7 @@ export default function MasterSchedule() {
                   : 'text-[#9EB3A8] hover:text-[#F0FAF5]'
                 }`}
             >
-              Day 02 (Date TBA)
+              Day 02 (27 Feb 2027)
             </button>
           </motion.div>
         </div>

@@ -21,10 +21,10 @@ export const festMeta = {
   tagline: "Where Ideas Get Real.",
   mantra: "CONVERSE. CONCEPTUALISE. CREATE.",
   subTagline: "National-level student innovation event by IUCEE-EWB HITAM Student Chapter",
-  dates: "POSTPONED • New Dates TBA",
-  lastDateToRegister: "Extended — New Dates TBA",
-  startDate: "2026-12-18T09:00:00+05:30",
-  endDate: "2026-12-19T18:30:00+05:30",
+  dates: "26–27 February 2027",
+  lastDateToRegister: "24th February 2027",
+  startDate: "2027-02-26T09:00:00+05:30",
+  endDate: "2027-02-27T18:30:00+05:30",
   venue: {
     college: "Hyderabad Institute of Technology & Management (HITAM)",
     accreditation: "UGC Autonomous College | A+ Rating by NAAC | NBA Accredited Programs | Affiliated to JNTUH",
@@ -298,7 +298,7 @@ export const simCrashData = {
 // -----------------------------------------------------------------------------
 export const masterSchedule = {
   day1: {
-    date: "Day 01 (Date TBA — Postponed)",
+    date: "26 February 2027",
     dayLabel: "Day 1",
     theme: "Inauguration, Track Briefings & Commencements",
     events: [
@@ -356,7 +356,7 @@ export const masterSchedule = {
     ],
   },
   day2: {
-    date: "Day 02 (Date TBA — Postponed)",
+    date: "27 February 2027",
     dayLabel: "Day 2",
     theme: "Final Rounds, Showcase, Awards & Culturals",
     events: [

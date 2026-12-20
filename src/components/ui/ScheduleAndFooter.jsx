@@ -28,7 +28,7 @@ const FAQS_DATA = [
   },
   {
     q: 'When and where is Innofiesta 2026 being held?',
-    a: 'Innofiesta 2026 takes place on 18–19 December 2026 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad. HITAM is recognized as India’s first green campus with LEED/IGBC Gold certification.',
+    a: 'Innofiesta 2026 takes place on 26–27 February 2027 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad. HITAM is recognized as India’s first green campus with LEED/IGBC Gold certification.',
   },
   {
     q: 'What are the three flagship competition tracks?',
@@ -101,7 +101,7 @@ export default function ScheduleAndFooter() {
                   : 'text-[#A1A1AA] hover:text-[#F0FAF5]'
               }`}
             >
-              Day 01 (18 Dec)
+              Day 01 (26 Feb)
             </button>
             <button
               onClick={() => setActiveDay(2)}
@@ -111,7 +111,7 @@ export default function ScheduleAndFooter() {
                   : 'text-[#A1A1AA] hover:text-[#F0FAF5]'
               }`}
             >
-              Day 02 (19 Dec)
+              Day 02 (27 Feb)
             </button>
           </div>
         </div>
@@ -303,7 +303,7 @@ export default function ScheduleAndFooter() {
             Claim Your Spot
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-[#A1A1AA]">
-            {festMeta.policy} Confirm your team table or speaker slot for 18–19 December 2026.
+            {festMeta.policy} Confirm your team table or speaker slot for 26–27 February 2027.
           </p>
 
           {!registered ? (
@@ -384,7 +384,7 @@ export default function ScheduleAndFooter() {
                 OFFICIAL CREDENTIAL: {credentialId}
               </div>
               <p className="text-xs text-[#A1A1AA] mt-3">
-                Confirmation packet sent to your inbox. Your place under the overhead filament is secured for 18–19 December 2026.
+                Confirmation packet sent to your inbox. Your place under the overhead filament is secured for 26–27 February 2027.
               </p>
             </motion.div>
           )}
