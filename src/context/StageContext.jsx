@@ -17,9 +17,9 @@ function persistRevealed() {
 }
 
 export function StageProvider({ children }) {
-  // Revealed by default: the lamp intro is decoration, not a gate.
-  // The main site must be reachable without pulling the lamp.
-  const [isLampOn, setIsLampOnState] = useState(true);
+  // Show the hanging lamp intro on fresh page load / refresh.
+  // Once revealed, it stays revealed across navigation until the page is refreshed.
+  const [isLampOn, setIsLampOnState] = useState(false);
   const [isCameraSettled, setIsCameraSettled] = useState(true);
   const [activeSection, setActiveSection] = useState(0);
 
@@ -55,16 +55,10 @@ export function StageProvider({ children }) {
     document.documentElement.style.scrollBehavior = 'smooth';
   }, []);
 
-  // Auto-reveal safety net: if the lamp is ever off on mount (e.g. a
-  // future change re-introduces the gated intro), reveal the site after
-  // 4 seconds so no visitor is ever stuck behind the lamp.
   useEffect(() => {
     if (isLampOn) {
       persistRevealed();
-      return undefined;
     }
-    const timer = setTimeout(() => setIsLampOnState(true), 4000);
-    return () => clearTimeout(timer);
   }, [isLampOn]);
 
   const value = {

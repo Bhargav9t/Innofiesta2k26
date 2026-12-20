@@ -225,17 +225,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
     if (!isLampOn) {
       setIsLampOn(true);
       playSwitchSound(true);
-      setTimeout(() => {
-        const target = document.getElementById('main-site');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 280);
-    } else {
-      const target = document.getElementById('main-site');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [isLampOn, setIsLampOn]);
 
@@ -252,13 +242,15 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
     }
   }, [handleDirectClick]);
 
+  if (isLampOn) {
+    return null;
+  }
+
   return (
     <section
       id="lamp-stage"
       ref={containerRef}
-      className={`relative w-full flex flex-col items-center justify-start pointer-events-none select-none overflow-x-hidden z-20 transition-all duration-700 ${
-        isLampOn ? 'pt-2 pb-2' : 'min-h-[85vh] sm:min-h-screen pt-2 sm:pt-4 pb-12'
-      }`}
+      className="relative w-full flex flex-col items-center justify-start pointer-events-none select-none overflow-x-hidden z-20 transition-all duration-700 min-h-[85vh] sm:min-h-screen pt-2 sm:pt-4 pb-12"
       aria-label="Overhead Lamp Intro with Draggable String"
     >
       {/* Ceiling canopy mount */}
