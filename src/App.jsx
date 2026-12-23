@@ -138,8 +138,8 @@ function SiteExperience() {
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
-                  href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
-                  download="INNOFIESTA-2026-Official-Brochure.pdf"
+                  href="/brochure/INNOFIESTA-2027-Official-Brochure.pdf"
+                  download="INNOFIESTA-2027-Official-Brochure.pdf"
                   data-cursor-label="Download"
                   className="craft-button !py-3 !px-6 text-xs uppercase tracking-wider inline-flex items-center gap-2"
                 >
@@ -147,7 +147,7 @@ function SiteExperience() {
                   <span>Download PDF</span>
                 </a>
                 <a
-                  href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
+                  href="/brochure/INNOFIESTA-2027-Official-Brochure.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor-label="Open"
@@ -161,7 +161,7 @@ function SiteExperience() {
 
             <div className="rounded-xl overflow-hidden border border-[#009865]/30 bg-[#0A130E]">
               <iframe
-                src="/brochure/INNOFIESTA-2026-Official-Brochure.pdf#view=FitH"
+                src="/brochure/INNOFIESTA-2027-Official-Brochure.pdf#view=FitH"
                 title="INNOFIESTA 2027 Official Participant Brochure"
                 className="w-full h-[460px] sm:h-[640px]"
               />
@@ -170,8 +170,8 @@ function SiteExperience() {
             <p className="text-[11px] font-mono text-[#9EB3A8] text-center">
               On mobile or if the preview doesn&apos;t load inline, use{' '}
               <a
-                href="/brochure/INNOFIESTA-2026-Official-Brochure.pdf"
-                download="INNOFIESTA-2026-Official-Brochure.pdf"
+                href="/brochure/INNOFIESTA-2027-Official-Brochure.pdf"
+                download="INNOFIESTA-2027-Official-Brochure.pdf"
                 className="text-[#22B380] underline underline-offset-4"
               >
                 Download PDF
