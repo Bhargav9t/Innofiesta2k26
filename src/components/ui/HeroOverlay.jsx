@@ -141,7 +141,7 @@ export default function HeroOverlay() {
             transition={{ type: 'spring', stiffness: 280, damping: 22 }}
             className="relative w-full max-w-[460px] bg-[#12231A] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-[#9EB3A8]/20 shadow-[6px_6px_0px_#009865,0_20px_40px_rgba(10,19,14,0.7)] select-none group"
           >
-            <div className="bg-[#F0FAF5] rounded-xl p-3 sm:p-4 flex items-center justify-center border border-[#9EB3A8]/30">
+            <div className="bg-[#0A130E] rounded-xl p-4 sm:p-6 flex items-center justify-center border border-[#009865]/30">
               <img
                 src="/images/innofiesta-official-logo.png"
                 alt="HITAM INNOFIESTA 2027 Official Logo"
