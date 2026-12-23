@@ -516,7 +516,7 @@ export default function InteractiveHangingLamp({ onPullProgress }) {
 
             {/* Title Wordmark (Cream Primary & Terracotta Accent) */}
             <h1 className="font-serif font-black text-4xl sm:text-6xl text-[#F0FAF5] tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(10,19,14,0.95)]">
-              INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">2026</span>
+              INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">2027</span>
             </h1>
 
             <p className="font-mono text-xs sm:text-sm text-[#9EB3A8] tracking-widest uppercase">

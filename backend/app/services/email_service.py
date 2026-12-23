@@ -109,15 +109,15 @@ def build_ticket_email_html(reg: dict, group_link: str = "") -> str:
               <tr>
                 <td style="padding:28px 24px;text-align:center;background-color:#0A130E;border-bottom:2px solid #009865;">
                   <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#22B380;font-weight:700;">IUCEE-EWB HITAM STUDENT CHAPTER</p>
-                  <h1 style="margin:8px 0 4px 0;font-size:26px;color:#F0FAF5;">INNOFIESTA 2026</h1>
-                  <p style="margin:0;font-size:13px;color:#9EB3A8;">Where Ideas Get Real. • 18–19 December 2026 • HITAM, Hyderabad</p>
+                  <h1 style="margin:8px 0 4px 0;font-size:26px;color:#F0FAF5;">INNOFIESTA 2027</h1>
+                  <p style="margin:0;font-size:13px;color:#9EB3A8;">Where Ideas Get Real. • 26–27 February 2027 • HITAM, Hyderabad</p>
                 </td>
               </tr>
               <tr>
                 <td style="padding:28px 24px;">
                   <h2 style="margin:0 0 8px 0;font-size:20px;color:#F0FAF5;">Hello {safe_name}, your Event Ticket is ready!</h2>
                   <p style="margin:0 0 22px 0;font-size:14px;color:#9EB3A8;line-height:1.6;">
-                    Thank you for registering for INNOFIESTA 2026. Present the QR Ticket below at the registration desk at HITAM Campus on event day.
+                    Thank you for registering for INNOFIESTA 2027. Present the QR Ticket below at the registration desk at HITAM Campus on event day.
                   </p>
 
                   <!-- QR Pass Box -->
@@ -161,7 +161,7 @@ def send_ticket_email(reg: dict, qr_png_bytes: bytes, group_link: str = "") -> t
     Falls back cleanly to saving a preview copy in backend/outbox/ if SMTP password isn't configured yet.
     """
     to_email = reg["email"].strip().lower()
-    subject = f"INNOFIESTA 2026 Event Ticket ({reg['credential_id']}) — {reg['event_name']}"
+    subject = f"INNOFIESTA 2027 Event Ticket ({reg['credential_id']}) — {reg['event_name']}"
     html_body = build_ticket_email_html(reg, group_link=group_link)
     qr_filename = f"{reg['credential_id']}_ticket_qr.png"
 
@@ -180,7 +180,7 @@ def send_ticket_email(reg: dict, qr_png_bytes: bytes, group_link: str = "") -> t
                     "Accept": "application/json",
                 },
                 json={
-                    "sender": {"name": "INNOFIESTA 2026 HITAM", "email": sender},
+                    "sender": {"name": "INNOFIESTA 2027 HITAM", "email": sender},
                     "to": [{"email": to_email}],
                     "subject": subject,
                     "htmlContent": brevo_html,
@@ -201,7 +201,7 @@ def send_ticket_email(reg: dict, qr_png_bytes: bytes, group_link: str = "") -> t
         try:
             msg_root = MIMEMultipart("related")
             msg_root["Subject"] = subject
-            msg_root["From"] = f"INNOFIESTA 2026 HITAM <{sender}>"
+            msg_root["From"] = f"INNOFIESTA 2027 HITAM <{sender}>"
             msg_root["To"] = to_email
 
             msg_alt = MIMEMultipart("alternative")
@@ -234,7 +234,7 @@ def send_ticket_email(reg: dict, qr_png_bytes: bytes, group_link: str = "") -> t
             resend.api_key = settings.resend_api_key
             sender = settings.resolved_sender_email
             resend.Emails.send({
-                "from": f"INNOFIESTA 2026 HITAM <{sender}>",
+                "from": f"INNOFIESTA 2027 HITAM <{sender}>",
                 "to": to_email,
                 "subject": subject,
                 "html": html_body,

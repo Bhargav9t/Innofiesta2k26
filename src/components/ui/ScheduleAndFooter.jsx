@@ -23,12 +23,12 @@ import {
 
 const FAQS_DATA = [
   {
-    q: 'What is the non-elimination policy at Innofiesta 2026?',
+    q: 'What is the non-elimination policy at Innofiesta 2027?',
     a: 'In line with IUCEE-EWB educational principles, all three flagship tracks (Rolex, The Final Word, and SIM-CRASH) are 100% non-elimination. Every registered team and participant competes across all three rounds, ensuring complete learning, iteration, and hands-on exposure from start to finish.',
   },
   {
-    q: 'When and where is Innofiesta 2026 being held?',
-    a: 'Innofiesta 2026 takes place on 26–27 February 2027 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad. HITAM is recognized as India’s first green campus with LEED/IGBC Gold certification.',
+    q: 'When and where is Innofiesta 2027 being held?',
+    a: 'Innofiesta 2027 takes place on 26–27 February 2027 at the green campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad. HITAM is recognized as India’s first green campus with LEED/IGBC Gold certification.',
   },
   {
     q: 'What are the three flagship competition tracks?',
@@ -295,7 +295,7 @@ export default function ScheduleAndFooter() {
           <div className="flex items-center gap-2 mb-3">
             <Ticket className="w-5 h-5 text-[#009865]" />
             <span className="font-mono text-xs uppercase tracking-widest text-[#009865]">
-              Participant Credentials // Innofiesta 2026
+              Participant Credentials // Innofiesta 2027
             </span>
           </div>
 
@@ -516,7 +516,7 @@ export default function ScheduleAndFooter() {
         {/* Bottom Bar */}
         <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-[#12231A] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#A1A1AA]">
           <div>
-            © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
+            © 2027 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
             <span className="text-[#009865]">Coraline Stop-Motion × Sustainability</span>

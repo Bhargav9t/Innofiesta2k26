@@ -145,7 +145,7 @@ export default function VerifyPage() {
         <form onSubmit={handleManualLookup} className="clay-card !p-5 border border-[#9EB3A8]/20 space-y-3">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#009865] font-bold">
             <ShieldCheck className="w-4 h-4" />
-            <span>Verify INNOFIESTA 2026 Ticket</span>
+            <span>Verify INNOFIESTA 2027 Ticket</span>
           </div>
           <div className="flex gap-2">
             <input

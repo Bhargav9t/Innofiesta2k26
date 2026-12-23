@@ -252,7 +252,7 @@ export default function RegisterPage() {
             <div className="hidden sm:block h-5 w-[1px] bg-[#9EB3A8]/15" />
             <div>
               <div className="font-serif font-black text-sm text-[#F0FAF5] tracking-tight">
-                INNOFIESTA 2026 • HITAM
+                INNOFIESTA 2027 • HITAM
               </div>
               <div className="font-mono text-[10px] text-[#009865] uppercase tracking-wider font-semibold">
                 {festMeta.organizer.name}
@@ -281,7 +281,7 @@ export default function RegisterPage() {
                 <span>Unified Registration Portal</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-serif font-black text-[#F0FAF5] mt-1">
-                Register for INNOFIESTA 2026
+                Register for INNOFIESTA 2027
               </h1>
               <p className="text-xs text-[#9EB3A8] mt-1">
                 {festMeta.dates} • Last Date to Register: {festMeta.lastDateToRegister}
@@ -818,7 +818,7 @@ export default function RegisterPage() {
 
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-[#009865] font-bold">
-                Registration Recorded • INNOFIESTA 2026
+                Registration Recorded • INNOFIESTA 2027
               </span>
               <h2 className="font-serif font-black text-2xl sm:text-3xl text-[#F0FAF5] mt-1">
                 Your Ticket QR is Ready!
@@ -836,7 +836,7 @@ export default function RegisterPage() {
             >
               <div className="border-b border-[#0A130E]/15 pb-3">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[#009865] font-bold">
-                  INNOFIESTA 2026 ENTRY PASS
+                  INNOFIESTA 2027 ENTRY PASS
                 </div>
                 <div className="font-mono font-black text-2xl text-[#0A130E] tracking-wider mt-0.5">
                   {result.registration.credential_id}

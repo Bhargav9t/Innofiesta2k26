@@ -203,7 +203,7 @@ function highlightCluster(cells, startCell) {
 }
 
 export default function AnimatedFooter({
-  headingLines = ['INNOFIESTA', '2026'],
+  headingLines = ['INNOFIESTA', '2027'],
   columns = 70,
   cellSize = 18,
   fontSize = 15,
@@ -493,7 +493,7 @@ export default function AnimatedFooter({
                 />
               </div>
               <h3 className="font-serif font-black text-3xl sm:text-4xl text-[#F0FAF5] tracking-tight">
-                INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">'26</span>
+                INNO<span className="text-[#009865]">FIESTA</span> <span className="text-[#F0FAF5]">'27</span>
               </h3>
             </div>
 
@@ -643,7 +643,7 @@ export default function AnimatedFooter({
           </div>
         </motion.div>
 
-        {/* ── Interactive TextPressure from React Bits: INNOFIESTA 2026 ── */}
+        {/* ── Interactive TextPressure from React Bits: INNOFIESTA 2027 ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -653,7 +653,7 @@ export default function AnimatedFooter({
         >
           <div className="w-full h-[80px] sm:h-[130px] md:h-[180px] lg:h-[220px] relative select-none">
             <TextPressure
-              text="INNOFIESTA 2026"
+              text="INNOFIESTA 2027"
               flex={true}
               alpha={false}
               stroke={true}
@@ -683,7 +683,7 @@ export default function AnimatedFooter({
           className="pt-6 border-t border-[#9EB3A8]/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-[#9EB3A8]/70"
         >
           <div>
-            © 2026 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
+            © 2027 {festMeta.title} • {festMeta.organizer.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-3">
             <span className="text-[#009865]">26–27 Feb 2027 • IUCEE EWB HITAM</span>

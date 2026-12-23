@@ -886,7 +886,7 @@ export default function RegistrationCheckout() {
             </div>
 
             <div className="font-mono text-xs uppercase tracking-widest text-[#009865] mb-1 font-bold">
-              INNOFIESTA 2026 // SUMMARY INVOICE
+              INNOFIESTA 2027 // SUMMARY INVOICE
             </div>
             <h3 className="font-serif font-black text-2xl text-[#F0FAF5]">
               Order Verification & Checkout

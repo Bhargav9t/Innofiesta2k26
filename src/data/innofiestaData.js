@@ -15,9 +15,9 @@
 // 1. FESTIVAL METADATA & ORGANIZING COMMITTEE
 // -----------------------------------------------------------------------------
 export const festMeta = {
-  title: "INNOFIESTA 2026",
-  brochureTitle: "INNOFESTA 2026 PARTICIPANT BROCHURE",
-  shortTitle: "Innofiesta '26",
+  title: "INNOFIESTA 2027",
+  brochureTitle: "INNOFIESTA 2027 PARTICIPANT BROCHURE",
+  shortTitle: "Innofiesta '27",
   tagline: "Where Ideas Get Real.",
   mantra: "CONVERSE. CONCEPTUALISE. CREATE.",
   subTagline: "National-level student innovation event by IUCEE-EWB HITAM Student Chapter",

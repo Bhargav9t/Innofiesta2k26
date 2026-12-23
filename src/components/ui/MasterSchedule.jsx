@@ -14,12 +14,12 @@ import FaqAccordion from './faq-accordion';
 
 const FAQS_DATA = [
   {
-    q: 'What is the non-elimination policy at Innofiesta 2026?',
+    q: 'What is the non-elimination policy at Innofiesta 2027?',
     a: 'In line with IUCEE-EWB principles, all three flagship tracks (The Final Word, Rolex, and SIM-CRASH) are 100% non-elimination. All participants complete all three rounds, ensuring complete learning, iterative feedback, and hands-on exposure from start to finish.',
   },
   {
-    q: 'When and where is Innofiesta 2026 being held?',
-    a: 'Innofiesta 2026 takes place on 26–27 February 2027 at the campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (UGC Autonomous College | A+ Rating by NAAC | NBA Accredited Programs | Affiliated to JNTUH). Competition arenas are assigned to G04 (The Final Word), AB Ground (Rolex), and F09 (SIM-CRASH).',
+    q: 'When and where is Innofiesta 2027 being held?',
+    a: 'Innofiesta 2027 takes place on 26–27 February 2027 at the campus of Hyderabad Institute of Technology and Management (HITAM), Medchal, Hyderabad (UGC Autonomous College | A+ Rating by NAAC | NBA Accredited Programs | Affiliated to JNTUH). Competition arenas are assigned to G04 (The Final Word), AB Ground (Rolex), and F09 (SIM-CRASH).',
   },
   {
     q: 'What are the three official events?',

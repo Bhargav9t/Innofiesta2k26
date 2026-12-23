@@ -33,7 +33,7 @@ export default function Navbar() {
           <div className="relative flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-md bg-[#0A130E] border border-[#009865]/70 shadow-[2px_2px_0px_#0A130E] p-1 overflow-hidden group">
             <img
               src="/images/bulb-icon.png"
-              alt="Innofiesta 2026 Official Bulb Emblem"
+              alt="Innofiesta 2027 Official Bulb Emblem"
               className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,152,101,0.85)]"
             />
           </div>
@@ -45,7 +45,7 @@ export default function Navbar() {
               <span>HITAM • IUCEE-EWB</span>
             </div>
             <span className="font-serif font-black text-sm md:text-base text-[#F0FAF5] tracking-tight leading-none">
-              INNO<span className="text-[#009865]">FIESTA</span> '26
+              INNO<span className="text-[#009865]">FIESTA</span> '27
             </span>
           </div>
         </motion.div>

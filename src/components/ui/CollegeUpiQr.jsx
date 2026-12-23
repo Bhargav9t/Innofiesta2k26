@@ -36,7 +36,7 @@ export default function CollegeUpiQr({
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3 w-full">
         <a
           href="/images/payment-qr.jpg"
-          download="HITAM-Innofiesta-2026-Payment-QR.jpg"
+          download="HITAM-Innofiesta-2027-Payment-QR.jpg"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl clay-inset text-xs font-mono text-[#F0FAF5] hover:border-[#009865] transition-all bg-[#0A130E]/70 border border-[#9EB3A8]/25"
         >
           <Download className="w-3.5 h-3.5 text-[#009865]" />

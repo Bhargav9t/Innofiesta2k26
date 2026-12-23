@@ -97,7 +97,7 @@ function SiteExperience() {
               <span>Unified Registration • 26–27 Feb 2027</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif font-black text-[#F0FAF5]">
-              Ready to Join <span className="text-[#009865]">INNOFIESTA 2026?</span>
+              Ready to Join <span className="text-[#009865]">INNOFIESTA 2027?</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#9EB3A8] max-w-xl mx-auto font-sans leading-relaxed">
               Enter your basic details, choose your event (The Final Word, Rolex, or SIM-CRASH), indicate accommodation or lunch preference, complete UPI payment, and get your QR ticket mailed straight to your inbox.
@@ -132,7 +132,7 @@ function SiteExperience() {
                   Official Participant <span className="text-[#009865]">Brochure</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[#9EB3A8] max-w-xl font-sans leading-relaxed">
-                  Preview the complete INNOFIESTA 2026 event guide, rules, schedule, and venue details below or download a copy.
+                  Preview the complete INNOFIESTA 2027 event guide, rules, schedule, and venue details below or download a copy.
                 </p>
               </div>
 
@@ -162,7 +162,7 @@ function SiteExperience() {
             <div className="rounded-xl overflow-hidden border border-[#009865]/30 bg-[#0A130E]">
               <iframe
                 src="/brochure/INNOFIESTA-2026-Official-Brochure.pdf#view=FitH"
-                title="INNOFIESTA 2026 Official Participant Brochure"
+                title="INNOFIESTA 2027 Official Participant Brochure"
                 className="w-full h-[460px] sm:h-[640px]"
               />
             </div>

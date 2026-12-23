@@ -54,7 +54,7 @@ export default function HeroOverlay() {
           </div>
 
           {/* Accessible Semantic Heading for Screen Readers & SEO */}
-          <h1 className="sr-only">Where Ideas Get Real. - INNOFIESTA 2026</h1>
+          <h1 className="sr-only">Where Ideas Get Real. - INNOFIESTA 2027</h1>
 
           {/* TechText from React Bits: Interactive Wordmark with Cream & Terracotta Theme */}
           <div className="w-full max-w-4xl h-[100px] sm:h-[130px] md:h-[160px] lg:h-[180px] relative -ml-1.5 my-2">
@@ -144,7 +144,7 @@ export default function HeroOverlay() {
             <div className="bg-[#F0FAF5] rounded-xl p-3 sm:p-4 flex items-center justify-center border border-[#9EB3A8]/30">
               <img
                 src="/images/innofiesta-official-logo.png"
-                alt="HITAM INNOFIESTA 2026 Official Logo"
+                alt="HITAM INNOFIESTA 2027 Official Logo"
                 className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain rounded-lg"
                 draggable={false}
               />
